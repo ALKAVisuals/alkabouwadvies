@@ -175,3 +175,18 @@ De lokaal geteste instructies en rollback staan in [README.md](README.md). De lo
 De lokale proef gebruikt een nieuw headless Chromium-profiel, een lokale build en via Playwright afgevangen reële hostnamen. DNS is in Chromium geblokkeerd, proxygebruik is uitgeschakeld, serviceworkers zijn uitgeschakeld en alle opgevraagde URL’s krijgen een lokaal bestand, een synthetisch antwoord of een blokkade. Publieke Google-scripts zijn vooraf als statische bestanden opgehaald. Er zijn geen echte formulieren of testconversies verstuurd.
 
 De GTM-connector toont bij beide beschikbare koppelingen nul containers. Er is geen testcontainer of meetbestemming gevonden waarmee Tag Assistant en ontvangst veilig kunnen worden geverifieerd. De vereiste rechten en testmiddelen staan in [HANDOVER.md](HANDOVER.md#stap-6--hervatpunt).
+
+### 6.2 · Eén GA4-initialisatiepad
+
+De proeven gebruikten Chromium met lokale kopieën van de publieke GTM-, GA4- en Ads-scripts. De vertraagde variant hield een antwoord op `gtag.js` 700–800 ms tegen. Alle kandidaatwijzigingen draaiden uitsluitend in lokaal onderschepte antwoorden voor `privacy-consent.js`.
+
+| Scenario | Waarneming |
+| --- | --- |
+| Huidige code, snelle en vertraagde respons | Eén GA4-bibliotheekaanvraag bij de snelle proef. Twee bij vertraagde GA4, waarvan één door de site en één vanuit de Google-runtime met een andere query. |
+| GTM eerst, opgeslagen conversietoestemming, snelle of vertraagde levering | Eén GA4-bibliotheekaanvraag. GA4-paginaweergave en lead waren zichtbaar. De 60-seconden-trigger ontstond. |
+| Alleen analyse naar conversiemeting | Als GTM begon terwijl de directe GA4-aanvraag nog liep, kon de tweede bibliotheekaanvraag terugkomen. Bij wachten op de lopende aanvraag telden de snelle en al geladen variant ieder één bibliotheekaanvraag en één GA4-lead. |
+| Opgeslagen Alleen analyse en Weigeren | Alleen analyse gaf één GA4-loader en geen GTM-loader. De geweigerde voorkeur gaf geen van beide. |
+| GTM-netwerkfout en lege HTTP 200 | Terugval op de directe loader gaf één GA4-paginaweergave en één GA4-lead bij netwerkfout. Een lege 200 vereiste in de proef ook een controle na het laadevent. De GTM-afhankelijke acties waren tijdens de nagebootste uitval niet beschikbaar. |
+| Behoud van native Ads-verzoeken | De oorspronkelijke configuratie gaf in een vertraagde referentieproef de vier native labels. In de laadvarianten verschenen GA4-lead en timertrigger, maar de volledige set native labels kwam niet reproduceerbaar mee. Eén browserrequest per scenario onder deze isolatie bevestigt geen ontvangst of conversietelling. |
+
+De seriële laadvariant loste de dubbele bibliotheekaanvraag in de gemeten scenario’s lokaal op. De branch behoudt de oorspronkelijke loaders totdat een testcontainer ook native conversies, snelle toestemmingsovergangen en gedeeltelijke GTM-initialisatie reproduceerbaar valideert. [Google over taginitialisatie](https://developers.google.com/tag-platform/gtagjs/configure)

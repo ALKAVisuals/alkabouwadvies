@@ -97,3 +97,7 @@ Commit `docs: verify final project branch and production reference [skip netlify
 ## 4 december 2026 · Stap 6.1, geïsoleerde testopstelling
 
 Start stap 6 vanaf `add12c5`. Registreer de lokale testisolatie, de ontbrekende toegang tot gescheiden GTM- en meetbestemmingen, en de instructies voor hervatten. Deze commit bevat uitsluitend projectdocumentatie.
+
+## 4 december 2026 · Stap 6.2, GA4-laadvarianten
+
+Leg de proeven met GTM als eerste loader, seriële initialisatie bij wijziging van consent en terugval bij foutrespons vast. De laadvariant is lokaal beproefd. De websitecode bevat nog de eerdere loaders omdat behoud van alle native Ads-paden niet is aangetoond.
