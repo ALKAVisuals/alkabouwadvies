@@ -6,12 +6,14 @@
     const CONSENT_MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
     const MEASUREMENT_ID = 'G-3LX2KFD76S';
     const CONTENTSQUARE_TAG_ID = '75e1b0df2acc7';
+    const tagManagerContainer = document.currentScript?.dataset.gtmContainer;
     const PRODUCTION_HOSTS = new Set(['technischbouwadvies.nl', 'www.technischbouwadvies.nl']);
     const ALLOWED_FORMS = new Set(['contact', 'contactaanvraag', 'offerteaanvraag']);
     const ALLOWED_CLICK_IDS = new Set(['gclid', 'gbraid', 'wbraid']);
     const CLICK_ID_PATTERN = /^[A-Za-z0-9_-]{10,200}$/;
     let measurementLoaded = false;
     let contentsquareLoaded = false;
+    let tagManagerLoaded = false;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -87,40 +89,43 @@
         return mayLoadAnalytics(consent) && consent?.ads === 'granted';
     }
 
+    function loadTagManager() {
+        if (!tagManagerContainer || tagManagerLoaded) return;
+        tagManagerLoaded = true;
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tagManagerContainer)}`;
+        document.head.appendChild(script);
+    }
+
     function loadMeasurement(consent) {
         if (!mayLoadAnalytics(consent)) return;
         loadContentsquare(consent);
         const adsConsent = consent.ads === 'granted' ? 'granted' : 'denied';
-        if (measurementLoaded) {
-            window.gtag('consent', 'update', {
-                analytics_storage: 'granted',
-                ad_storage: adsConsent,
-                ad_user_data: adsConsent,
-                ad_personalization: 'denied'
-            });
-            return;
-        }
         window.gtag('consent', 'update', {
             analytics_storage: 'granted',
             ad_storage: adsConsent,
             ad_user_data: adsConsent,
             ad_personalization: 'denied'
         });
-        window.gtag('js', new Date());
-        measurementLoaded = true;
-        window.gtag('config', MEASUREMENT_ID, {
-            page_location: measurementPageLocation(),
-            page_path: cleanPath(),
-            allow_google_signals: false,
-            allow_ad_personalization_signals: false,
-            send_page_view: true
-        });
+        if (!measurementLoaded) {
+            window.gtag('js', new Date());
+            measurementLoaded = true;
+            window.gtag('config', MEASUREMENT_ID, {
+                page_location: measurementPageLocation(),
+                page_path: cleanPath(),
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false,
+                send_page_view: true
+            });
 
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
-        script.dataset.tbaAnalytics = 'true';
-        document.head.appendChild(script);
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
+            script.dataset.tbaAnalytics = 'true';
+            document.head.appendChild(script);
+        }
+        if (adsConsent === 'granted') loadTagManager();
     }
 
     function removeGoogleCookies(includeAnalytics) {
@@ -240,7 +245,11 @@
             if (choice === 'denied') revokeMeasurement();
             else {
                 loadMeasurement(consent);
-                if (choice === 'analytics') removeGoogleCookies(false);
+                if (choice === 'analytics') {
+                    removeGoogleCookies(false);
+                    // Reload without the Ads container after withdrawing Ads consent.
+                    if (tagManagerLoaded) window.setTimeout(() => window.location.reload(), 0);
+                }
             }
         });
 

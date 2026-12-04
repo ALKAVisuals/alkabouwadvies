@@ -17,16 +17,38 @@ Uitgevoerd in de lokale checkout met Node.js `v24.22.3` op basis van `5d7ef561ad
 
 De paden in het gedocumenteerde bereik en de lokale Markdown-links zijn gecontroleerd. De 31 paden komen exact overeen met de sitemap en hun gebundelde HTML bevat het bestaande consentscript. De statische GTM-loader komt alleen op de homepage voor.
 
+## Stap 2 · GTM-uitrol, 4 december 2026
+
+De browsertests gebruikten Chromium met lokale HTML en scripts uit de Netlify-build, nagebootste hostnamen, geblokkeerde DNS-resolutie en onderschepte requests. De consentkeuzes en navigatie zijn in de echte browser uitgevoerd. De tests verstuurden geen formulieren, productieconversies of netwerkrequests naar de meetdiensten.
+
+| Controle | Werkelijk | Uitkomst |
+| --- | --- | --- |
+| Uitgangsvolgorde vaststellen | Met vertraagde levering van `privacy-consent.js` voerde de nagebootste oude homepage GTM uit vóór `consent default`, ook op de previewhost. | Reproduceerbaar |
+| Build en regressiesuite | `npm run build` genereerde 32 pagina’s plus het Netlify-formulierbestand. `npm test` meldde 67 geslaagd, 0 mislukt en 0 overgeslagen. | Geslaagd |
+| Alle 31 sitemaproutes en acht blogartikelen | Zonder keuze werd geen GTM, GA4 of Contentsquare aangevraagd. Met opgeslagen advertentietoestemming had iedere pagina één GTM-loader, één GA4-loader, één Contentsquare-loader en de bestaande ChatGPT-loader. | Geslaagd |
+| Laadvolgorde en herhaalde toestemming | De GTM-teststub zag eerst de vier geweigerde standaardwaarden. Bij het starten stonden de update met advertentietoestemming en de Google-initialisatie al in de wachtrij. Personalisatie bleef `denied`. Herhaald accepteren voegde geen loader toe. | Geslaagd |
+| Weigeren, alleen analyse en intrekken | Weigeren blokkeerde de meetloaders. Alleen analyse laadde GA4 en Contentsquare. Intrekking naar Alleen analyse herlaadde zonder GTM. Volledige intrekking herlaadde zonder externe meetloaders. | Geslaagd |
+| ChatGPT Ads-attributie | De loader bleef op alle reguliere pagina’s aanwezig. Een synthetisch ChatGPT-campagnelabel werd na advertentietoestemming in de sessie opgeslagen. De bestaande tests controleren ook het wissen bij een latere Google Ads-klik. | Geslaagd |
+| Uitgesloten HTML-bestanden | 32 uitgesloten bestanden deden ook met advertentietoestemming geen GTM-aanvraag. `aankoopadvies.html` had zelf geen container en verwees door naar de actieve homepage. Beide technische bestanden hadden geen GTM in de Netlify-build. | Geslaagd |
+| Hostnamen en preview | Beide productiehostnamen zijn lokaal nagebootst. Op de previewhost werden GTM, GA4 en Contentsquare ook met advertentietoestemming en bij navigatie naar een blogartikel tegengehouden. | Geslaagd |
+| Gepubliceerde container binnen de isolatie | Het gedownloade openbare GTM-script startte na toestemming op de homepage, contactpagina en een blogartikel. Alle vervolgrequests zijn geblokkeerd of lokaal beantwoord. | Geslaagd voor initialisatie |
+| Productie en GitHub vóór push | `main` stond op `5d7ef56`, GitHub Pages gebruikte `main:/`, er was geen open PR voor de projectbranch en Netlify publiceerde nog deploy `6aec9c6ca3f06a0ab4f681a2`. | Geslaagd |
+| GitHub en gepubliceerde versie na push | Volgt na push. | Nog niet uitgevoerd |
+
+### Open controles vóór productie
+
+De openbare containerconfiguratie is apart gelezen als JavaScriptbestand. Zij bevat Ads-tags voor telefoon- en e-mailklikken, een timer van 60 seconden en een voorwaardelijke `generate_lead`-trigger. Ook bevat zij instellingen voor automatische verwerking van aangeleverde gebruikersgegevens. De configuratie toont mogelijke tagpaden. Welke gegevens Google in productie werkelijk ontvangt en welke acties als conversie meetellen, is hiermee nog niet bevestigd.
+
+Controleer vóór productie of de timer en de overige Ads-acties voor alle 31 pagina’s bedoeld zijn. Controleer of een aanvraag via zowel de native Ads-tag als de bestaande GA4-import kan meetellen en of verwerking van gebruikersgegevens overeenkomt met de cookietekst. Gebruik Tag Assistant onder geïsoleerde omstandigheden voor runtimeverificatie. [Google over verbeterde conversies via GTM](https://support.google.com/google-ads/answer/13262500)
+
 ## Vervolgcontroles
 
 | Controle | Verwacht | Uitkomst |
 | --- | --- | --- |
-| GTM op alle 31 pagina’s en afwezigheid van nieuwe GTM-code op uitgesloten pagina’s | Juiste container, eenmaal geladen op geschikte pagina’s en binnen de gekozen toestemmingsscope. | Nog niet uitgevoerd |
-| Consent Mode V2, laadvolgorde en keuzes | Controleer de vier parameters bij eerste bezoek, weigeren, alleen analyse, advertentietoestemming, opgeslagen voorkeur, wijziging en intrekking. Personalisatie blijft `denied`. | Nog niet uitgevoerd |
-| Navigatie, GA4, Contentsquare en ChatGPT-attributie in de browser | Opgeslagen keuzes blijven geldig tussen pagina’s. Er ontstaan geen dubbele meetgebeurtenissen. | Nog niet uitgevoerd |
+| Consent Mode V2 en cookiebanner in stap 3 | Herhaal de consentcontroles na eventuele aanpassingen. Toets bediening en toegankelijkheid. | Wacht op stap 3 |
+| Meetgebeurtenissen van de live bestemmingen | Valideer werkelijke meetgebeurtenissen en conversietelling binnen een veilige testopzet. | Nog niet uitgevoerd |
 | Formulieren en dienstenkiezer in de browser | De bestaande paden blijven bruikbaar onder geïsoleerde testcondities. | Nog niet uitgevoerd |
 | Desktop, tablet en mobiel | Banner is compact, toegankelijk, gelijkwaardig voor beide hoofdkeuzes en overlapt geen belangrijke bediening. Voeg bewijs toe voor desktop en mobiel, inclusief cookie-instellingen. | Nog niet uitgevoerd |
-| Netwerkverkeer in de previewomgeving | Geen productieconversies, formulieraanvragen of onbedoelde meetverzoeken. | Nog niet uitgevoerd |
 | Google Tag Assistant, GTM-container en Google Ads-ontvangst | Valideer veilig de daadwerkelijke consent- en tagvolgorde. Registreer afzonderlijk wat over Ads-ontvangst kan worden aangetoond. | Nog niet uitgevoerd |
 
 De nulmeting gebruikte lokale code en simulaties, plus leescontroles op GitHub en Netlify. Er zijn geen echte formulieren verstuurd of conversies veroorzaakt. Screenshots horen bij de beoordeling van de cookiebanner in een latere stap.

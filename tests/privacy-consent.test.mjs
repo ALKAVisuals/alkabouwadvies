@@ -166,7 +166,7 @@ test('consent defaults are denied and measurement grants do not enable personali
 test('consent expires and can change between denied and granted on the same page', () => {
     assert.match(consent, /CONSENT_MAX_AGE_MS = 180 \* 24 \* 60 \* 60 \* 1000/);
     assert.match(consent, /Date\.now\(\) - Date\.parse\(parsed\.updatedAt\) > CONSENT_MAX_AGE_MS/);
-    assert.match(consent, /if \(measurementLoaded\) \{/);
+    assert.match(consent, /if \(!measurementLoaded\) \{/);
     assert.match(consent, /window\.gtag\('consent', 'update', \{/);
     assert.match(consent, /window\.location\.reload\(\)/);
 });

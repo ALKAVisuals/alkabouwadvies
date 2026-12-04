@@ -24,3 +24,15 @@ Commit `docs: record GitHub and deployment verification [skip netlify]`.
 | `TEST_RESULTS.md` | Registreer de feitelijke resultaten van GitHub, Netlify en de documentatiecontrole. |
 | `HANDOVER.md` | Noteer de gepushte commit en leg vast dat stap 2 op instructie wacht. |
 | `CHANGELOG.md` | Koppel de voorbereidingscommit en deze verificatiewijzigingen aan het project. |
+
+## 4 december 2026 · Stap 2
+
+Commit `feat: load Google Tag Manager after advertising consent [skip netlify]`.
+
+| Bestand | Wijziging en reden |
+| --- | --- |
+| `index.html` | Verwijder de losse homesnippet zodat de homepage hetzelfde laadpad gebruikt als de overige reguliere pagina’s. |
+| `scripts/build-site.mjs` | Voeg het container-ID toe aan de bestaande consentscript-tag van de sitemaproutes. |
+| `privacy-consent.js` | Laad GTM op de productiehosts na advertentietoestemming. Zet eerst de bestaande consent-update en Google-initialisatie klaar. Herlaad bij intrekking naar Alleen analyse als de container al actief was. |
+| `tests/public-build.test.mjs`, `tests/privacy-consent.test.mjs` | Controleer de enkele buildmarkering per sitemaproute en de afwezigheid van een statische GTM-loader. Actualiseer de checks op de hergebruikte GA4-initialisatie en consentscript-tag. |
+| Projectdocumentatie | Leg reikwijdte, testbewijs, risico’s vóór livegang en overdracht vast. |

@@ -227,12 +227,30 @@ test('consent UI assets are discovered before first paint', async () => {
     const prefix = page.includes(`${path.sep}blog${path.sep}`) ? '../' : '';
 
     assert.match(head, new RegExp(`<link rel="stylesheet" href="${prefix}privacy-consent\\.css">`));
-    assert.match(head, new RegExp(`<script src="${prefix}privacy-consent\\.js" defer></script>`));
+    assert.match(head, new RegExp(`<script src="${prefix}privacy-consent\\.js"[^>]* defer></script>`));
     assert.match(
       html,
       /<section class="tba-consent" id="tba-consent" style="position:fixed;inset:auto 0 0;z-index:10000" role="dialog"/
     );
     assert.doesNotMatch(html, /<section class="tba-consent" id="tba-consent"[^>]* hidden/);
+  }
+});
+
+test('only sitemap pages opt into a single consent-gated Tag Manager container', async () => {
+  const sitemap = await readFile(path.join(repositoryRoot, 'sitemap.xml'), 'utf8');
+  const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, location]) => {
+    const pathname = new URL(location).pathname;
+    return pathname === '/' ? 'index.html' : decodeURIComponent(pathname).slice(1);
+  });
+  const entries = await readdir(outputDirectory, { recursive: true, withFileTypes: true });
+
+  for (const entry of entries.filter((entry) => entry.isFile() && entry.name.endsWith('.html'))) {
+    const pageFile = path.join(entry.parentPath, entry.name);
+    const page = path.relative(outputDirectory, pageFile);
+    const html = await readFile(pageFile, 'utf8');
+    const containers = [...html.matchAll(/data-gtm-container="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(containers, pages.includes(page) ? ['GTM-P467L5JC'] : [], page);
+    assert.doesNotMatch(html, /googletagmanager\.com\/(?:gtm\.js|ns\.html)/, page);
   }
 });
 

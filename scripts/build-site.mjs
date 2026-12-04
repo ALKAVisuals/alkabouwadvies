@@ -119,7 +119,7 @@ for (const pageFile of pageFiles) {
   const consentAssets = pageFile === '404.html'
     ? ''
     : `    <link rel="stylesheet" href="${assetPrefix}privacy-consent.css">\n` +
-      `    <script src="${assetPrefix}privacy-consent.js" defer></script>\n`;
+      `    <script src="${assetPrefix}privacy-consent.js" data-gtm-container="GTM-P467L5JC" defer></script>\n`;
   const consentMarkup = pageFile === '404.html'
     ? ''
     : `<section class="tba-consent" id="tba-consent" style="position:fixed;inset:auto 0 0;z-index:10000" role="dialog" aria-modal="false" aria-labelledby="tba-consent-title">

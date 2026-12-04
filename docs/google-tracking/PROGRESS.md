@@ -23,12 +23,23 @@
 | Centrale documentatie en nulmeting vastleggen | `COMPLETED` | Vijf documenten, lokale build en 66 geslaagde bestaande tests. |
 | Commit pushen en GitHub en productie opnieuw controleren | `COMPLETED` | GitHub toont [`e120774`](https://github.com/ALKAVisuals/alkabouwadvies/commit/e12077401d9c6ed29f37e19066fe9ac4d8e64b78) en alle vijf bestanden. De `main`-SHA en het gepubliceerde Netlify-deploy-ID komen overeen met de uitgangswaarden. |
 
-## Stappen 2–5
+## Stap 2 · Google Ads-tag toepassen
+
+**Status `IN_PROGRESS`**
+
+| Deelwerkzaamheid | Status | Resultaat |
+| --- | --- | --- |
+| Projectdocumentatie lezen en branch synchroniseren | `COMPLETED` | De schone checkout is gelijk aan GitHub-commit `a14ad49`. Het vastgelegde bereik is 31 sitemaproutes. |
+| Installatie en toestemmingsvolgorde analyseren | `COMPLETED` | De homepage kan GTM vóór de uitgestelde consentcode laden. Google omschrijft blokkering vóór opt-in bij basisconsent. De openbare container bevat een Ads-bestemming, bestaande conversietriggers en instellingen voor gebruikersgegevens. |
+| Container integreren en bestaande meetpaden behouden | `COMPLETED` | De sitemapbuild geeft het container-ID door via de bestaande consentscript-tag. GTM start eenmaal na advertentietoestemming, de consent-update en Google-initialisatie op de productiehosts. |
+| Volledige scope en geïsoleerde browser testen | `COMPLETED` | Build en 67 tests geslaagd. Alle 31 sitemaproutes, 33 uitgesloten bronbestanden, productiehosts, preview-isolatie en consentovergangen zijn gecontroleerd. |
+| Commit pushen en GitHub en productie controleren | `IN_PROGRESS` | De applicatiecode en documentatie zijn klaar voor de push met `[skip netlify]`. |
+
+## Stappen 3–5
 
 | Stap | Status | Openstaande werkzaamheden |
 | --- | --- | --- |
-| 2 · Google Ads-tag toepassen | `AWAITING_APPROVAL` | Wacht op instructie. Verifieer installatiemethode en laadvolgorde met consent. Bepaal de kleinste implementatie voor de 31 pagina’s en controleer bestaande tags, dubbelen, uitsluitingen en preview-isolatie. |
-| 3 · Cookiebanner en Consent Mode V2 | `NOT_STARTED` | Onderzoek keuzeovergangen en de weergave van de bestaande banner. Voer benodigde wijzigingen, toetsenbordcontrole en screenshots uit. |
+| 3 · Cookiebanner en Consent Mode V2 | `AWAITING_APPROVAL` | Wacht op instructie. Onderzoek keuzeovergangen en de weergave van de bestaande banner. Voer benodigde wijzigingen, toetsenbordcontrole en screenshots uit. |
 | 4 · Testen en controleren | `NOT_STARTED` | Voer de browser-, meet-, formulier-, dienstenkiezer-, responsiviteits- en previewtests uit onder de geldende randvoorwaarden. [TEST_RESULTS.md](TEST_RESULTS.md) bevat de detailpunten. |
 | 5 · Afronding en goedkeuring | `NOT_STARTED` | Controleer de diff, pagina’s, tests, screenshots en terugdraaibaarheid. Lever beoordelingsinstructies. Vraag toestemming voor een eventuele concept-PR, merge en publicatie. |
 
