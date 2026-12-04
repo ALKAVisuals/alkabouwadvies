@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 10.46 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 10.47 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
-- Laatste afgeronde stap — stap 1, voorbereiding en projectbranch.
-- Huidige status — stap 2 is geïmplementeerd en getest. De branch- en deployverificatie volgt na de push.
+- Laatste afgeronde stap — stap 2, Google Ads-tag toepassen.
+- Huidige status — stap 3 wacht op instructie van de opdrachtgever.
 
 ## Laatst uitgevoerd
 
@@ -14,7 +14,7 @@ De checkout kwam schoon vanaf de actuele `main`. Branch opgezet, 64 HTML-bronbes
 
 ## Stap 2 · Uitvoering
 
-De openbare GTM-container is statisch gelezen zonder JavaScript uit te voeren. Deze bevat Ads-conversietriggers voor telefoon, e-mail, een timer en een voorwaardelijk lead-event, en instellingen voor automatische verwerking van aangeleverde gebruikersgegevens. Verifieer vóór livegang aan de hand van de cookieverklaring, feitelijke netwerkrequests en Google Ads-instellingen welke gegevens en conversies meetellen. De live instellingen bleven buiten stap 2. Het nieuwe scopekenmerk, de laadvolgorde, alle 31 pagina’s en de uitsluitingen zijn lokaal gecontroleerd. De build en alle 67 tests zijn geslaagd. Het testverslag beschrijft ook de afzonderlijke test van de gedownloade container in Chromium met netwerkblokkering.
+De openbare GTM-container is statisch gelezen zonder JavaScript uit te voeren. Deze bevat Ads-conversietriggers voor telefoon, e-mail, een timer en een voorwaardelijk lead-event, en instellingen voor automatische verwerking van aangeleverde gebruikersgegevens. Verifieer vóór livegang aan de hand van de cookieverklaring, feitelijke netwerkrequests en Google Ads-instellingen welke gegevens en conversies meetellen. De live instellingen bleven buiten stap 2. Het nieuwe scopekenmerk, de laadvolgorde, alle 31 pagina’s en de uitsluitingen zijn lokaal gecontroleerd. De build en alle 67 tests zijn geslaagd. Het testverslag beschrijft ook de afzonderlijke test van de gedownloade container in Chromium met netwerkblokkering. GitHub toont implementatiecommit [`6181a99`](https://github.com/ALKAVisuals/alkabouwadvies/commit/6181a99ece675b359b9e7345e1f2a44465357660) met alle tien gewijzigde bestanden. Na de push bleven `main` en de gepubliceerde Netlify-versie op de uitgangswaarden.
 
 ## Beslissingen en openstaande controles
 
@@ -26,4 +26,4 @@ De openbare GTM-container is statisch gelezen zonder JavaScript uit te voeren. D
 
 ## Eerstvolgende actie en toestemming
 
-Push de geteste code en documentatie met `[skip netlify]` naar de projectbranch. Verifieer de commit en de gepubliceerde versie en werk de overdracht bij. Wacht vervolgens op instructie voor stap 3. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
+Wacht op instructie voor stap 3. Beoordeel daarna de bestaande banner, de toestemmingsovergangen en de open privacycontrole uit het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.

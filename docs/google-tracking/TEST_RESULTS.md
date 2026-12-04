@@ -33,7 +33,7 @@ De browsertests gebruikten Chromium met lokale HTML en scripts uit de Netlify-bu
 | Hostnamen en preview | Beide productiehostnamen zijn lokaal nagebootst. Op de previewhost werden GTM, GA4 en Contentsquare ook met advertentietoestemming en bij navigatie naar een blogartikel tegengehouden. | Geslaagd |
 | Gepubliceerde container binnen de isolatie | Het gedownloade openbare GTM-script startte na toestemming op de homepage, contactpagina en een blogartikel. Alle vervolgrequests zijn geblokkeerd of lokaal beantwoord. | Geslaagd voor initialisatie |
 | Productie en GitHub vóór push | `main` stond op `5d7ef56`, GitHub Pages gebruikte `main:/`, er was geen open PR voor de projectbranch en Netlify publiceerde nog deploy `6aec9c6ca3f06a0ab4f681a2`. | Geslaagd |
-| GitHub en gepubliceerde versie na push | Volgt na push. | Nog niet uitgevoerd |
+| GitHub en gepubliceerde versie na push | GitHub toont [`6181a99`](https://github.com/ALKAVisuals/alkabouwadvies/commit/6181a99ece675b359b9e7345e1f2a44465357660) en de blob-ID’s van alle tien gewijzigde bestanden kwamen overeen. De projectbranch had nul GitHub-deployments. GitHub Pages gebruikte `main:/`, `main` stond op `5d7ef56` en Netlify publiceerde nog deploy `6aec9c6ca3f06a0ab4f681a2`. | Geslaagd |
 
 ### Open controles vóór productie
 

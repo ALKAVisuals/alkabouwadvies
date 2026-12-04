@@ -25,7 +25,7 @@
 
 ## Stap 2 · Google Ads-tag toepassen
 
-**Status `IN_PROGRESS`**
+**Status `COMPLETED`**
 
 | Deelwerkzaamheid | Status | Resultaat |
 | --- | --- | --- |
@@ -33,7 +33,7 @@
 | Installatie en toestemmingsvolgorde analyseren | `COMPLETED` | De homepage kan GTM vóór de uitgestelde consentcode laden. Google omschrijft blokkering vóór opt-in bij basisconsent. De openbare container bevat een Ads-bestemming, bestaande conversietriggers en instellingen voor gebruikersgegevens. |
 | Container integreren en bestaande meetpaden behouden | `COMPLETED` | De sitemapbuild geeft het container-ID door via de bestaande consentscript-tag. GTM start eenmaal na advertentietoestemming, de consent-update en Google-initialisatie op de productiehosts. |
 | Volledige scope en geïsoleerde browser testen | `COMPLETED` | Build en 67 tests geslaagd. Alle 31 sitemaproutes, 33 uitgesloten bronbestanden, productiehosts, preview-isolatie en consentovergangen zijn gecontroleerd. |
-| Commit pushen en GitHub en productie controleren | `IN_PROGRESS` | De applicatiecode en documentatie zijn klaar voor de push met `[skip netlify]`. |
+| Commit pushen en GitHub en productie controleren | `COMPLETED` | GitHub toont [`6181a99`](https://github.com/ALKAVisuals/alkabouwadvies/commit/6181a99ece675b359b9e7345e1f2a44465357660) met de verwachte inhoud van alle tien gewijzigde bestanden. `main` en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. |
 
 ## Stappen 3–5
 
