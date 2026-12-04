@@ -49,7 +49,7 @@
 
 ## Stap 4 · Testen en controleren
 
-**Status `IN_PROGRESS`**
+**Status `COMPLETED`**
 
 | Deelwerkzaamheid | Status | Resultaat |
 | --- | --- | --- |
@@ -59,7 +59,7 @@
 | Gerichte verificatie van de vijf open aandachtspunten | `COMPLETED` | Ads-acties en accountdoelen alleen-lezen gecontroleerd. De timer, beide leadpaden, de URL-afwijking en de grenzen van de meting zijn gedocumenteerd. Bestemmingsverificatie voor livegang blijft open. |
 | Aantoonbare fout in de taglaadvolgorde beoordelen | `COMPLETED` | De tweede GA4-aanvraag is reproduceerbaar met de echte Google-scripts. Geteste wijzigingen aan de volgorde veranderden ook de bestemmingsevents en zijn teruggenomen. De branch behoudt de oorspronkelijke tracking. |
 | Lokale beoordelingsinstructies | `COMPLETED` | `npm run build` en de lokale statische server zijn uitgevoerd. Homepage, contactpagina, blog en consentscript gaven HTTP 200. Zie [README.md](README.md). |
-| Commit pushen en GitHub en productie controleren | `IN_PROGRESS` | Het eindtestverslag en de lokale beoordelingsinstructies zijn klaar voor de push met `[skip netlify]`. |
+| Commit pushen en GitHub en productie controleren | `COMPLETED` | GitHub toont [`591bc0e`](https://github.com/ALKAVisuals/alkabouwadvies/commit/591bc0e5d66f2586e809ea4b07128a0d1b0e0d53) met de verwachte inhoud van de vijf documenten. `main` en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. |
 
 ## Stap 5
 

@@ -104,7 +104,7 @@ De tests gebruikten de Netlify-build van de projectbranch, Chromium, nagebootste
 | Lokale beoordelingsserver | De homepage, contactpagina, een blogartikel en het consentscript gaven HTTP 200 op de lokale statische server. Zie [README.md](README.md). |
 | Tag Assistant | Niet uitgevoerd. De gewone preview blokkeert de meetloaders. De geïsoleerde browser gebruikt lokaal afgevangen bestemmingen en er is voor deze branch geen afzonderlijke Tag Assistant-testbestemming met veilige meetdoelen ingericht. De laadvolgorde is met de browserwachtrij, scriptrequests en echte leveranciersscripts onderzocht. [Google over consentcontrole met Tag Assistant](https://developers.google.com/tag-platform/security/guides/consent-debugging) |
 | GitHub en productie vóór push | `main` stond op `5d7ef56`, GitHub Pages gebruikte `main:/`, voor de projectbranch was geen open PR en Netlify publiceerde deploy `6aec9c6ca3f06a0ab4f681a2`. |
-| GitHub en productie na push | Volgt na push. |
+| GitHub en productie na push | GitHub toont [`591bc0e`](https://github.com/ALKAVisuals/alkabouwadvies/commit/591bc0e5d66f2586e809ea4b07128a0d1b0e0d53) en de blob-ID’s van de vijf documenten kwamen overeen. Er waren nul GitHub-deployments voor de projectbranch. `main` stond op `5d7ef56` en Netlify publiceerde nog deploy `6aec9c6ca3f06a0ab4f681a2`. |
 
 ### Bewezen bevindingen
 

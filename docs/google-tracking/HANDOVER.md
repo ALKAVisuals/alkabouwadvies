@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 11.17 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 11.18 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
-- Laatste afgeronde stap — stap 3, cookiebanner en Google Consent Mode V2.
-- Huidige status — stap 4 is uitgevoerd. Het eindtestverslag is klaar voor verificatie op GitHub.
+- Laatste afgeronde stap — stap 4, testen en controleren.
+- Huidige status — stap 5 wacht op instructie van de opdrachtgever.
 
 ## Laatst uitgevoerd
 
@@ -24,7 +24,7 @@ De banner behoudt de bestaande zwart-gouden vormgeving en gebruikt Inter. De dri
 
 De lokale build en 67 tests slaagden. Geïsoleerde browsertests dekten de 31 actieve pagina’s, de 33 uitgesloten HTML-paden, toestemmingsopties, preview, de dienstenkiezer en 29 contact- en offerteformulieren. Een trage GA4-response kan een tweede aanvraag voor dezelfde GA4-bibliotheek opleveren. Geteste volgordewijzigingen veranderden ook bestemmingsevents en zijn teruggenomen.
 
-De bestaande Timer, de native leadactie en de GA4-leadimport staan in Ads alle drie primair. De 60-secondenactie is in een geïsoleerde browser op de contactpagina gekoppeld aan een afgevangen Ads-verzoek. Ook zijn afwijkende URL-parameters in een afgevangen Ads-request aangetoond. [TEST_RESULTS.md](TEST_RESULTS.md) bevat het onderscheid tussen geobserveerde requests, historische Ads-conversies en openstaande beslissingen vóór productie. [README.md](README.md) bevat de lokale beoordelingsinstructies.
+De bestaande Timer, de native leadactie en de GA4-leadimport staan in Ads alle drie primair. De 60-secondenactie is in een geïsoleerde browser op de contactpagina gekoppeld aan een afgevangen Ads-verzoek. Ook zijn afwijkende URL-parameters in een afgevangen Ads-request aangetoond. [TEST_RESULTS.md](TEST_RESULTS.md) bevat het onderscheid tussen geobserveerde requests, historische Ads-conversies en openstaande beslissingen vóór productie. [README.md](README.md) bevat de lokale beoordelingsinstructies. GitHub toont [`591bc0e`](https://github.com/ALKAVisuals/alkabouwadvies/commit/591bc0e5d66f2586e809ea4b07128a0d1b0e0d53) met alle vijf documenten. De gepubliceerde Netlify-deploy en `main` bleven op de uitgangswaarden.
 
 ## Beslissingen en openstaande controles
 
@@ -36,4 +36,4 @@ De bestaande Timer, de native leadactie en de GA4-leadimport staan in Ads alle d
 
 ## Eerstvolgende actie en toestemming
 
-Push en verifieer het eindtestverslag op GitHub en controleer Netlify. Wacht vervolgens op instructie voor stap 5. Maak geen publicatiebesluit zolang de beleidsafwijkingen en conversieverificatie openstaan. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
+Wacht op instructie voor stap 5. Maak geen publicatiebesluit zolang de beleidsafwijkingen en conversieverificatie openstaan. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.

@@ -59,7 +59,7 @@ Commit `docs: record step three verification [skip netlify]`. De voortgang, over
 
 ## 4 december 2026 · Stap 4
 
-Commit `docs: record tracking and form acceptance tests [skip netlify]`.
+Commit [`591bc0e`](https://github.com/ALKAVisuals/alkabouwadvies/commit/591bc0e5d66f2586e809ea4b07128a0d1b0e0d53) op `feature/google-tracking-update`.
 
 | Onderdeel | Wijziging en reden |
 | --- | --- |
@@ -67,3 +67,7 @@ Commit `docs: record tracking and form acceptance tests [skip netlify]`.
 | `TEST_RESULTS.md` | Leg eindtests, afgevangen requests, de alleen-lezen Ads-controle en openstaande livegangbeslissingen vast. |
 | `PROGRESS.md` en `HANDOVER.md` | Registreer de gecontroleerde scope, de onbevestigde bestemmingsmeting en de overdracht naar stap 5. |
 | `CHANGELOG.md` | Leg de documentatiewijzigingen vast. Na hertest van de alternatieve laadvolgorde is de bestaande websitecode behouden. |
+
+## 4 december 2026 · Verificatie van stap 4
+
+Commit `docs: record step four verification [skip netlify]`. De voortgang, overdracht en testresultaten bevatten de verificatie van de vijf documenten op GitHub en de vergelijking met de eerder gepubliceerde versie.
