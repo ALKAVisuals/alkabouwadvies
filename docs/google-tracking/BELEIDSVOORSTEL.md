@@ -2,6 +2,10 @@
 
 **Status `AWAITING_APPROVAL`**. Deze tekst is bedoeld voor beoordeling. De publicatiebestanden en cookiebanner bevatten nog de bestaande teksten. Gebruik de passages over minimale URL-gegevens en verbeterde conversies pas nadat de verwerking voor alle betrokken tags is gecontroleerd en de werking overeenkomt met de beschrijving. Een aangepaste verklaring vervangt die technische controle niet.
 
+### Beoordeling in stap 6
+
+De tekst wacht op afzonderlijk akkoord. De test van Alleen analyse laadde de directe GA4-tag, waarvan de publieke configuratie ook een Ads-bestemming bevat. De runtime bouwde daarbij een aanvullend `/ccm/collect`-verzoek met een apart klik-ID op. Bij conversietoestemming kwam in een aanvullend verzoek de onbewerkte URL voor. Stel de passages over minimale URL-gegevens en de afbakening van Alleen analyse pas definitief vast nadat deze paden zijn gecorrigeerd en veilig geverifieerd. De geteste e-mailwaarde verscheen niet in meetverzoeken. Verifieer de geconfigureerde automatische gebruikersgegevens en `user_data` ook bij overige relevante triggers vóór toepassing van de tekst. [Testresultaten stap 6](TEST_RESULTS.md#63--url-en-gebruikersgegevens)
+
 ## Cookiebanner
 
 Behoud de drie gelijkwaardige knoppen en de bestaande vormgeving. Voorgestelde toelichting in de banner:

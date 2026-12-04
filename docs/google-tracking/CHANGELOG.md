@@ -109,3 +109,7 @@ Documenteer de initiator van `/ccm/collect`, het aparte Ads-klik-ID-veld bij All
 ## 4 december 2026 · Stap 6.4, technische conversiecontrole
 
 Leg het onderscheid vast tussen website-events, afgevangen Ads-verzoeken en conversies bij de bestemmingen. Bestaande conversieacties, importen en accountinstellingen zijn behouden.
+
+## 4 december 2026 · Stap 6.5, eindcontrole en overdracht
+
+Leg de geslaagde regressie, de actuele beleidsafwijkingen en de resterende blokkades vast. Documenteer de testmiddelen die de beheerder kan aanmaken of aanwijzen om de volgende sessie direct te laten hervatten.

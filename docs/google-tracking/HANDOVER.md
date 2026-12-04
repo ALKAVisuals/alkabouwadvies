@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 15.48 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 15.56 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 5, laatste correctie en eindbeoordeling.
-- Huidige status — stap 6 loopt op de projectbranch. De uitrol is NOG NIET GEREED VOOR LIVEGANG.
+- Huidige status — stap 6 is lokaal uitgevoerd. Een onafhankelijke GTM-testcontainer en meetbestemmingen ontbreken. De uitrol is NOG NIET GEREED VOOR LIVEGANG.
 
 ## Laatst uitgevoerd
 
@@ -40,12 +40,19 @@ De timer, telefoon- en e-mailklikken, native offerteactie en GA4-lead zijn als a
 - De directe documentatiepush gebruikte `[skip netlify]`. GitHub Pages gebruikt `main` en het Netlify-productie-ID vóór en na die push is `6aec9c6ca3f06a0ab4f681a2`. De connector toont geen volledige Netlify-branchinstellingen en GitHub blokkeerde inzage in webhooks.
 - Commits — baseline `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`, voorbereidingscommit [`e120774`](https://github.com/ALKAVisuals/alkabouwadvies/commit/e12077401d9c6ed29f37e19066fe9ac4d8e64b78) en verificatiecommit `docs: record GitHub and deployment verification [skip netlify]`.
 
-## Eerstvolgende actie en toestemming
+## Overdracht na stap 5
 
 De einddocumentatie [`0fa1955`](https://github.com/ALKAVisuals/alkabouwadvies/commit/0fa1955c4c6cbfdfc88d6e7552e57bd5472ade2a) is geverifieerd op GitHub. `main` en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. Wacht op expliciete goedkeuring voor vervolg. Vraag toestemming voor een geïsoleerde GTM-opzet waarin de openstaande verwerking en het enkele GA4-laadpad kunnen worden geverifieerd. Het beleidstekstvoorstel vereist afzonderlijk akkoord vóór toepassing. Maak geen publicatiebesluit zolang de beleidsafwijkingen en conversieverificatie openstaan. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
 
 ## Stap 6 · Hervatpunt
 
-De eigenaar heeft stap 6 vrijgegeven voor lokaal onderzoek en voor een afzonderlijke, ongepubliceerde testopstelling. De lokale Chromium-proeven spelen publieke Google-scripts af met nagebootste productiehostnamen, geblokkeerde DNS en lokale netwerkantwoorden. Herhaal voor 6.2 de seriële laadvariant in de testcontainer zodra die beschikbaar is. De lokale proeven halen GA4 eenmaal op, maar laten het behoud van alle native Ads-labels open. Verifieer voor 6.3 afzonderlijk de automatische paginaweergave uit GTM en de Ads-bestemming die al in de directe GA4-tag zit. Het aanvullende verzoek kan de onbewerkte pagina-URL bevatten. Bij Alleen analyse kan het een klik-ID buiten `page_location` bevatten. Het actuele bewijs komt in [TEST_RESULTS.md](TEST_RESULTS.md#stap-6--resterende-technische-blokkades).
+De eigenaar heeft stap 6 vrijgegeven voor lokaal onderzoek en voor een afzonderlijke, ongepubliceerde testopstelling. De voortgang voor elke deelwerkzaamheid en de actuele blokkades staan in [PROGRESS.md](PROGRESS.md#stap-6--resterende-technische-blokkades). De branch bevat uitsluitend documentatiecommits bovenop de websitecode van `add12c5`. De [proeven](TEST_RESULTS.md#stap-6--resterende-technische-blokkades) gebruikten lokaal afgespeelde Google-scripts, nagebootste hosts en afgevangen requests.
 
-Voor Tag Assistant en bestemmingsontvangst is toegang nodig tot een **nieuwe GTM-webcontainer** en een eigen ongepubliceerde werkruimte, een **afzonderlijke GA4-testproperty met webstream** en **afzonderlijke Ads-testacties buiten het productieaccount**. De beheerder kan die middelen aanmaken of aanwijzen, bewerk- en previewtoegang tot de testcontainer geven en de container-ID, het testmeet-ID en de Ads-testbestemmingen aanleveren. Gebruik een geïsoleerde testhost en vervang alle productiebestemmingen vóór het openen van Preview. Verifieer ook de Google-tagbestemmingen en eventuele gekoppelde imports. Laat productie-GTM, productieconversies en bestaande werkruimtes buiten deze opstelling.
+1. De beheerder maakt een afzonderlijke GTM-webcontainer en werkruimte aan of wijst een bestaande testcontainer aan. Geef bewerk- en previewtoegang tot die testwerkruimte en deel de publieke GTM-ID. Verbind de testcontainer desgewenst met de beschikbare GTM-connector.
+2. Maak een afzonderlijke GA4-testproperty met webstream aan. Deel het meet-ID en geef inzage in DebugView voor ontvangstcontrole. Wijs uitsluitend afzonderlijke Ads-testbestemmingen buiten het productieaccount aan die voor dit soort tests zijn ingericht. Deel de test-ID’s en labels en geef inzage in de ontvangst. Laat de teststream ongekoppeld van productie.
+3. Controleer vóór Preview dat elke bestemming, import en eventuele automatische koppeling uitsluitend naar de testmiddelen verwijst. Gebruik een geïsoleerde host. Test eerst met geblokkeerde uitgaande requests, vervolgens met de afzonderlijke testbestemmingen voor zover ontvangst daar mogelijk is. Laat de container ongepubliceerd.
+4. Herneem voor 6.2 de seriële laadvariant. Start bij opgeslagen conversietoestemming lokaal eerst GTM. Laat bij een upgrade vanaf Alleen analyse de lopende directe GA4-aanvraag afronden. Controleer terugval bij scriptfouten en onvolledige initialisatie. Vergelijk met de referentie en verifieer alle native labels en de GA4-lead.
+5. Herneem voor 6.3 de automatische Ads-paginaweergave en de Ads-bestemming in de rechtstreekse GA4-tag. Controleer op aanvullende URL-velden, alle drie toegestane advertentieklik-ID’s, automatische herkenning en de `user_data`-koppeling. Houd `ad_user_data` en `ad_personalization` op `denied`.
+6. Bevestig in Tag Assistant en bij de testbestemmingen de ondersteunde laadvolgorde en aantallen per actie. Behoud alle productieconversies en de primaire/secundaire inrichting. Leg de feitelijke resultaten vast en leg het [beleidsvoorstel](BELEIDSVOORSTEL.md) afzonderlijk voor. Wacht vervolgens op definitieve goedkeuring voor vervolg richting livegang.
+
+Voor lokaal herhalen van de gerichte proeven kan de volgende sessie de website bouwen met `npm run build` en de publieke `gtm.js` en `gtag/js` als bestanden ophalen. Speel de bestanden af via browserinterceptie op nagebootste hosts. Gebruik een schoon browserprofiel, blokkeer DNS, proxy en serviceworkers en laat geen route naar het open netwerk door. Start voor de laadproef met 700–800 ms vertraging op `gtag/js`. Vergelijk Network-initiators, locatie- en klik-ID-velden, labels en `generate_lead` per scenario. Gebruik een synthetische extra queryparameter en synthetische contactgegevens.

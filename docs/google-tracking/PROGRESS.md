@@ -77,13 +77,14 @@ De Netlify-connector geeft de huidige publicatie en deploycontext terug. De voll
 
 ## Stap 6 · Resterende technische blokkades
 
-**Status `IN_PROGRESS`**. Werkbasis `add12c5`.
+**Status `BLOCKED`**. Lokale proeven afgerond vanaf `add12c5`. Afzonderlijke testmiddelen zijn nodig om de resterende meetpaden en ontvangst te valideren.
 
 | Deelwerkzaamheid | Status | Resultaat |
 | --- | --- | --- |
 | 6.1 · Lokale testopstelling | `COMPLETED` | Chromium met lokaal nagebootste responses, geblokkeerde DNS, afgevangen meetrequests en lokale kopieën van publieke leveranciersscripts. Geen metingen of formulieren naar productie. |
 | 6.1 · Testcontainer en bestemmingen | `BLOCKED` | De GTM-connector toont geen gekoppelde containers. Er is nog geen afzonderlijke GA4-teststream of Ads-testbestemming beschikbaar. De benodigde inrichting en rechten staan in [HANDOVER.md](HANDOVER.md#stap-6--hervatpunt). |
 | 6.2 · Eén GA4-initialisatie | `BLOCKED` | Een lokaal prototype haalt GA4 eenmaal op en herstelt bij gesimuleerde GTM-uitval. Behoud van de afzonderlijke native Ads-verzoeken is onvoldoende aangetoond. Websitecode behouden. |
-| 6.3 · URL en gebruikersgegevens | `BLOCKED` | De Google-runtime verstuurt aanvullende URL-gegevens buiten `page_location`. Bij Alleen analyse is een klik-ID aangetroffen in een apart veld. De geteste varianten voldoen nog niet aan URL-minimalisatie en behoud van klik-ID’s bij conversietoestemming. |
+| 6.3 · URL en gebruikersgegevens | `BLOCKED` | De Google-runtime bouwt aanvullende URL-gegevens op buiten `page_location`. Bij Alleen analyse is een klik-ID aangetroffen in een apart veld. De geteste varianten voldoen nog niet aan URL-minimalisatie en behoud van klik-ID’s bij conversietoestemming. |
 | 6.4 · Conversies behouden, lokale controle | `COMPLETED` | Eén website-leadevent per geslaagde test-POST. De vier native Ads-labels en de afzonderlijke GA4-lead zijn geobserveerd. Bestemmingsontvangst en ontdubbeling staan open bij 6.5. |
-| 6.5 · Eindcontrole | `NOT_STARTED` | Tag Assistant en ontvangstcontrole vereisen veilige testbestemmingen. |
+| 6.5 · Lokale regressie en beleidstoets | `COMPLETED` | Build, 67 tests, scope, banner, beide formulierpaden en dienstenkiezer gecontroleerd. De beleidsvoorstellen voor URL en gebruikersgegevens wachten op verdere verificatie en afzonderlijk akkoord. |
+| 6.5 · Tag Assistant en bestemmingsontvangst | `BLOCKED` | Vereist een ongepubliceerde testcontainer en verifieerbare afgescheiden GA4- en Ads-bestemmingen. De website is nog niet gereed voor livegang. |

@@ -73,7 +73,7 @@ Gebruik bij browsertests netwerkblokkering of synthetische netwerkantwoorden om 
 
 ## Beoordeling voor livegang
 
-**NOG NIET GEREED VOOR LIVEGANG.** De gedeelde pagina-URL voor Google wordt nu gefilterd volgens de gekozen toestemming. De dubbele GA4-bibliotheekaanvraag bij een laadwedstrijd en een aanvullend Google-verzoek met de onbewerkte URL blijven open. De bestaande timer en klikacties zijn bewust gekozen en blijven behouden. Zie [testresultaten](TEST_RESULTS.md#stap-5--definitieve-technische-beoordeling-4-december-2026) en het [beleidstekstvoorstel](BELEIDSVOORSTEL.md).
+**NOG NIET GEREED VOOR LIVEGANG.** Stap 6 heeft de dubbele GA4-aanvraag en de aanvullende URL-verwerking lokaal onderzocht. De laadvariant met één GA4-aanvraag vereist nog bewijs voor de native Ads-paden. De Google-runtime kan daarnaast een onbewerkte locatie naar `/ccm/collect` opnemen en bij Alleen analyse een apart Ads-klik-ID opbouwen. De actieve branch bevat de eerder geteste websitecode van stap 5. [Testresultaten](TEST_RESULTS.md#stap-6--resterende-technische-blokkades) · [Hervatpunt](HANDOVER.md#stap-6--hervatpunt) · [Beleidsvoorstel](BELEIDSVOORSTEL.md)
 
 ### Terugdraaien
 
