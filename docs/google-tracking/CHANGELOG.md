@@ -105,3 +105,7 @@ Leg de proeven met GTM als eerste loader, seriële initialisatie bij wijziging v
 ## 4 december 2026 · Stap 6.3, URL en gebruikersgegevens
 
 Documenteer de initiator van `/ccm/collect`, het aparte Ads-klik-ID-veld bij Alleen analyse en de resultaten van de geteste redactiemogelijkheden. De websitecode en de verklaringsteksten zijn niet gewijzigd.
+
+## 4 december 2026 · Stap 6.4, technische conversiecontrole
+
+Leg het onderscheid vast tussen website-events, afgevangen Ads-verzoeken en conversies bij de bestemmingen. Bestaande conversieacties, importen en accountinstellingen zijn behouden.
