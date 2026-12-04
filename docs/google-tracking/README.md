@@ -74,6 +74,21 @@ Gebruik bij browsertests netwerkblokkering of synthetische netwerkantwoorden om 
 
 ## Beoordeling voor livegang
 
+### Actueel besluit · Stap B
+
+**De banner en de teksten zijn op de projectbranch gereed voor beoordeling. De volledige trackingrelease is nog niet gereed voor livegang.** De opdrachtgever heeft bevestigd dat Google de oorspronkelijke Google-tag heeft omgezet naar de Tag Manager-container en dat Google Ads en Google Analytics gekoppelde bestemmingen zijn. Dubbele configuratieopdrachten worden in beide omgevingen genegeerd. De containerkwaliteit staat op **Goed**, de bestaande conversietags zijn aanwezig en de opdrachtgever heeft bij langdurige praktijkcontrole geen dubbeltellingen waargenomen. De gekoppelde inrichting blijft het uitgangspunt. De extra GA4-bibliotheekaanvraag geldt als optimalisatiepunt.
+
+De website filtert nu ook de verwijzende URL die zij via `page_referrer` aan Google meegeeft. De banner vermeldt het beperkte Ads-signaal bij Alleen analyse. Weigeren bij het eerste bezoek vereist geen herlaadactie. De drie gelijkwaardige keuzes, het zwart-goud, Inter, bestaande integraties en de tags op de 31 sitemaproutes blijven behouden. De [definitieve teksten voor goedkeuring](BELEIDSVOORSTEL.md) staan ook in de HTML op de projectbranch. [Gerichte eindtests](TEST_RESULTS.md#stap-b--cookiebanner-en-consent-mode-v2)
+
+**Resterende technische blokkade.** De gekoppelde Google-tag bouwt bij Alleen analyse nog een geredigeerd Ads-verzoek op. Bij conversietoestemming gebruikt het automatische Ads-verzoek soms de oorspronkelijke pagina- en verwijzende URL, inclusief queryparameters. Dat pad passeert de gefilterde parameters die de website meegeeft. De voorsteltekst beschrijft het waargenomen gedrag. Publicatie van een verklaring verhelpt de gegevensstroom zelf niet.
+
+**Eén websitevoorstel, ter beoordeling.** Laat de gekoppelde Google-tag uitsluitend starten na toestemming voor conversiemeting, vanaf een schone paginanavigatie. Behoud functionele URL-keuzes en campagneherkomst in de website voordat de browser naar het schone adres gaat. Laat in het meetadres alleen gevalideerde Google-klik-ID’s toe en laat de navigatie de oorspronkelijke verwijzende URL achterwege. Bij Alleen analyse blijft in dat ontwerp Contentsquare beschikbaar. GA4 zou minder sessies meten. Het voorstel vraagt akkoord op die afweging en een gerichte controle op behoud van de bestaande conversiepaden. De Google-configuratie hoeft daarvoor niet te worden gescheiden.
+
+### Historische afwegingen uit stap 7
+
+Onderstaande voorstellen over verplaatsing van Google-tagbestemmingen zijn met het besluit in stap B afgesloten. Ze blijven hier als documentatie van de eerdere afweging.
+
+
 **De volledige trackingrelease is nog niet gereed voor livegang.** De scope blijft de bestaande Google-tag op 31 reguliere sitemaproutes, de zwart-gouden Inter-banner en Consent Mode V2. De 33 overige HTML-paden blijven buiten de uitrol. Stap 7 gebruikt de bestaande Google-inrichting en de lokale afvang van openbare scripts. De eerder geplande bespreking met Google en afzonderlijke testmiddelen zijn vervallen. [Overdracht](HANDOVER.md#stap-7--hervatpunt)
 
 ### Uitkomst van stap 7

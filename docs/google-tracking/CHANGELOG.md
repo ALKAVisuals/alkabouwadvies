@@ -125,3 +125,7 @@ Voeg `ads_data_redaction` toe bij Alleen analyse en intrekking. Herstel de gefil
 ## 4 december 2026 · Draaiboek scheiding GA4 en Ads
 
 Leg de openbare bestemming- en triggercontrole, uitvoeringsstappen binnen bestaande tags, het productierisico en het terugdraaipad vast. Deze wijziging bestaat uit projectdocumentatie.
+
+## 4 december 2026 · Stap B, banner en definitieve beleidsteksten
+
+Verduidelijk het beperkte signaal naar de gekoppelde Ads-bestemming in de banner en koppel de toelichting aan de dialoog. Behoud de drie keuzes en de huisstijl. Laat een eerste weigering op dezelfde pagina afhandelen. Filter de verwijzende URL in de meegegeven Google-parameter. Werk cookie- en privacyverklaring bij voor goedkeuring en leg het besluit over de bestaande Google-configuratie vast.

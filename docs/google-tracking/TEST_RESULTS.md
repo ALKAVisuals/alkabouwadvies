@@ -239,3 +239,17 @@ De test gebruikte de bestaande build en lokale kopieën van de publieke GA4-, GT
 | Verklaringen | De bestaande tekstkeuze voor alleen analyse, de omschrijving van timer- en klikacties en de garantie over URL- en gebruikersgegevens sluiten nog niet aan op alle geobserveerde paden. De openbare verklaringen zijn niet aangepast. [Beleidsvoorstel](BELEIDSVOORSTEL.md) |
 
 Het verschil in ontvangen en toegerekende Ads-conversies is niet getest. De volledige trackingrelease blijft open wegens het Ads-verzoek bij Alleen analyse, de onbewerkte URL en onbevestigde verwerking en ontvangst. [Voorgestelde instellingen en publicatiestatus](README.md#google-tag--en-gtm-configuratie)
+
+## Stap B · Cookiebanner en Consent Mode V2
+
+Gebruik de eerdere praktijkbevestiging van de opdrachtgever als context voor de conversies. In stap B is geen nieuw onderzoek naar dubbeltelling uitgevoerd. De browserproeven gebruikten een lokale build, afgevangen requests, bestaande openbare leveranciersscripts, geblokkeerde DNS, uitgeschakelde proxy en serviceworkers. Meetverzoeken zijn alleen lokaal afgehandeld of geblokkeerd.
+
+| Controle | Uitkomst |
+| --- | --- |
+| Build en gerichte regressie | Build, 23 consent-, formulier- en attributiechecks en drie gerichte publieke-buildchecks geslaagd. |
+| Banner en weigeren | Desktop 1440 × 900 en mobiel 390 × 844 gaven drie gelijk vormgegeven opties, Inter en de donkere banner. De knop Cookie-instellingen, focus en Escape werkten. Eerst weigeren startte geen meetloaders en herlaadde de pagina niet. |
+| Overgang en intrekking | Alleen analyse startte GA4 en Contentsquare en liet de afzonderlijke GTM-loader uit. Bij conversietoestemming startte GTM en werd advertentieopslag toegestaan. `ad_user_data` en `ad_personalization` bleven `denied`. Volledig intrekken herlaadde de pagina zonder de drie meetloaders. |
+| Referrer en advertentiegegevens | De referentieproef stuurde een synthetische queryparameter in de verwijzende URL mee. Na de wijziging stuurden de geteste GA4-verzoeken bij beide toestemmingsopties alleen het domein en pad van de verwijzer. Bij Alleen analyse bevatte ook het geteste `/ccm/collect`-verzoek de gefilterde verwijzer en geen synthetische klik-ID. Na conversietoestemming bleef de toegestane `gclid` in het GA4-verzoek aanwezig. |
+| Restafwijking | Bij Alleen analyse bleef een geredigeerd Ads-verzoek zichtbaar. Bij conversietoestemming bevatte een aanvullend Ads-verzoek nog de synthetische queryparameters van zowel het eigen pagina-adres als het verwijzende adres. De websiteparameter is daardoor slechts voor de gecontroleerde meetpaden geverifieerd. |
+
+De lokaal afgevangen paden bevestigen geen verwerking bij de bestemming. [Publicatiebesluit en websitevoorstel](README.md#actueel-besluit--stap-b)

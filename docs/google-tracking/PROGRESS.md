@@ -100,3 +100,12 @@ De Netlify-connector geeft de huidige publicatie en deploycontext terug. De voll
 | Onbewerkte URL en gekoppelde Ads-bestemming | `BLOCKED` | `/ccm/collect` blijft mogelijk bij Alleen analyse en bevatte bij conversietoestemming de onbewerkte locatie. De bestaande tagkoppelingen en instellingen vragen beoordeling vóór uitrol. |
 | Behoud van conversies | Gerichte lokale controle | Timer- en linkkliktriggers, één website-leadevent en een afgevangen GA4-lead zijn aangetoond. Native labels en bestemmingsontvangst onbevestigd in deze proef. |
 | Verklaringen en publicatie | `AWAITING_APPROVAL` | Toets vastgelegd. Alleen zuiver visuele banner-CSS komt na afbakening in aanmerking voor een aparte release. [Publicatiestatus](README.md#afzonderlijke-publicatie) |
+
+## Stap B · Definitieve afronding banner en Consent Mode V2
+
+| Onderdeel | Status | Resultaat |
+| --- | --- | --- |
+| Bestaande Google-configuratie | `COMPLETED` | Opdrachtgever bevestigt omzetting naar GTM, gekoppelde Ads- en Analytics-bestemmingen, negeren van dubbele configuratieopdrachten aan beide kanten, kwaliteit Goed en alle conversietags aanwezig. Langdurige praktijkcontrole liet volgens opdrachtgever geen dubbeltellingen zien. Het dubbele bibliotheekverzoek blijft een optimalisatiepunt. |
+| Banner, websiteconsent en referrer | `COMPLETED` | Drie gelijkwaardige keuzes, zwart-goud en Inter. Eerste weigering zonder herladen. Verwijzende URL gefilterd in het websitecommando. [Eindtests](TEST_RESULTS.md#stap-b--cookiebanner-en-consent-mode-v2) |
+| Cookie- en privacyverklaring | `AWAITING_APPROVAL` | Definitieve teksten staan op de featurebranch. [Beleidsteksten](BELEIDSVOORSTEL.md) |
+| Volledige trackingrelease | `BLOCKED` | Ads-signaal bij Alleen analyse en ruwe pagina- en verwijzings-URL in aanvullende Google-verwerking. Eén websitevoorstel met afweging voor de GA4-dekking is vastgelegd. |

@@ -103,6 +103,12 @@
     function loadMeasurement(consent) {
         if (!mayLoadAnalytics(consent)) return;
         loadContentsquare(consent);
+        if (!measurementLoaded && document.referrer) {
+            const referrer = new URL(document.referrer);
+            if (referrer.protocol === 'https:' || referrer.protocol === 'http:') {
+                window.gtag('set', { page_referrer: referrer.origin + referrer.pathname });
+            }
+        }
         const adsConsent = consent.ads === 'granted' ? 'granted' : 'denied';
         // Redact before a withdrawal and restore click IDs only after the grant is queued.
         if (adsConsent === 'denied') {
@@ -172,7 +178,9 @@
         window._uxa.push(['optout']);
         removeGoogleCookies(true);
         removeContentsquareCookies();
-        window.setTimeout(() => window.location.reload(), 0);
+        if (measurementLoaded || contentsquareLoaded) {
+            window.setTimeout(() => window.location.reload(), 0);
+        }
     }
 
     function policyHref() {
@@ -191,11 +199,12 @@
         banner.setAttribute('role', 'dialog');
         banner.setAttribute('aria-modal', 'false');
         banner.setAttribute('aria-labelledby', 'tba-consent-title');
+        banner.setAttribute('aria-describedby', 'tba-consent-description');
         banner.innerHTML = `
             <div class="tba-consent__inner">
                 <div class="tba-consent__copy">
                     <strong id="tba-consent-title" tabindex="-1">Uw keuze voor analyse en conversiemeting</strong>
-                    <p>We onthouden uw keuze. U kunt websiteanalyse met Google Analytics en Contentsquare toestaan, en daarnaast kiezen voor Google Ads-conversiemeting. Advertentiepersonalisatie staat uit. <a href="${policyHref()}">Cookiebeleid</a></p>
+                    <p id="tba-consent-description">Kies voor websiteanalyse met Google Analytics en Contentsquare, of ook voor Google Ads-conversiemeting. Bij Alleen analyse kan Google een beperkt meetsignaal naar de gekoppelde Ads-bestemming sturen. U kunt uw keuze later wijzigen via Cookie-instellingen. <a href="${policyHref()}">Cookiebeleid</a></p>
                 </div>
                 <div class="tba-consent__actions">
                     <button class="tba-consent__button" type="button" data-consent-choice="denied">Weigeren</button>

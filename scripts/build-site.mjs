@@ -122,11 +122,11 @@ for (const pageFile of pageFiles) {
       `    <script src="${assetPrefix}privacy-consent.js" data-gtm-container="GTM-P467L5JC" defer></script>\n`;
   const consentMarkup = pageFile === '404.html'
     ? ''
-    : `<section class="tba-consent" id="tba-consent" style="position:fixed;inset:auto 0 0;z-index:10000" role="dialog" aria-modal="false" aria-labelledby="tba-consent-title">
+    : `<section class="tba-consent" id="tba-consent" style="position:fixed;inset:auto 0 0;z-index:10000" role="dialog" aria-modal="false" aria-labelledby="tba-consent-title" aria-describedby="tba-consent-description">
     <div class="tba-consent__inner">
         <div class="tba-consent__copy">
             <strong id="tba-consent-title" tabindex="-1">Uw keuze voor analyse en conversiemeting</strong>
-            <p>We onthouden uw keuze. U kunt websiteanalyse met Google Analytics en Contentsquare toestaan, en daarnaast kiezen voor Google Ads-conversiemeting. Advertentiepersonalisatie staat uit. <a href="${assetPrefix}cookiebeleid.html">Cookiebeleid</a></p>
+            <p id="tba-consent-description">Kies voor websiteanalyse met Google Analytics en Contentsquare, of ook voor Google Ads-conversiemeting. Bij Alleen analyse kan Google een beperkt meetsignaal naar de gekoppelde Ads-bestemming sturen. U kunt uw keuze later wijzigen via Cookie-instellingen. <a href="${assetPrefix}cookiebeleid.html">Cookiebeleid</a></p>
         </div>
         <div class="tba-consent__actions">
             <button class="tba-consent__button" type="button" data-consent-choice="denied">Weigeren</button>

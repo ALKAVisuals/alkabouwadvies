@@ -197,6 +197,7 @@ test('Google page location permits only Google click identifiers with Ads consen
         consent.indexOf('function policyHref(')
     );
     assert.ok(revokeMeasurement.split(updateCommand)[0].includes(redactedLocation));
+    assert.match(loadMeasurement, /page_referrer: referrer\.origin \+ referrer\.pathname/);
     assert.match(consent, /currentUrl\.searchParams\.get\(parameter\)/);
     assert.match(consent, /CLICK_ID_PATTERN\.test\(value\)/);
     assert.doesNotMatch(consent, /page_location:[^\n]+window\.location\.href/);
@@ -261,6 +262,8 @@ test('banner gives accept and reject on one layer and supports reopening setting
     assert.match(consent, />Weigeren<\/button>/);
     assert.match(consent, />Alleen analyse<\/button>/);
     assert.match(consent, />Analyse \+ conversiemeting<\/button>/);
+    assert.match(consent, /aria-describedby', 'tba-consent-description'/);
+    assert.match(consent, /Bij Alleen analyse kan Google een beperkt meetsignaal naar de gekoppelde Ads-bestemming sturen/);
     assert.match(consent, /data-cookie-settings/);
     assert.match(consent, /setBannerVisible\(true\)/);
 });
@@ -274,12 +277,14 @@ test('city pages are explicitly excluded from this rollout', () => {
 });
 
 test('privacy and cookie policies describe the consent-gated implementation', () => {
-    assert.match(privacy, /tags van Google Analytics en Contentsquare niet geladen/);
-    assert.match(privacy, /bestandsinhoud worden niet naar Google Analytics of Google Ads gestuurd/);
-    assert.match(privacy, /Verbeterde conversies en user-provided data zijn uitgeschakeld/);
+    assert.match(privacy, /Bij Weigeren start de website deze meettags niet/);
+    assert.match(privacy, /De gekoppelde Google-tag kan een beperkt technisch meetsignaal aan Google Ads doorgeven/);
+    assert.match(privacy, /Aanvullende Google Ads-verzoeken kunnen het oorspronkelijke pagina-adres met URL-parameters bevatten/);
+    assert.match(privacy, /De website geeft Google geen toestemming voor gebruik van door gebruikers verstrekte gegevens voor advertentiedoeleinden/);
     assert.match(privacy, /Wanneer wij een contact- of offerteaanvraag intern beoordelen en opvolgen/);
     assert.match(privacy, /Dashboardkopie van een contact- of offerteaanvraag/);
-    assert.match(cookies, /Google Ads-cookies en klik-ID's worden alleen gebruikt als u afzonderlijk ook conversiemeting toestaat/);
+    assert.match(cookies, /Bij Alleen analyse weigert de website advertentieopslag en past zij redactie toe op advertentieklik-ID’s/);
+    assert.match(cookies, /Aanvullende Google Ads-verzoeken kunnen het oorspronkelijke pagina-adres inclusief URL-parameters bevatten/);
     assert.match(cookies, /<strong>_ga<\/strong>/);
     assert.match(cookies, /<strong>_ga_\*<\/strong>/);
     assert.match(cookies, /<strong>_gcl_\*<\/strong>/);

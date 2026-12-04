@@ -1,53 +1,41 @@
-# Voorstel cookiebanner, cookiebeleid en privacyverklaring
+# Definitieve teksten ter goedkeuring
 
-**Status `AWAITING_APPROVAL`**. Deze tekst is bedoeld voor beoordeling. De publicatiebestanden en cookiebanner bevatten nog de bestaande teksten. Gebruik de passages over minimale URL-gegevens en verbeterde conversies pas nadat de verwerking voor alle betrokken tags is gecontroleerd en de werking overeenkomt met de beschrijving. Een aangepaste verklaring vervangt die technische controle niet.
-
-### Beoordeling in stap 6
-
-De tekst wacht op afzonderlijk akkoord. De test van Alleen analyse laadde de directe GA4-tag, waarvan de publieke configuratie ook een Ads-bestemming bevat. De runtime bouwde daarbij een aanvullend `/ccm/collect`-verzoek met een apart klik-ID op. Bij conversietoestemming kwam in een aanvullend verzoek de onbewerkte URL voor. Stel de passages over minimale URL-gegevens en de afbakening van Alleen analyse pas definitief vast nadat deze paden zijn gecorrigeerd en veilig geverifieerd. De geteste e-mailwaarde verscheen niet in meetverzoeken. Verifieer de geconfigureerde automatische gebruikersgegevens en `user_data` ook bij overige relevante triggers vóór toepassing van de tekst. [Testresultaten stap 6](TEST_RESULTS.md#63--url-en-gebruikersgegevens)
+**Status `AWAITING_APPROVAL`.** Onderstaande teksten beschrijven het gedrag op de projectbranch. De publicatiebestanden op de branch bevatten dezelfde teksten. De productieversie is buiten deze wijziging gebleven.
 
 ## Cookiebanner
 
-Behoud de drie gelijkwaardige knoppen en de bestaande vormgeving. Voorgestelde toelichting in de banner:
+> Kies voor websiteanalyse met Google Analytics en Contentsquare, of ook voor Google Ads-conversiemeting. Bij Alleen analyse kan Google een beperkt meetsignaal naar de gekoppelde Ads-bestemming sturen. U kunt uw keuze later wijzigen via Cookie-instellingen. Cookiebeleid
 
-> We onthouden uw keuze. Met Alleen analyse staat u websiteanalyse met Google Analytics en Contentsquare toe. Kiest u ook conversiemeting, dan meten we met Google Ads onder meer bezoeken van 60 seconden, klikken op telefoon- en e-maillinks en geslaagde aanvragen. Advertentiepersonalisatie staat uit. U kunt uw keuze later wijzigen via Cookie-instellingen. Lees het Cookiebeleid.
+Keuzes — **Weigeren**, **Alleen analyse**, **Analyse + conversiemeting**.
 
 ## Cookiebeleid
 
-### Paragraaf 2 · Welke opslag gebruiken wij?
+Gewijzigde tekst voor §2 en §4. De tabel vermeldt nu dat Ads-cookies na toestemming een advertentieklik kunnen koppelen aan betrokkenheid, een telefoon- of e-mailklik of een geslaagde aanvraag. [Volledig cookiebeleid](../../cookiebeleid.html)
 
-> Wij onthouden uw keuze met functionele browseropslag. Op basis van uw keuze Alleen analyse gebruiken wij Google Analytics 4 en Contentsquare voor websiteanalyse. Kiest u Analyse + conversiemeting, dan staat u daarnaast meting voor Google Ads toe. U kunt beide doelen weigeren en uw keuze later wijzigen via Cookie-instellingen. Wij gebruiken deze toestemming niet voor gepersonaliseerde advertenties.
-
-Voorgestelde toelichting bij de `_gcl_*`-cookies — «Helpt na toestemming een Google Ads-klik te koppelen aan gemeten betrokkenheid of contactintentie, zoals een bezoek van 60 seconden, een klik op een telefoon- of e-maillink of een geslaagde aanvraag.» Bevestig de bestaande bewaartermijn voor de daadwerkelijk gebruikte cookies voordat de tabel wordt gepubliceerd.
-
-### Paragraaf 4 · Google Analytics en Google Ads-conversiemeting
-
-> Met uw toestemming voor websiteanalyse gebruiken wij Google Analytics 4 voor gegevens over paginaweergaven, sessies en betrokkenheid. De keuze Alleen analyse geeft geen toestemming voor Google Ads-conversiemeting.
+> Wij onthouden uw keuze in functionele browseropslag. Bij Alleen analyse laden Google Analytics 4 en Contentsquare voor websiteanalyse. Bij Analyse + conversiemeting staat u ook Google Ads-conversiemeting toe. Bij Weigeren start de website deze meettags niet.
 >
-> Als u ook conversiemeting toestaat, meten wij op reguliere pagina’s onder meer het bereiken van 60 seconden nadat de meting op een pagina is gestart, klikken op telefoon- en e-maillinks en geslaagde contact- en offerteaanvragen. Een klik of timer geeft aan dat er belangstelling kan zijn en betekent niet dat er een aanvraag is ontvangen. Een geslaagde formulierverzending kan als meetgebeurtenis worden vastgelegd in Google Analytics en als conversie worden geïmporteerd in Google Ads. Bepaalde acties kunnen ook rechtstreeks door een Google Ads-tag worden gemeten. Wij gebruiken deze metingen om inzicht te krijgen in betrokkenheid en advertentieprestaties.
+> Met uw toestemming voor websiteanalyse gebruiken wij Google Analytics 4 voor onder meer paginaweergaven, sessies en betrokkenheid. Bij Alleen analyse weigert de website advertentieopslag en past zij redactie toe op advertentieklik-ID’s. De gekoppelde Google-tag kan daarbij een technisch meetsignaal naar de Google Ads-bestemming sturen, ook zonder advertentiecookies.
 >
-> Voor conversiemeting beperken wij de meegestuurde pagina-URL tot het domein en pad, met toegestane Google-klik-ID’s wanneer die nodig zijn voor advertentieattributie. Andere URL-parameters, formulierinhoud en contact- of projectgegevens horen niet bij deze meting. Wij geven geen toestemming voor advertentiepersonalisatie of het gebruik van aangeleverde persoonsgegevens voor verbeterde conversies.
-
-Voeg de derde alinea alleen toe nadat de URL-beperking voor **alle** Ads-gerelateerde requests geldt, klik-ID’s buiten de toegestane situatie zijn gecontroleerd en de automatisch ingestelde verwerking van gebruikersgegevens in de gepubliceerde tags is nagegaan. Bevestig afzonderlijk de bestaande GA4- en Ads-bewaartermijnen en laat de huidige alinea daarover daarna aansluiten.
+> Als u ook conversiemeting toestaat, meten wij onder meer wanneer een bezoek 60 seconden duurt, wanneer u op een telefoon- of e-maillink klikt en wanneer u met succes een contact- of offerteaanvraag verstuurt. Een timer of klik geeft een aanwijzing voor belangstelling. Het website-event generate_lead voor een geslaagde aanvraag bevat het formuliertype. Google Ads kan dit event als conversie uit Google Analytics importeren. De bestaande Ads-tags meten bepaalde acties ook rechtstreeks.
+>
+> De website filtert de meegegeven pagina-URL op domein en pad, met geldige Google-klik-ID’s (gclid, gbraid en wbraid) bij toestemming voor conversiemeting. Voor de meegegeven verwijzende URL beperkt de website de gegevens tot domein en pad. Aanvullende Google Ads-verzoeken kunnen het oorspronkelijke pagina-adres inclusief URL-parameters bevatten. De website geeft Google geen toestemming voor advertentiepersonalisatie of voor het gebruik van door gebruikers verstrekte gegevens voor advertentiedoeleinden. De Google-tags hebben ook instellingen voor automatische herkenning van gebruikersgegevens.
+>
+> De Analytics-bewaring voor gebruikers- en gebeurtenisgegevens is 2 maanden en wordt niet verlengd bij nieuwe activiteit. Google Ads verwerkt conversiegegevens volgens de conversieperiode, accountinstellingen en toepasselijke voorwaarden.
+>
+> Komt u via een ChatGPT-advertentie en geeft u toestemming voor conversiemeting, dan kan de website campagnelabels bewaren voor de duur van uw browsersessie. Bij een aanvraag kunnen die labels met de aanvraag naar ons formulier bij Netlify worden meegestuurd om de herkomst te herkennen.
 
 ## Privacyverklaring
 
-### Paragraaf 7 · Delen van gegevens met derden
+§7 benoemt de gekoppelde Google-bestemming en meting van betrokkenheid, klikken en aanvragen. Hieronder staat de nieuwe tekst voor §8. [Volledige privacyverklaring](../../privacybeleid.html)
 
-Vervang de vermelding van Google Analytics en Google Ads door:
-
-> Google Analytics voor websiteanalyse en Google Ads voor advertentieattributie en meting van betrokkenheid en contactintentie. Wij gebruiken deze diensten na de toestemming die voor het betreffende doel nodig is. Betrokkenheid en contactintentie kunnen onder meer blijken uit de tijd op een pagina, een telefoon- of e-mailklik en een geslaagde contact- of offerteaanvraag.
-
-### Paragraaf 8 · Websiteanalyse, conversiemeting en cookies
-
-> Met uw toestemming voor websiteanalyse gebruiken wij Google Analytics 4 en Contentsquare om te zien hoe de website wordt gebruikt. Kiest u ook voor conversiemeting, dan meten wij met Google Ads onder meer bezoeken van 60 seconden, telefoon- en e-mailklikken en geslaagde contact- en offerteaanvragen. Het website-event voor geslaagde formulierverzendingen bevat het formuliertype. Google Ads kan dit als GA4-conversie ontvangen. Sommige acties worden ook via een afzonderlijke Ads-tag gemeten.
+> Met uw toestemming voor websiteanalyse gebruiken wij Google Analytics 4 en Contentsquare voor inzicht in websitegebruik, navigatie en interacties. Bij Alleen analyse weigert de website advertentieopslag en past zij redactie toe op advertentieklik-ID’s. De gekoppelde Google-tag kan een beperkt technisch meetsignaal aan Google Ads doorgeven. Bij Weigeren start de website deze meettags niet.
 >
-> Wij beperken de pagina-URL voor de meting tot het domein en pad en, bij de toepasselijke advertentietoestemming, toegestane Google-klik-ID’s. Formulierinhoud, contactgegevens en projectgegevens horen niet bij deze meting. Wij geven geen toestemming voor verwerking van aangeleverde persoonsgegevens voor advertentiedoeleinden of voor advertentiepersonalisatie.
+> Geeft u ook toestemming voor conversiemeting, dan meten wij onder meer bezoeken van 60 seconden, klikken op telefoon- en e-maillinks en geslaagde contact- en offerteaanvragen. Ons website-event generate_lead bevat het formuliertype en kan als conversie in Google Ads worden geïmporteerd. De bestaande Ads-tags meten bepaalde acties ook rechtstreeks.
 >
-> U kunt beide doelen weigeren, alleen websiteanalyse toestaan of ook conversiemeting toestaan. U kunt uw keuze altijd intrekken of wijzigen via Cookie-instellingen. Zie het Cookiebeleid voor de gebruikte cookies, de bewaartermijnen en de ontvangers.
+> De website geeft een gefilterde pagina-URL door, met geldige advertentieklik-ID’s alleen bij toepasselijke toestemming. Voor de meegegeven verwijzende URL beperkt de website de gegevens tot domein en pad. Aanvullende Google Ads-verzoeken kunnen het oorspronkelijke pagina-adres met URL-parameters bevatten. Google-tags kunnen volgens hun instellingen gegevens op een pagina herkennen. De website geeft Google geen toestemming voor gebruik van door gebruikers verstrekte gegevens voor advertentiedoeleinden of voor advertentiepersonalisatie.
+>
+> De website kan na toestemming voor conversiemeting campagnelabels van ChatGPT-advertenties gebruiken om de herkomst van een aanvraag te herkennen. De labels kunnen met de aanvraag bij onze formulierverwerker Netlify terechtkomen.
+>
+> Wij sturen geen eigen gebruikersidentiteit, klantnummer, formulierinhoud of aangepaste persoonsgegevens naar Contentsquare. Waarden die in invoervelden en tekstvakken worden getypt, worden door de Contentsquare-tag gemaskeerd. U kunt uw keuze later wijzigen of intrekken via Cookie-instellingen. Zie het Cookiebeleid voor de gebruikte cookies, de bewaartermijnen en de ontvangers.
 
-Behoud de bestaande, afzonderlijke uitleg van Contentsquare en de bediening van de knop Cookie-instellingen. Gebruik de tweede alinea pas nadat de definitieve dataminimalisatie en werking van de tags zijn bevestigd.
-
-## Toets in stap 7
-
-De knoppen en de algemene omschrijving blijven bruikbaar als concept. Beschrijf in cookiebeleid §4 dat GA4 en Contentsquare bij Alleen analyse kunnen laden. Laat in de uiteindelijke beschrijving van conversiemeting de 60-secondenactie, telefoon- en e-mailklikken en beide bestaande aanvraagpaden terugkomen. Gebruik de claims over de URL, een analysekeuze zonder Ads-verwerking en automatisch opgepikte gebruikersgegevens pas wanneer het feitelijke meetgedrag ermee overeenkomt. De websitecode beperkt nu klik-ID’s in de gemeten analyseverzoeken. Het aanvullende Ads-verzoek en de onbewerkte URL elders blijven open. Laat de concepttekst afzonderlijk goedkeuren vóór publicatie. [Gerichte testresultaten](TEST_RESULTS.md#stap-7--praktische-afronding)
+De resterende gegevensstroom en het voorstel om die aan de websitekant te beperken staan in het [publicatiebesluit](README.md#actueel-besluit--stap-b).
