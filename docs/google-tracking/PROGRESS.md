@@ -63,7 +63,7 @@
 
 ## Stap 5 · Laatste correcties en beoordeling
 
-**Status `IN_PROGRESS`**
+**Status `COMPLETED` · NOG NIET GEREED VOOR LIVEGANG**
 
 | Deelwerkzaamheid | Status | Resultaat |
 | --- | --- | --- |
@@ -71,6 +71,6 @@
 | GA4-laadvolgorde en meetpaden onderzoeken | `COMPLETED` | Een prototype met GTM als eerste loader gaf één GA4-aanvraag en behield de onderzochte meetrequests. Het verlegt de verantwoordelijkheid voor het starten van GA4 naar GTM. Overgangen en terugval bij scriptuitval zijn onvoldoende bevestigd. De bestaande laadvolgorde is gehandhaafd. |
 | URL-gegevens, gebruikersgegevens en verklaringsteksten | `COMPLETED` | `privacy-consent.js` geeft een gefilterde pagina-URL via de officiële Google-tagparameter door. Klik-ID’s worden alleen bij advertentietoestemming opgenomen in deze URL en bij intrekking gewist uit de parameter. Een aanvullend Google-verzoek blijft de onbewerkte URL gebruiken. Het [beleidstekstvoorstel](BELEIDSVOORSTEL.md) staat los van deze codewijziging. |
 | Definitieve regressietests en beoordeling | `COMPLETED` | Build, 67 tests, scope, consent, integraties, 29 formulieren en responsiviteit geslaagd. De extra GA4-aanvraag en ongefilterde URL in het aanvullende Google-verzoek blijven blokkades. Eindbeoordeling NOG NIET GEREED VOOR LIVEGANG. |
-| Commit, push en GitHub-verificatie | `IN_PROGRESS` | Analyse [`d903216`](https://github.com/ALKAVisuals/alkabouwadvies/commit/d90321666a41cfb0f657b00ca669ab2ad33e7ad4) en URL-correctie [`8a3e58a`](https://github.com/ALKAVisuals/alkabouwadvies/commit/8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a) zijn gepusht. Verificatie van de einddocumentatie volgt na push. |
+| Commit, push en GitHub-verificatie | `COMPLETED` | Analyse, URL-correctie en eindrapport [`0fa1955`](https://github.com/ALKAVisuals/alkabouwadvies/commit/0fa1955c4c6cbfdfc88d6e7552e57bd5472ade2a) op GitHub gecontroleerd. De projectbranch heeft geen GitHub-deployment. Het `main`-referentiepunt en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. |
 
 De Netlify-connector geeft de huidige publicatie en deploycontext terug. De volledige regels voor branch-deploys staan buiten die weergave. GitHub gaf HTTP 403 bij het uitlezen van repositorywebhooks. De gecontroleerde workflows en voorzorg voor de directe documentatiepush staan in [TEST_RESULTS.md](TEST_RESULTS.md).

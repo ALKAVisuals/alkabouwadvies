@@ -88,4 +88,8 @@ Commit [`8a3e58a`](https://github.com/ALKAVisuals/alkabouwadvies/commit/8a3e58ac
 
 ## 4 december 2026 · Stap 5, eindcontrole en rollback
 
-Commit `docs: capture final tracking tests and rollout decision [skip netlify]`. Leg testresultaten, behouden instellingen, openstaande verificaties, livegangbeoordeling, lokaal bekijken en rollback vast.
+Commit [`0fa1955`](https://github.com/ALKAVisuals/alkabouwadvies/commit/0fa1955c4c6cbfdfc88d6e7552e57bd5472ade2a). Leg testresultaten, behouden instellingen, openstaande verificaties, livegangbeoordeling, lokaal bekijken en rollback vast.
+
+## 4 december 2026 · Verificatie van stap 5
+
+Commit `docs: verify final project branch and production reference [skip netlify]`. Leg de GitHub-verificatie van de projectcommits en de ongewijzigde Netlify-productiereferentie vast.

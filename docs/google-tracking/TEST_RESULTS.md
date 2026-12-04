@@ -147,7 +147,7 @@ De Netlify-build draaide lokaal in Chromium met nagebootste hostnamen, geblokkee
 | Aangeleverde gegevens | Geen geteste synthetische e-mailwaarde of bijbehorende hash en geen `em`-parameter gevonden in de afgevangen verzoeken uit de proef. De openbare container bevat nog automatische herkenning en een `user_data`-koppeling. Dit ene onderzochte pad bewijst geen volledige afwezigheid van verwerking in alle tagpaden. |
 | Dubbele GA4-aanvraag | Met één snelle respons werd één GA4-bibliotheekaanvraag gemeten. Bij vertraagde GA4-responses, en incidenteel ook bij normale reactiesnelheid, vroeg de Google-runtime een tweede bibliotheek voor hetzelfde meet-ID aan. In de gemeten formuliertest was één GA4-leadrequest zichtbaar. De test op afwezigheid van een dubbele bibliotheekaanvraag is **niet geslaagd**. |
 | Tag Assistant en bestemmingsontvangst | Niet uitgevoerd. De normale preview blokkeert tagging. Er is geen afzonderlijke geautoriseerde testbestemming met veilige meetdoelen voor deze branch. De browsertest ziet opgebouwde requests en verifieert geen ontvangen, toegerekende of voor biedingen gebruikte conversies. [Google over controle met Tag Assistant](https://developers.google.com/tag-platform/security/guides/consent-debugging) |
-| GitHub en productie na push | Volgt na push van het eindverslag. |
+| GitHub en productie na push | Analyse, URL-correctie en eindrapport [`0fa1955`](https://github.com/ALKAVisuals/alkabouwadvies/commit/0fa1955c4c6cbfdfc88d6e7552e57bd5472ade2a) staan op GitHub. De projectbranch had nul GitHub-deployments. GitHub Pages gebruikte `main:/`, `main` stond op `5d7ef56` en Netlify publiceerde nog deploy `6aec9c6ca3f06a0ab4f681a2`. |
 
 ### Beoordeling van de laadvarianten
 
@@ -166,4 +166,4 @@ In een tweede prototype startte na conversietoestemming alleen GTM rechtstreeks.
 2. **Eén GA4-initialisatiepad.** Bevestig in die werkruimte één ondersteunde initialisatie, met behoud van GA4 bij Alleen analyse, Ads-labels bij conversietoestemming en een aantoonbare terugval of herstelroute bij uitval. Laat zien dat de timer, klikken en afzonderlijke leadpaden blijven werken en verifieer de verwerking bij de bestemmingen.
 3. **Beleid.** Beoordeel de [voorgestelde teksten](BELEIDSVOORSTEL.md) en keur concrete aanpassingen pas goed als de uiteindelijke gegevensverwerking daarbij aansluit. De huidige beleidspagina’s zijn ongewijzigd.
 
-De lokaal geteste instructies en rollback staan in [README.md](README.md). De werkende code van stappen 2 en 3 is behouden. Stap 5 wijzigt alleen het doorgeven van de gefilterde pagina-URL en de documentatie.
+De lokaal geteste instructies en rollback staan in [README.md](README.md). De lokale homepage, contactpagina, een blogartikel en het actuele consentscript gaven HTTP 200. De inverse codepatch is met `git apply --reverse --check` gecontroleerd. De werkende code van stappen 2 en 3 is behouden. Stap 5 wijzigt alleen het doorgeven van de gefilterde pagina-URL en de documentatie.
