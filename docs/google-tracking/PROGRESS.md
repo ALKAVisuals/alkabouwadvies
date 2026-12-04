@@ -35,12 +35,23 @@
 | Volledige scope en geïsoleerde browser testen | `COMPLETED` | Build en 67 tests geslaagd. Alle 31 sitemaproutes, 33 uitgesloten bronbestanden, productiehosts, preview-isolatie en consentovergangen zijn gecontroleerd. |
 | Commit pushen en GitHub en productie controleren | `COMPLETED` | GitHub toont [`6181a99`](https://github.com/ALKAVisuals/alkabouwadvies/commit/6181a99ece675b359b9e7345e1f2a44465357660) met de verwachte inhoud van alle tien gewijzigde bestanden. `main` en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. |
 
-## Stappen 3–5
+## Stap 3 · Cookiebanner en Google Consent Mode V2
+
+**Status `IN_PROGRESS`**
+
+| Deelwerkzaamheid | Status | Resultaat |
+| --- | --- | --- |
+| Projectdocumentatie lezen en branch synchroniseren | `COMPLETED` | De schone checkout is gelijk aan GitHub-commit `04ca6b5`. |
+| Bestaande banner, consent en beleid toetsen | `COMPLETED` | De nulmeting gaf 436 px bannerhoogte op tablet. Cookie- en privacybeleid beperken meting tot de beschreven paginagegevens en geslaagde aanvragen. Afwijkende Ads-tagpaden zijn vastgelegd voor controle vóór productie. |
+| Gerichte wijzigingen doorvoeren | `COMPLETED` | Bestaand zwart-goud, Inter en drie gelijkwaardige knoppen. Heropenen toont de huidige keuze. `ad_user_data` en `ad_personalization` zijn altijd `denied`. |
+| Geïsoleerde tests en screenshots | `COMPLETED` | Bouw, 67 tests, geïsoleerde browsercontroles en vier screenshots geslaagd. Intrekking is ook tussen twee tabbladen getest. |
+| Commit pushen en GitHub en productie controleren | `IN_PROGRESS` | Code, documentatie en screenshots zijn klaar voor de push met `[skip netlify]`. |
+
+## Stappen 4–5
 
 | Stap | Status | Openstaande werkzaamheden |
 | --- | --- | --- |
-| 3 · Cookiebanner en Consent Mode V2 | `AWAITING_APPROVAL` | Wacht op instructie. Onderzoek keuzeovergangen en de weergave van de bestaande banner. Voer benodigde wijzigingen, toetsenbordcontrole en screenshots uit. |
-| 4 · Testen en controleren | `NOT_STARTED` | Voer de browser-, meet-, formulier-, dienstenkiezer-, responsiviteits- en previewtests uit onder de geldende randvoorwaarden. [TEST_RESULTS.md](TEST_RESULTS.md) bevat de detailpunten. |
+| 4 · Testen en controleren | `AWAITING_APPROVAL` | Wacht op instructie. Voer de browser-, meet-, formulier-, dienstenkiezer-, responsiviteits- en previewtests uit onder de geldende randvoorwaarden. [TEST_RESULTS.md](TEST_RESULTS.md) bevat de detailpunten. |
 | 5 · Afronding en goedkeuring | `NOT_STARTED` | Controleer de diff, pagina’s, tests, screenshots en terugdraaibaarheid. Lever beoordelingsinstructies. Vraag toestemming voor een eventuele concept-PR, merge en publicatie. |
 
 De Netlify-connector geeft de huidige publicatie en deploycontext terug. De volledige regels voor branch-deploys staan buiten die weergave. GitHub gaf HTTP 403 bij het uitlezen van repositorywebhooks. De gecontroleerde workflows en voorzorg voor de directe documentatiepush staan in [TEST_RESULTS.md](TEST_RESULTS.md).

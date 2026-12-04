@@ -40,3 +40,15 @@ Commit [`6181a99`](https://github.com/ALKAVisuals/alkabouwadvies/commit/6181a99e
 ## 4 december 2026 · Verificatie van stap 2
 
 Commit `docs: record step two verification [skip netlify]`. De voortgang, overdracht en testresultaten bevatten de verificatie van de implementatiecommit op GitHub en de vergelijking met de eerder gepubliceerde versie.
+
+## 4 december 2026 · Stap 3
+
+Commit `fix: align cookie banner and consent mode [skip netlify]`.
+
+| Onderdeel | Wijziging en reden |
+| --- | --- |
+| `privacy-consent.js` | Houd `ad_user_data` en `ad_personalization` op `denied`. Respecteer geldige opgeslagen keuzes en wijs ongeldige, verlopen of toekomstige data af. Voer intrekking ook uit in andere geopende tabbladen met ruimere toestemming en wis de lokale Google Ads-cookievarianten. Toon de huidige keuze en ondersteun Sluiten, Escape en focusteruggave. |
+| `privacy-consent.css`, `scripts/build-site.mjs` | Behoud zwart-goud, gebruik bestaande kleurvariabelen en Inter, geef de drie acties gelijke afmetingen en maak de banner compacter op kleinere schermen. Reserveer ruimte om onderliggende bediening bereikbaar te houden en geef het geopende mobiele menu voorrang. |
+| `site-header.js` | Werk de zwevende acties direct bij bij openen en sluiten, ook bij Escape. |
+| `tests/privacy-consent.test.mjs`, `tests/public-build.test.mjs` | Werk de controles bij voor geweigerde toestemming voor advertentiegegevens, validatie van opslag en de bestaande huisstijl. |
+| Projectdocumentatie en screenshots | Leg de resultaten, de verschillen met de cookie- en privacyverklaring en de openstaande livegangcontroles vast. |

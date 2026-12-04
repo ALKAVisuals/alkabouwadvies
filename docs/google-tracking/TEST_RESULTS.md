@@ -41,14 +41,56 @@ De openbare containerconfiguratie is apart gelezen als JavaScriptbestand. Zij be
 
 Controleer vóór productie of de timer en de overige Ads-acties voor alle 31 pagina’s bedoeld zijn. Controleer of een aanvraag via zowel de native Ads-tag als de bestaande GA4-import kan meetellen en of verwerking van gebruikersgegevens overeenkomt met de cookietekst. Gebruik Tag Assistant onder geïsoleerde omstandigheden voor runtimeverificatie. [Google over verbeterde conversies via GTM](https://support.google.com/google-ads/answer/13262500)
 
+## Stap 3 · Cookiebanner en Consent Mode V2, 4 december 2026
+
+Chromium gebruikte de lokale Netlify-build met nagebootste hostnamen, geblokkeerde DNS-resolutie, lokaal beantwoorde tagrequests en geblokkeerde uitgaande requests. Er zijn geen formulieren of echte conversies verstuurd.
+
+### Geteste toestemmingswaarden
+
+| Keuze | `analytics_storage` | `ad_storage` | `ad_user_data` | `ad_personalization` | Geverifieerde loaders |
+| --- | --- | --- | --- | --- | --- |
+| Eerste bezoek of Weigeren | `denied` | `denied` | `denied` | `denied` | Geen GTM, GA4 of Contentsquare |
+| Alleen analyse | `granted` | `denied` | `denied` | `denied` | GA4 en Contentsquare |
+| Analyse + conversiemeting | `granted` | `granted` | `denied` | `denied` | GA4 en Contentsquare, één GTM na de consent-update |
+
+De toestemmingsmatrix geldt voor de productiehostnamen. Op de previewhost hield de test alle drie de meetloaders geblokkeerd, ook na Analyse + conversiemeting. De bestaande ChatGPT Ads-attributie bleef actief na de toepasselijke keuze en is getest met een synthetische campagneparameter.
+
+### Browser- en buildresultaten
+
+| Controle | Resultaat |
+| --- | --- |
+| Build en automatisering | `npm run build` geslaagd. `npm test` bevatte 67 geslaagde tests en 0 mislukkingen. |
+| Eerste bezoek, opgeslagen keuze en navigatie | Geen externe meetloader vóór een keuze. Geldige keuzes worden op een volgende pagina toegepast. Verlopen, ongeldige en toekomstige toestemmingsdata tonen de banner zonder meetloaders. |
+| Weigeren en intrekking | Weigeren, intrekken naar Alleen analyse en volledig intrekken zijn getest. De browser verwijderde synthetische toepasselijke `_gcl_*`-, GA4- en Contentsquare-cookies. Bij intrekking stopte GTM ook in een tweede geopend tabblad. |
+| Toetsenbord en bediening | Enter opent de voorkeuren via de footer. Focus gaat naar de titel en Tab bereikt de bediening. Escape en Sluiten herstellen de focus naar de opener. De Cookie-instellingen-knop in het cookiebeleid opende dezelfde voorkeuren. |
+| Weergave en overlap | Gecontroleerd op 1440 × 900, 1024 × 768, 820 × 1180, 390 × 844, 320 × 568 en 667 × 375. De drie keuzes hebben steeds dezelfde afmetingen en opmaak. Op tablet daalde de bannerhoogte van 436 naar 153 px. Mobiele navigatie kon over de banner heen open. De offerteknop en dienstenkiezer waren met de banner in beeld bereikbaar door te scrollen. |
+| Werkelijke container onder isolatie | Het gedownloade openbare GTM-script startte na toestemming op de contactpagina. Na het vooruitzetten van de browserklok ontstond precies één `gtm.timer`-event van 60 seconden zonder formulieractie. Externe requests bleven tegengehouden. |
+| Productie en GitHub vóór push | `main` stond op `5d7ef56`, GitHub Pages gebruikte `main:/`, voor de projectbranch was geen open PR en Netlify publiceerde deploy `6aec9c6ca3f06a0ab4f681a2`. |
+| GitHub en productie na push | Volgt na push. |
+
+### Screenshots
+
+| Scherm | Bestand |
+| --- | --- |
+| Desktop, 1440 × 900 | [Cookiebanner desktop](screenshots/cookiebanner-desktop.png) |
+| Tablet, 820 × 1180 | [Cookiebanner tablet](screenshots/cookiebanner-tablet.png) |
+| Mobiel, 390 × 844 | [Cookiebanner mobiel](screenshots/cookiebanner-mobiel.png) |
+| Heropende voorkeuren met Alleen analyse als opgeslagen keuze | [Cookievoorkeuren](screenshots/cookievoorkeuren.png) |
+
+### Afwijkingen en risico’s vóór productie
+
+- **Timer en klikken.** Het cookie- en privacybeleid beschrijven Google Ads-meting rond een geslaagde aanvraag. De bestaande openbare GTM-container heeft daarnaast aparte tags voor een timer na 60 seconden, telefoonklikken en e-mailklikken. Bij uitrol naar de reguliere pagina’s komen meer pagina’s in bereik van deze triggers. Bevestig welke gebeurtenissen als conversie meetellen en of de beschrijving daarbij past.
+- **Mogelijk dubbele leadconversie.** De website geeft `generate_lead` na een geslaagde formulierverzending door aan GA4. De container heeft voor datzelfde event ook een voorwaardelijke native Ads-tag. De bestaande documentatie noemt de GA4-import als primaire actie. Zonder verificatie in Google Ads staat niet vast of de native actie en de import beide worden geteld of voor biedingen gebruikt. [Google Ads over primaire en secundaire conversieacties](https://support.google.com/google-ads/answer/11461796)
+- **Verbeterde conversies.** Cookie- en privacybeleid sluiten verbeterde conversies en verzending van formulierinhoud of contactgegevens uit. De openbare container bevat instellingen voor automatische herkenning van aangeleverde gegevens en een `user_data`-koppeling bij de native leadtag. De site geeft daarom ook bij advertentietoestemming `ad_user_data: 'denied'` door en blijft `ad_personalization: 'denied'` gebruiken. Google beschrijft dat dit gebruik van aangeleverde persoonsgegevens voor advertenties uitsluit en kan beperken hoeveel conversiegegevens via klik-ID’s naar Ads worden geëxporteerd. De uiteindelijke gegevensverwerking en conversietoewijzing zijn nog te verifiëren. [Google Ads Consent Mode-referentie](https://support.google.com/google-ads/answer/13802165?hl=en)
+- **URL-gegevens en tekstconsistentie.** GA4 krijgt vanuit de site het pad en maximaal de toegestane Google-klik-ID’s. De bestaande native Ads-tags krijgen een eigen URL-variabele. Controleer bij die route of ook andere queryparameters kunnen worden meegestuurd, gezien de beperktere uitleg in het beleid. Paragraaf 4 van het cookiebeleid noemt GA4 pas bij toestemming voor analyse én conversiemeting, terwijl paragraaf 2 en de banner ook Alleen analyse aanbieden.
+- **Volgorde voor beoordeling.** Deze review geeft voldoende bewijs voor de websitecode in de projectbranch. De productiegeschiktheid blijft afhankelijk van verificatie van de feitelijke tagrequests, conversieacties en beleidsteksten. Er zijn in deze stap geen live Ads- of GTM-instellingen of beleidspagina’s gewijzigd.
+
 ## Vervolgcontroles
 
 | Controle | Verwacht | Uitkomst |
 | --- | --- | --- |
-| Consent Mode V2 en cookiebanner in stap 3 | Herhaal de consentcontroles na eventuele aanpassingen. Toets bediening en toegankelijkheid. | Wacht op stap 3 |
 | Meetgebeurtenissen van de live bestemmingen | Valideer werkelijke meetgebeurtenissen en conversietelling binnen een veilige testopzet. | Nog niet uitgevoerd |
 | Formulieren en dienstenkiezer in de browser | De bestaande paden blijven bruikbaar onder geïsoleerde testcondities. | Nog niet uitgevoerd |
-| Desktop, tablet en mobiel | Banner is compact, toegankelijk, gelijkwaardig voor beide hoofdkeuzes en overlapt geen belangrijke bediening. Voeg bewijs toe voor desktop en mobiel, inclusief cookie-instellingen. | Nog niet uitgevoerd |
 | Google Tag Assistant, GTM-container en Google Ads-ontvangst | Valideer veilig de daadwerkelijke consent- en tagvolgorde. Registreer afzonderlijk wat over Ads-ontvangst kan worden aangetoond. | Nog niet uitgevoerd |
 
 De nulmeting gebruikte lokale code en simulaties, plus leescontroles op GitHub en Netlify. Er zijn geen echte formulieren verstuurd of conversies veroorzaakt. Screenshots horen bij de beoordeling van de cookiebanner in een latere stap.

@@ -158,14 +158,18 @@ test('consent defaults are denied and measurement grants do not enable personali
     assert.match(consent, /ad_personalization: 'denied'/);
     assert.match(consent, /const adsConsent = consent\.ads === 'granted'/);
     assert.match(consent, /ad_storage: adsConsent/);
-    assert.match(consent, /ad_user_data: adsConsent/);
+    for (const setting of ['ad_user_data', 'ad_personalization']) {
+        assert.deepEqual([...consent.matchAll(new RegExp(`\\b${setting}: ([^,\\n]+)`, 'g'))].map((match) => match[1]),
+            ["'denied'", "'denied'", "'denied'"]);
+    }
     assert.match(consent, /allow_google_signals: false/);
     assert.match(consent, /allow_ad_personalization_signals: false/);
 });
 
 test('consent expires and can change between denied and granted on the same page', () => {
     assert.match(consent, /CONSENT_MAX_AGE_MS = 180 \* 24 \* 60 \* 60 \* 1000/);
-    assert.match(consent, /Date\.now\(\) - Date\.parse\(parsed\.updatedAt\) > CONSENT_MAX_AGE_MS/);
+    assert.match(consent, /Date\.now\(\) - Date\.parse\(parsed\.updatedAt\)/);
+    assert.match(consent, /!Number\.isFinite\(age\) \|\| age < 0 \|\| age > CONSENT_MAX_AGE_MS/);
     assert.match(consent, /if \(!measurementLoaded\) \{/);
     assert.match(consent, /window\.gtag\('consent', 'update', \{/);
     assert.match(consent, /window\.location\.reload\(\)/);
@@ -241,7 +245,7 @@ test('banner gives accept and reject on one layer and supports reopening setting
     assert.match(consent, />Alleen analyse<\/button>/);
     assert.match(consent, />Analyse \+ conversiemeting<\/button>/);
     assert.match(consent, /data-cookie-settings/);
-    assert.match(consent, /banner\.hidden = false/);
+    assert.match(consent, /setBannerVisible\(true\)/);
 });
 
 test('city pages are explicitly excluded from this rollout', () => {

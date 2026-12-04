@@ -265,7 +265,7 @@ test('consent banner uses a stable system font and service menus initialise on d
   const consentStyles = await readFile(path.join(outputDirectory, 'privacy-consent.css'), 'utf8');
   const headerScript = await readFile(path.join(outputDirectory, 'site-header.js'), 'utf8');
 
-  assert.match(consentStyles, /\.tba-consent\s*\{[\s\S]*?font-family:\s*Arial, Helvetica, sans-serif;/);
+    assert.match(consentStyles, /\.tba-consent\s*\{[\s\S]*?font-family:\s*"Inter", Arial, sans-serif;/);
   assert.match(headerScript, /function prepareServiceMenusOnce\(\)/);
   assert.match(headerScript, /function setServicesOpen\(isOpen, returnFocus\)\s*\{[\s\S]*?if \(isOpen\) prepareServiceMenusOnce\(\);/);
   assert.match(headerScript, /function openMobileMenu\(\)\s*\{\s*prepareServiceMenusOnce\(\);/);

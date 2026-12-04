@@ -31,7 +31,8 @@
             if (!parsed || parsed.version !== CONSENT_VERSION) return null;
             if (parsed.analytics !== 'granted' && parsed.analytics !== 'denied') return null;
             if (parsed.ads !== 'granted' && parsed.ads !== 'denied') return null;
-            if (!parsed.updatedAt || Date.now() - Date.parse(parsed.updatedAt) > CONSENT_MAX_AGE_MS) return null;
+            const age = Date.now() - Date.parse(parsed.updatedAt);
+            if (!Number.isFinite(age) || age < 0 || age > CONSENT_MAX_AGE_MS) return null;
             return parsed;
         } catch (error) {
             return null;
@@ -105,7 +106,8 @@
         window.gtag('consent', 'update', {
             analytics_storage: 'granted',
             ad_storage: adsConsent,
-            ad_user_data: adsConsent,
+            // Conversion consent does not include enhanced conversions or customer data.
+            ad_user_data: 'denied',
             ad_personalization: 'denied'
         });
         if (!measurementLoaded) {
@@ -130,8 +132,8 @@
 
     function removeGoogleCookies(includeAnalytics) {
         const cookiePattern = includeAnalytics
-            ? /^(?:_ga(?:_|$)|_gcl_(?:au|aw|dc)$)/
-            : /^_gcl_(?:au|aw|dc)$/;
+            ? /^(?:_ga(?:_|$)|_gcl_)/
+            : /^_gcl_/;
         document.cookie.split(';').forEach((cookie) => {
             const name = cookie.split('=')[0].trim();
             if (!cookiePattern.test(name)) return;
@@ -184,13 +186,13 @@
         banner.innerHTML = `
             <div class="tba-consent__inner">
                 <div class="tba-consent__copy">
-                    <strong id="tba-consent-title">Uw keuze voor analyse en conversiemeting</strong>
-                    <p>Functionele opslag is nodig om uw keuze te onthouden. Kies websiteanalyse met Google Analytics en Contentsquare, of ook Google Ads-conversiemeting. Formulierinhoud wordt niet met deze analysediensten gedeeld en advertentiepersonalisatie blijft uit. <a href="${policyHref()}">Lees het cookiebeleid</a>.</p>
+                    <strong id="tba-consent-title" tabindex="-1">Uw keuze voor analyse en conversiemeting</strong>
+                    <p>We onthouden uw keuze. U kunt websiteanalyse met Google Analytics en Contentsquare toestaan, en daarnaast kiezen voor Google Ads-conversiemeting. Advertentiepersonalisatie staat uit. <a href="${policyHref()}">Cookiebeleid</a></p>
                 </div>
                 <div class="tba-consent__actions">
-                    <button class="tba-consent__button tba-consent__button--reject" type="button" data-consent-choice="denied">Weigeren</button>
-                    <button class="tba-consent__button tba-consent__button--reject" type="button" data-consent-choice="analytics">Alleen analyse</button>
-                    <button class="tba-consent__button tba-consent__button--accept" type="button" data-consent-choice="ads">Analyse + conversiemeting</button>
+                    <button class="tba-consent__button" type="button" data-consent-choice="denied">Weigeren</button>
+                    <button class="tba-consent__button" type="button" data-consent-choice="analytics">Alleen analyse</button>
+                    <button class="tba-consent__button" type="button" data-consent-choice="ads">Analyse + conversiemeting</button>
                 </div>
             </div>`;
         document.body.appendChild(banner);
@@ -230,33 +232,93 @@
         ensureSettingsLinks();
 
         const banner = createBanner();
-        const existing = readConsent();
-        if (existing) {
-            banner.hidden = true;
-            loadMeasurement(existing);
+        const title = banner.querySelector('#tba-consent-title');
+        const initialTitle = title.textContent;
+        const settings = document.createElement('div');
+        settings.className = 'tba-consent__settings';
+        settings.hidden = true;
+        const currentChoice = document.createElement('span');
+        const closeButton = document.createElement('button');
+        closeButton.type = 'button';
+        closeButton.className = 'tba-cookie-settings';
+        closeButton.textContent = 'Sluiten';
+        settings.append(currentChoice, closeButton);
+        banner.querySelector('.tba-consent__copy').appendChild(settings);
+        let settingsTrigger = null;
+        let consent = readConsent();
+
+        function setBannerVisible(visible) {
+            if (banner.hidden === !visible) return;
+            banner.hidden = !visible;
+            document.dispatchEvent(new Event('tba:consent-visibility'));
         }
-        else banner.hidden = false;
+
+        function closeSettings() {
+            setBannerVisible(!consent);
+            title.textContent = initialTitle;
+            settings.hidden = true;
+            settingsTrigger?.focus({ preventScroll: true });
+            settingsTrigger = null;
+        }
+
+        function applyChoice() {
+            closeSettings();
+            if (consent?.analytics !== 'granted') {
+                revokeMeasurement();
+                return;
+            }
+            loadMeasurement(consent);
+            if (consent.ads !== 'granted') {
+                removeGoogleCookies(false);
+                // Reload without the Ads container after withdrawing Ads consent.
+                if (tagManagerLoaded) window.setTimeout(() => window.location.reload(), 0);
+            }
+        }
+
+        new ResizeObserver(() => {
+            document.documentElement.style.setProperty('--tba-consent-space', `${banner.offsetHeight}px`);
+        }).observe(banner);
+
+        setBannerVisible(!consent);
+        if (consent) loadMeasurement(consent);
 
         banner.addEventListener('click', (event) => {
             const choice = event.target.closest('[data-consent-choice]')?.dataset.consentChoice;
             if (!['denied', 'analytics', 'ads'].includes(choice)) return;
-            const consent = writeConsent(choice);
-            banner.hidden = true;
-            if (choice === 'denied') revokeMeasurement();
-            else {
-                loadMeasurement(consent);
-                if (choice === 'analytics') {
-                    removeGoogleCookies(false);
-                    // Reload without the Ads container after withdrawing Ads consent.
-                    if (tagManagerLoaded) window.setTimeout(() => window.location.reload(), 0);
-                }
-            }
+            consent = writeConsent(choice);
+            applyChoice();
+        });
+
+        window.addEventListener('storage', (event) => {
+            if (event.key !== CONSENT_KEY && event.key !== null) return;
+            const updated = readConsent();
+            const analyticsWithdrawn = consent?.analytics === 'granted' && updated?.analytics !== 'granted';
+            const adsWithdrawn = consent?.ads === 'granted' && updated?.ads !== 'granted';
+            if (!analyticsWithdrawn && !adsWithdrawn) return;
+            consent = updated;
+            applyChoice();
+        });
+
+        closeButton.addEventListener('click', closeSettings);
+        banner.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || !settingsTrigger) return;
+            event.preventDefault();
+            closeSettings();
         });
 
         document.addEventListener('click', (event) => {
-            if (!event.target.closest('[data-cookie-settings]')) return;
-            banner.hidden = false;
-            banner.querySelector('[data-consent-choice="denied"]')?.focus();
+            const trigger = event.target.closest('[data-cookie-settings]');
+            if (!trigger) return;
+            settingsTrigger = trigger;
+            title.textContent = 'Cookievoorkeuren';
+            const choice = consent?.analytics === 'granted'
+                ? (consent.ads === 'granted' ? 'ads' : 'analytics')
+                : 'denied';
+            const label = consent ? banner.querySelector(`[data-consent-choice="${choice}"]`).textContent : 'Nog geen keuze';
+            currentChoice.textContent = consent ? `Huidige keuze · ${label}` : label;
+            settings.hidden = false;
+            setBannerVisible(true);
+            title.focus({ preventScroll: true });
         });
     }
 

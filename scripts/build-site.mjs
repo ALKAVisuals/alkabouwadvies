@@ -125,13 +125,13 @@ for (const pageFile of pageFiles) {
     : `<section class="tba-consent" id="tba-consent" style="position:fixed;inset:auto 0 0;z-index:10000" role="dialog" aria-modal="false" aria-labelledby="tba-consent-title">
     <div class="tba-consent__inner">
         <div class="tba-consent__copy">
-            <strong id="tba-consent-title">Uw keuze voor analyse en conversiemeting</strong>
-            <p>Functionele opslag is nodig om uw keuze te onthouden. Kies websiteanalyse met Google Analytics en Contentsquare, of ook Google Ads-conversiemeting. Formulierinhoud wordt niet met deze analysediensten gedeeld en advertentiepersonalisatie blijft uit. <a href="${assetPrefix}cookiebeleid.html">Lees het cookiebeleid</a>.</p>
+            <strong id="tba-consent-title" tabindex="-1">Uw keuze voor analyse en conversiemeting</strong>
+            <p>We onthouden uw keuze. U kunt websiteanalyse met Google Analytics en Contentsquare toestaan, en daarnaast kiezen voor Google Ads-conversiemeting. Advertentiepersonalisatie staat uit. <a href="${assetPrefix}cookiebeleid.html">Cookiebeleid</a></p>
         </div>
         <div class="tba-consent__actions">
-            <button class="tba-consent__button tba-consent__button--reject" type="button" data-consent-choice="denied">Weigeren</button>
-            <button class="tba-consent__button tba-consent__button--reject" type="button" data-consent-choice="analytics">Alleen analyse</button>
-            <button class="tba-consent__button tba-consent__button--accept" type="button" data-consent-choice="ads">Analyse + conversiemeting</button>
+            <button class="tba-consent__button" type="button" data-consent-choice="denied">Weigeren</button>
+            <button class="tba-consent__button" type="button" data-consent-choice="analytics">Alleen analyse</button>
+            <button class="tba-consent__button" type="button" data-consent-choice="ads">Analyse + conversiemeting</button>
         </div>
     </div>
 </section>`;
