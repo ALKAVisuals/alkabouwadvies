@@ -133,3 +133,7 @@ Verduidelijk het beperkte signaal naar de gekoppelde Ads-bestemming in de banner
 ## 4 december 2026 · Eindbeoordeling URL en Consent Mode
 
 Leg vast dat GA4 beschikbaar blijft bij Alleen analyse. Maak onderscheid tussen een gedocumenteerd cookieloos signaal en een aantoonbare overdracht van ongewenste gegevens. Beoordeel de bestaande URL-proeven opnieuw en noteer de uitrolstatus. Alleen de projectdocumentatie is bijgewerkt.
+
+## 4 december 2026 · Stap C, Google-verwijzing en publicatievoorbereiding
+
+Voeg de officiële Nederlandstalige verwijzing over gegevensgebruik op partnerwebsites toe aan het cookiebeleid en de privacyverklaring. Gebruik de bestaande bannerlink naar het cookiebeleid. Leg de volledige regressietest, gerichte browsercontroles en de productie- en rollbackbaseline vast.

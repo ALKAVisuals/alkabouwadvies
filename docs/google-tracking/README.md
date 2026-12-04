@@ -74,6 +74,37 @@ Gebruik bij eventuele browsertests netwerkblokkering of synthetische netwerkantw
 
 ## Beoordeling voor livegang
 
+### Stap C · Publicatiepakket
+
+**Gereed voor publicatie na definitieve toestemming.** De laatste websitewijziging voegt de [officiële Google-verwijzing](https://policies.google.com/technologies/partner-sites?hl=nl) bovenaan het cookiebeleid en bij de Google-paragraaf in de privacyverklaring toe. De banner verwijst via de bestaande link **Cookiebeleid** naar die informatie. De drie keuzes, voorkeuren, toestemmingswaarden en vormgeving zijn behouden. De beleidsteksten beschrijven het beperkte cookieloze signaal en de aanvullende URL-verwerking. [Definitieve teksten](BELEIDSVOORSTEL.md) · [Eindtests](TEST_RESULTS.md#stap-c--definitieve-controle)
+
+#### Bestanden en productiebaseline
+
+Bij de gecontroleerde stand is `main` gelijk aan de oorspronkelijke productiecommit `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`. Die commit is de voorouder van de projectbranch. De GitHub-controle vond geen open pull requests met `main` als doel. Bij deze stand is er geen mergeconflict. [GitHub-vergelijking](https://github.com/ALKAVisuals/alkabouwadvies/compare/main...feature/google-tracking-update)
+
+| Onderdeel | Te mergen bestanden |
+| --- | --- |
+| Pagina’s | `index.html`, `cookiebeleid.html`, `privacybeleid.html` |
+| Consent, gedeelde bediening en build | `privacy-consent.js`, `privacy-consent.css`, `site-header.js`, `scripts/build-site.mjs` |
+| Geautomatiseerde tests | `tests/privacy-consent.test.mjs`, `tests/public-build.test.mjs` |
+| Projectdossier | De zes Markdown-bestanden en vier bestaande screenshots in `docs/google-tracking/`. De sitebuild publiceert deze documentatie niet. |
+
+Netlify-project `bouwadvies` publiceert productie-deploy `6aec9c6ca3f06a0ab4f681a2` met status `ready` vanaf `main` op de oorspronkelijke commit. `netlify.toml` gebruikt `npm run build` en publiceert `_site`; die configuratie is behouden. De lokale productiebuild slaagde. De daadwerkelijke nieuwe Netlify-build en publicatie volgen pas na akkoord. [Netlify-project](https://app.netlify.com/projects/bouwadvies)
+
+#### Uitrol en controles na publicatie
+
+1. Controleer vlak vóór de vrijgegeven merge opnieuw de actuele `main`-SHA, de project-SHA en het gepubliceerde Netlify-deploy-ID. Vergelijk veranderingen met deze vastgelegde baseline. Merge het geteste pakket bij voorkeur als één squashcommit op `main`. Gebruik voor de productiecommit een bericht zonder deployskip, zodat de normale Netlify-build start. Leg de productiecommit en het deploy-ID vast.
+2. Controleer direct na publicatie op Netlify dat de productie-deploy de bedoelde commit publiceert. Controleer live HTML en assets van de homepage, een dienst, contact, een blogartikel en de twee beleidspagina’s. Controleer waar mogelijk op een mobiel scherm de drie keuzes, de route naar beide Google-links en het heropenen of intrekken van de voorkeuren. Gebruik voor browsercontroles op consent en loaders afgevangen meetrequests. Controleer het sitemapbereik en de uitsluitingen aan de hand van de uitgeleverde build.
+3. Controleer formulierbeschikbaarheid en dienstenkiezer zonder verzenden. Controleer verder passief op organisch verkeer of Analytics-paginaweergaven en Contentsquare-sessies werkelijk aankomen, of advertentieklikken en timer-, telefoon- en e-mailacties worden toegerekend, en of native contact-/offertemeting en GA4-conversie-imports verschijnen. Kijk bij natuurlijke aanvragen ook naar Netlify Forms-ontvangst, aflevering en de bestaande ChatGPT-campagnelabels waar van toepassing.
+
+Registratie, ontvangst, attributie, juiste verwerking van native labels en geïmporteerde acties, echte sessieopname en formulieraflevering vereisen regulier productiegebruik en de verwerkingstijd van de bestaande platformen. De lokale proeven bevestigen de websitecode en de afgevangen paden. De extra GA4-bibliotheekaanvraag blijft een optimalisatiepunt.
+
+### Terugdraaien
+
+Als de nieuwe build faalt vóór publicatie, blijft de eerder gepubliceerde productie-deploy actief. Controleer de buildlog en bevestig het gepubliceerde deploy-ID. Een fout die pas na publicatie blijkt, vraagt om een nieuwe productiecommit die het vrijgegeven pakket terugdraait. Gebruik bij een squashmerge `git revert <productiecommit-van-de-uitrol>` op een checkout van de dan actuele `main`. Controleer het resultaat en laat Netlify de revert via de normale productiebuild publiceren. Gebruik bij die revert een commitbericht zonder deployskip. Bij een mergecommit is het terugdraaicommando `git revert -m 1 <mergecommit>`, mits de eerste ouder de geverifieerde productievoorganger is. Beoordeel eventuele latere wijzigingen in dezelfde bestanden op behoud.
+
+De lokale terugdraaiproef maakte de volledige releaseversie ongedaan, inclusief de twee beleidslinks. Het resultaat kwam bestand voor bestand overeen met de Git-boom van `5d7ef56`. Die versie bouwde opnieuw met de oorspronkelijke homepage en Netlify-formulierdefinitie. Controleer na een echte rollback opnieuw de gepubliceerde SHA, de homepage, het contactformulier en de dienstenkiezer. De Google-configuratie valt buiten het uitrolpakket.
+
 ### Actueel besluit · Stap B
 
 **Technisch gereed voor livegang binnen de beoordeelde scope. Publicatie wacht op akkoord op de teksten en de uitrol.** De keuze Alleen analyse behoudt GA4 én Contentsquare. De bestaande gekoppelde Google-configuratie, conversies en advertentiestrategie blijven behouden. De opdrachtgever heeft omzetting naar GTM, gekoppelde Ads- en Analytics-bestemmingen, het negeren van dubbele configuratieopdrachten, containerkwaliteit Goed en de aanwezigheid van alle bestaande conversietags bevestigd. De opdrachtgever heeft bij langdurige praktijkcontrole geen dubbeltellingen waargenomen. De dubbele bibliotheekaanvraag blijft een optimalisatiepunt.
@@ -144,7 +175,7 @@ Het opslaan van een Google-tagbestemming kan de **live meting wijzigen zonder Gi
 
 Beoordeel de bestemmingwijziging daarom samen met de consentgestuurde website-uitrol. Controleer of de afzonderlijke Ads-route eerst afgedekt is op de beoogde pagina’s. De scheiding behandelt de gekoppelde Ads-bestemming van de directe GA4-tag. Of de ruwe URL in de automatische GTM-paginaweergave verdwijnt, is onbevestigd.
 
-#### Terugdraaien
+#### Historische terugdraaiing van de tagbestemming
 
 Gebruik op de **oorspronkelijke Google-tag** **Beheer → Google-tag beheren → Bestemmingen → + Bestemming → Een bestemming kiezen**. Selecteer de bestaande `AW-18344101020`, controleer de vastgelegde oorspronkelijke indeling en sla op. Volgens Google verplaatst het toevoegen van diezelfde bestemming haar terug van de andere tag. Verifieer na verspreiding beide bestemmingen en de eerder genoteerde meetpaden. Combineer of verwijder geen Google-tags voor deze terugdraaiing. Als bij een later akkoord ook de GTM-container wordt gewijzigd, herstel die afzonderlijk via de genoteerde vorige GTM-versie. Een Netlify-rollback herstelt de Google-tagkoppeling niet. Terugzetten herstelt de routering voor volgende bezoeken. Metingen uit een eventuele onderbreking worden daardoor niet teruggehaald. [Een bestemming toevoegen](https://support.google.com/tagmanager/answer/12329709?hl=en#add_a_destination_to_a_google_tag)
 
@@ -155,10 +186,6 @@ Gebruik op de **oorspronkelijke Google-tag** **Beheer → Google-tag beheren →
 | Zuiver visuele banner-CSS | Afzonderlijk publiceerbaar na akkoord en afbakening tot kleur, Inter en gelijke visuele opmaak. Commit `79e7a11` combineert vormgeving en consentgedrag. |
 | Google-tag op 31 routes, consentkoppeling en redactiewijziging | Beoordeel als één trackingrelease. De websitecorrectie voor klik-ID’s hoort bij de consentgestuurde uitrol. De Ads-URL-verwerking en bevestiging van native conversiepaden staan open. |
 | Bannertekst, cookie- en privacyverklaring | Nog niet in overeenstemming met alle meetpaden. Cookiebeleid §4 beschrijft GA4 bij gecombineerde toestemming, terwijl GA4 ook bij Alleen analyse laadt. De teksten dekken de timer- en klikacties en de aanvullende URL-verwerking onvoldoende. De ontwerpteksten vereisen afzonderlijk akkoord. [Beleidsvoorstel](BELEIDSVOORSTEL.md) |
-
-### Terugdraaien
-
-Er is geen gepubliceerde release van deze projectbranch. De codebasis vóór stap 7 is `fc25e16`. Gebruik `git diff fc25e16..HEAD -- privacy-consent.js tests/privacy-consent.test.mjs` om bij een goedgekeurde rollback de wijziging af te bakenen. Draai uitsluitend de gekozen codewijziging terug met een nieuwe commit. Behoud de documentatie over het besluit. Controleer eventuele latere wijzigingen in dezelfde bestanden en push uitsluitend naar de projectbranch met `[skip netlify]`.
 
 ## Website lokaal bekijken
 

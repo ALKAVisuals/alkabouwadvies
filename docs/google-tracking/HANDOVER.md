@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 17.38 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 23.14 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 5, laatste correctie en eindbeoordeling.
-- Huidige status — technisch gereed binnen de beoordeelde scope. Publicatie wacht op akkoord. GA4 blijft beschikbaar bij Alleen analyse.
+- Huidige status — stap C afgerond. Het geteste publicatiepakket staat op de projectbranch. Wacht uitsluitend op definitieve toestemming voor merge en uitrol.
 
 ## Laatst uitgevoerd
 
@@ -69,3 +69,10 @@ De bevindingen en eerdere publicatieafweging zijn vastgelegd in documentatiecomm
 - De opdrachtgever heeft het voorstel om GA4 alleen bij conversietoestemming te laden afgewezen. Behoud GA4, Contentsquare en de gekoppelde inrichting. Het geredigeerde cookieloze Ads-signaal bij Alleen analyse past bij Consent Mode. De test bevestigt de ingestelde keuze en de redactie voor de onderzochte verzoeken.
 - De aanvullende Ads-route kan bij conversietoestemming onbewerkte URL’s meesturen. Dit is met synthetische waarden aangetoond. De beoordeelde flows gaven geen aanwijzing dat echte persoonsgegevens of vertrouwelijke waarden via URL’s naar Ads gaan. Corrigeer een gebruikte link bij de bron als die dergelijke gegevens bevat.
 - De [definitieve beleidsteksten](BELEIDSVOORSTEL.md) staan op de projectbranch voor akkoord. De eerder genoemde blokkade wegens een cookieloos signaal is opgeheven. Wacht op goedkeuring voor publicatie. [Eindbeoordeling](README.md#actueel-besluit--stap-b)
+
+## Stap C · Gereed voor akkoord
+
+- Beide beleidspagina’s bevatten de [officiële Google-verwijzing](https://policies.google.com/technologies/partner-sites?hl=nl). De route via **Cookiebeleid** in de bestaande banner werkt. De bestaande algemene Google-privacyverwijzing is beschikbaar op beide pagina’s. [Definitieve teksten](BELEIDSVOORSTEL.md)
+- Build, 67 tests en afgevangen Chromium-proeven op desktop, tablet en mobiel zijn geslaagd. Safari/WebKit was niet beschikbaar. De productievalidatie van daadwerkelijk ontvangen en toegerekende metingen en formulieraflevering staat na livegang in het [controleplan](README.md#uitrol-en-controles-na-publicatie). [Eindtests](TEST_RESULTS.md#stap-c--definitieve-controle)
+- GitHub `main` staat op `5d7ef56`. Netlify publiceert nog deploy `6aec9c6ca3f06a0ab4f681a2` van dezelfde commit. De afzonderlijke lokale terugdraaiproef herstelde die Git-boom en websitebuild. [Publicatiepakket](README.md#stap-c--publicatiepakket) · [Terugdraaien](README.md#terugdraaien)
+- Wacht op definitieve toestemming vóór merge en productie-uitrol. Bevestig daarna opnieuw beide SHAs en de actieve Netlify-versie. De bestaande Google-instellingen en conversieacties vallen buiten de productiehandeling.

@@ -1,6 +1,6 @@
 # Definitieve teksten ter goedkeuring
 
-**Status `AWAITING_APPROVAL`.** Onderstaande teksten beschrijven het gedrag op de projectbranch. De publicatiebestanden op de branch bevatten dezelfde teksten. De productieversie is buiten deze wijziging gebleven.
+**Status `AWAITING_APPROVAL`.** Dit zijn de definitieve teksten op de projectbranch. De cookiebanner verwijst via **Cookiebeleid** naar de Google-verwijzingen bovenaan de beleidspagina. De productieversie is buiten deze wijziging gebleven.
 
 ## Cookiebanner
 
@@ -9,6 +9,9 @@
 Keuzes — **Weigeren**, **Alleen analyse**, **Analyse + conversiemeting**.
 
 ## Cookiebeleid
+
+Beide beleidspagina’s verwijzen naar het [algemene privacybeleid van Google](https://policies.google.com/privacy) en naar [Hoe Google gegevens gebruikt van sites die Google-services gebruiken](https://policies.google.com/technologies/partner-sites?hl=nl). In het cookiebeleid staat de partnerlink direct onder de toelichting op de keuzes.
+
 
 Gewijzigde tekst voor §2 en §4. De tabel vermeldt nu dat Ads-cookies na toestemming een advertentieklik kunnen koppelen aan betrokkenheid, een telefoon- of e-mailklik of een geslaagde aanvraag. [Volledig cookiebeleid](../../cookiebeleid.html)
 

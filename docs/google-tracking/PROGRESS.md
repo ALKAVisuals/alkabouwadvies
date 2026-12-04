@@ -109,3 +109,12 @@ De Netlify-connector geeft de huidige publicatie en deploycontext terug. De voll
 | Banner, websiteconsent en referrer | `COMPLETED` | Drie gelijkwaardige keuzes, zwart-goud en Inter. Eerste weigering zonder herladen. Verwijzende URL gefilterd in het websitecommando. [Eindtests](TEST_RESULTS.md#stap-b--cookiebanner-en-consent-mode-v2) |
 | Cookie- en privacyverklaring | `AWAITING_APPROVAL` | Definitieve teksten staan op de featurebranch. [Beleidsteksten](BELEIDSVOORSTEL.md) |
 | Uitrol | `AWAITING_APPROVAL` | Technisch gereed in de beoordeelde scope. Het beperkte cookieloze signaal past bij Consent Mode. De onbewerkte URL is met synthetische waarden aangetoond. De beperkte broncontrole gaf geen aanwijzing voor persoonsgegevens in gebruikte URL’s. GA4 blijft beschikbaar bij Alleen analyse. [Eindbeoordeling](README.md#actueel-besluit--stap-b) |
+
+## Stap C · Definitieve afronding en voorbereiding voor livegang
+
+| Onderdeel | Status | Resultaat |
+| --- | --- | --- |
+| Banner en beleidspagina’s | `COMPLETED` | Google-partnerlink met opgegeven tekst op beide pagina’s. De bestaande banner biedt via Cookiebeleid toegang. De definitieve teksten staan klaar. |
+| Build en eindtests | `COMPLETED` | 67 bestaande tests, productiebuild, gerichte Chromium-proeven en bereik van 31 actieve en 33 overige HTML-paden gecontroleerd. Safari/WebKit was in de Cloud-testomgeving niet beschikbaar. |
+| Merge en rollback | `COMPLETED` | `main` is de oorspronkelijke voorouder. De volledige inverse wijziging reproduceerde de oorspronkelijke Git-boom en de build ervan slaagde. |
+| Productie-uitrol | `AWAITING_APPROVAL` | Wacht op definitieve toestemming. Daarna Netlify en live site verifiëren en echte metingen uitsluitend op regulier verkeer beoordelen. [Publicatiepakket](README.md#stap-c--publicatiepakket) |
