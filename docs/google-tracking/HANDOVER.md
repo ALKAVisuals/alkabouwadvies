@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 11.37 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 15.48 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 5, laatste correctie en eindbeoordeling.
-- Huidige status — stap 5 is afgerond. De uitrol is NOG NIET GEREED VOOR LIVEGANG. Vervolg wacht op expliciete goedkeuring.
+- Huidige status — stap 6 loopt op de projectbranch. De uitrol is NOG NIET GEREED VOOR LIVEGANG.
 
 ## Laatst uitgevoerd
 
@@ -43,3 +43,9 @@ De timer, telefoon- en e-mailklikken, native offerteactie en GA4-lead zijn als a
 ## Eerstvolgende actie en toestemming
 
 De einddocumentatie [`0fa1955`](https://github.com/ALKAVisuals/alkabouwadvies/commit/0fa1955c4c6cbfdfc88d6e7552e57bd5472ade2a) is geverifieerd op GitHub. `main` en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. Wacht op expliciete goedkeuring voor vervolg. Vraag toestemming voor een geïsoleerde GTM-opzet waarin de openstaande verwerking en het enkele GA4-laadpad kunnen worden geverifieerd. Het beleidstekstvoorstel vereist afzonderlijk akkoord vóór toepassing. Maak geen publicatiebesluit zolang de beleidsafwijkingen en conversieverificatie openstaan. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
+
+## Stap 6 · Hervatpunt
+
+De eigenaar heeft stap 6 vrijgegeven voor lokaal onderzoek en voor een afzonderlijke, ongepubliceerde testopstelling. De lokale Chromium-proeven spelen publieke Google-scripts af met nagebootste productiehostnamen, geblokkeerde DNS en lokale netwerkantwoorden. Voltooi de proeven voor 6.2 en 6.3. Het actuele bewijs komt in [TEST_RESULTS.md](TEST_RESULTS.md#stap-6--resterende-technische-blokkades).
+
+Voor Tag Assistant en bestemmingsontvangst is toegang nodig tot een **nieuwe GTM-webcontainer** en een eigen ongepubliceerde werkruimte, een **afzonderlijke GA4-testproperty met webstream** en **afzonderlijke Ads-testacties buiten het productieaccount**. De beheerder kan die middelen aanmaken of aanwijzen, bewerk- en previewtoegang tot de testcontainer geven en de container-ID, het testmeet-ID en de Ads-testbestemmingen aanleveren. Gebruik een geïsoleerde testhost en vervang alle productiebestemmingen vóór het openen van Preview. Verifieer ook de Google-tagbestemmingen en eventuele gekoppelde imports. Laat productie-GTM, productieconversies en bestaande werkruimtes buiten deze opstelling.

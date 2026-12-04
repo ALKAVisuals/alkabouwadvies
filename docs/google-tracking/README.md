@@ -16,6 +16,8 @@ De bestaande Google Tag Manager-container `GTM-P467L5JC` toepassen op de regulie
 4. **Testen en controleren** — gebruik een lokale of geïsoleerde omgeving. Valideer laadvolgorde, keuzeovergangen, navigatie, meetintegraties, formulieren, dienstenkiezer, responsiviteit, uitgesloten pagina’s en dubbele metingen. Leg externe controles vast en gebruik Tag Assistant zodra een veilige test mogelijk is.
 5. **Afronding voor beoordeling** — vergelijk met `main`, beoordeel scope, testbewijs en vormgeving, geef de gebruiker het paginaoverzicht, screenshots, lokale of veilige preview-instructies en een terugdraaipad. Vraag toestemming voor een eventuele concept-PR en wacht op expliciete goedkeuring voor merge en productie.
 
+6. **Resterende technische blokkades** — prepareer een geïsoleerde GTM-opzet. Verifieer één GA4-initialisatiepad, URL- en gebruikersgegevens, de bestaande conversiepaden en de regressie op de projectbranch. De uitrol wacht op definitieve goedkeuring.
+
 ## Werkafspraken
 
 - Werk uitsluitend op de projectbranch. Behoud het werk van anderen. Commit elke afgeronde logische stap en push alleen naar de projectbranch zodra het deployeffect is gecontroleerd. Verifieer de gepushte commit en bestanden op GitHub.

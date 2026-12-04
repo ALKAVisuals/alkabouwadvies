@@ -93,3 +93,7 @@ Commit [`0fa1955`](https://github.com/ALKAVisuals/alkabouwadvies/commit/0fa1955c
 ## 4 december 2026 · Verificatie van stap 5
 
 Commit `docs: verify final project branch and production reference [skip netlify]`. Leg de GitHub-verificatie van de projectcommits en de ongewijzigde Netlify-productiereferentie vast.
+
+## 4 december 2026 · Stap 6.1, geïsoleerde testopstelling
+
+Start stap 6 vanaf `add12c5`. Registreer de lokale testisolatie, de ontbrekende toegang tot gescheiden GTM- en meetbestemmingen, en de instructies voor hervatten. Deze commit bevat uitsluitend projectdocumentatie.

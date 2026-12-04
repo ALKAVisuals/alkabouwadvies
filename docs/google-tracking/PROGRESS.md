@@ -74,3 +74,16 @@
 | Commit, push en GitHub-verificatie | `COMPLETED` | Analyse, URL-correctie en eindrapport [`0fa1955`](https://github.com/ALKAVisuals/alkabouwadvies/commit/0fa1955c4c6cbfdfc88d6e7552e57bd5472ade2a) op GitHub gecontroleerd. De projectbranch heeft geen GitHub-deployment. Het `main`-referentiepunt en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. |
 
 De Netlify-connector geeft de huidige publicatie en deploycontext terug. De volledige regels voor branch-deploys staan buiten die weergave. GitHub gaf HTTP 403 bij het uitlezen van repositorywebhooks. De gecontroleerde workflows en voorzorg voor de directe documentatiepush staan in [TEST_RESULTS.md](TEST_RESULTS.md).
+
+## Stap 6 · Resterende technische blokkades
+
+**Status `IN_PROGRESS`**. Werkbasis `add12c5`.
+
+| Deelwerkzaamheid | Status | Resultaat |
+| --- | --- | --- |
+| 6.1 · Lokale testopstelling | `COMPLETED` | Chromium met lokaal nagebootste responses, geblokkeerde DNS, afgevangen meetrequests en lokale kopieën van publieke leveranciersscripts. Geen metingen of formulieren naar productie. |
+| 6.1 · Testcontainer en bestemmingen | `BLOCKED` | De GTM-connector toont geen gekoppelde containers. Er is nog geen afzonderlijke GA4-teststream of Ads-testbestemming beschikbaar. De benodigde inrichting en rechten staan in [HANDOVER.md](HANDOVER.md#stap-6--hervatpunt). |
+| 6.2 · Eén GA4-initialisatie | `IN_PROGRESS` | Oorspronkelijk prototype in de lokale opstelling getest. |
+| 6.3 · URL en gebruikersgegevens | `IN_PROGRESS` | Onderzoek van afgevangen `/ccm/collect`-verzoeken en toestemmingswaarden. |
+| 6.4 · Conversies behouden | `NOT_STARTED` | Alle acties en bestaande biedinstellingen zijn randvoorwaarde bij de proef. |
+| 6.5 · Eindcontrole | `NOT_STARTED` | Tag Assistant en ontvangstcontrole vereisen veilige testbestemmingen. |

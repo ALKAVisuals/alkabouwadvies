@@ -167,3 +167,11 @@ In een tweede prototype startte na conversietoestemming alleen GTM rechtstreeks.
 3. **Beleid.** Beoordeel de [voorgestelde teksten](BELEIDSVOORSTEL.md) en keur concrete aanpassingen pas goed als de uiteindelijke gegevensverwerking daarbij aansluit. De huidige beleidspagina’s zijn ongewijzigd.
 
 De lokaal geteste instructies en rollback staan in [README.md](README.md). De lokale homepage, contactpagina, een blogartikel en het actuele consentscript gaven HTTP 200. De inverse codepatch is met `git apply --reverse --check` gecontroleerd. De werkende code van stappen 2 en 3 is behouden. Stap 5 wijzigt alleen het doorgeven van de gefilterde pagina-URL en de documentatie.
+
+## Stap 6 · Resterende technische blokkades
+
+### 6.1 · Isolatie en toegang
+
+De lokale proef gebruikt een nieuw headless Chromium-profiel, een lokale build en via Playwright afgevangen reële hostnamen. DNS is in Chromium geblokkeerd, proxygebruik is uitgeschakeld, serviceworkers zijn uitgeschakeld en alle opgevraagde URL’s krijgen een lokaal bestand, een synthetisch antwoord of een blokkade. Publieke Google-scripts zijn vooraf als statische bestanden opgehaald. Er zijn geen echte formulieren of testconversies verstuurd.
+
+De GTM-connector toont bij beide beschikbare koppelingen nul containers. Er is geen testcontainer of meetbestemming gevonden waarmee Tag Assistant en ontvangst veilig kunnen worden geverifieerd. De vereiste rechten en testmiddelen staan in [HANDOVER.md](HANDOVER.md#stap-6--hervatpunt).
