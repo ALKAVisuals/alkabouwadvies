@@ -56,3 +56,14 @@ Commit [`79e7a11`](https://github.com/ALKAVisuals/alkabouwadvies/commit/79e7a110
 ## 4 december 2026 · Verificatie van stap 3
 
 Commit `docs: record step three verification [skip netlify]`. De voortgang, overdracht en testresultaten bevatten de verificatie van de implementatie, screenshots en productieversie.
+
+## 4 december 2026 · Stap 4
+
+Commit `docs: record tracking and form acceptance tests [skip netlify]`.
+
+| Onderdeel | Wijziging en reden |
+| --- | --- |
+| `README.md` | Voeg uitvoerbare instructies toe om de branch lokaal te beoordelen. |
+| `TEST_RESULTS.md` | Leg eindtests, afgevangen requests, de alleen-lezen Ads-controle en openstaande livegangbeslissingen vast. |
+| `PROGRESS.md` en `HANDOVER.md` | Registreer de gecontroleerde scope, de onbevestigde bestemmingsmeting en de overdracht naar stap 5. |
+| `CHANGELOG.md` | Leg de documentatiewijzigingen vast. Na hertest van de alternatieve laadvolgorde is de bestaande websitecode behouden. |

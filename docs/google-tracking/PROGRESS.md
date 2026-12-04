@@ -47,11 +47,24 @@
 | Geïsoleerde tests en screenshots | `COMPLETED` | Bouw, 67 tests, geïsoleerde browsercontroles en vier screenshots geslaagd. Intrekking is ook tussen twee tabbladen getest. |
 | Commit pushen en GitHub en productie controleren | `COMPLETED` | GitHub toont [`79e7a11`](https://github.com/ALKAVisuals/alkabouwadvies/commit/79e7a1100db4d0ab060048457dec2af104e15ae2) met de verwachte inhoud van alle vijftien bestanden, inclusief vier screenshots. `main` en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. |
 
-## Stappen 4–5
+## Stap 4 · Testen en controleren
+
+**Status `IN_PROGRESS`**
+
+| Deelwerkzaamheid | Status | Resultaat |
+| --- | --- | --- |
+| Projectdocumentatie lezen en branch synchroniseren | `COMPLETED` | De schone checkout is gelijk aan GitHub-commit `611361a`. Stappen 1–3 dienen als uitgangspunt. |
+| Build, tagdekking, consent, integraties en preview | `COMPLETED` | Build en 67 tests geslaagd. Browsercontrole van 31 actieve en 33 uitgesloten HTML-paden, toestemmingsopties, afzonderlijke meetloaders, beide productiehosts en preview geslaagd. |
+| Formulieren, dienstenkiezer en responsiviteit | `COMPLETED` | 23 gedeelde contactformulieren en zes afwijkende formulieren met onderschepte requests geslaagd. Dienstenkiezer, formulierfouten, opnieuw verzenden, campagneherkomst en drie hoofdschermformaten gecontroleerd. |
+| Gerichte verificatie van de vijf open aandachtspunten | `COMPLETED` | Ads-acties en accountdoelen alleen-lezen gecontroleerd. De timer, beide leadpaden, de URL-afwijking en de grenzen van de meting zijn gedocumenteerd. Bestemmingsverificatie voor livegang blijft open. |
+| Aantoonbare fout in de taglaadvolgorde beoordelen | `COMPLETED` | De tweede GA4-aanvraag is reproduceerbaar met de echte Google-scripts. Geteste wijzigingen aan de volgorde veranderden ook de bestemmingsevents en zijn teruggenomen. De branch behoudt de oorspronkelijke tracking. |
+| Lokale beoordelingsinstructies | `COMPLETED` | `npm run build` en de lokale statische server zijn uitgevoerd. Homepage, contactpagina, blog en consentscript gaven HTTP 200. Zie [README.md](README.md). |
+| Commit pushen en GitHub en productie controleren | `IN_PROGRESS` | Het eindtestverslag en de lokale beoordelingsinstructies zijn klaar voor de push met `[skip netlify]`. |
+
+## Stap 5
 
 | Stap | Status | Openstaande werkzaamheden |
 | --- | --- | --- |
-| 4 · Testen en controleren | `AWAITING_APPROVAL` | Wacht op instructie. Voer de browser-, meet-, formulier-, dienstenkiezer-, responsiviteits- en previewtests uit onder de geldende randvoorwaarden. [TEST_RESULTS.md](TEST_RESULTS.md) bevat de detailpunten. |
-| 5 · Afronding en goedkeuring | `NOT_STARTED` | Controleer de diff, pagina’s, tests, screenshots en terugdraaibaarheid. Lever beoordelingsinstructies. Vraag toestemming voor een eventuele concept-PR, merge en publicatie. |
+| 5 · Afronding en goedkeuring | `AWAITING_APPROVAL` | Wacht op instructie. Controleer de diff, pagina’s, tests, screenshots en terugdraaibaarheid. Lever beoordelingsinstructies. Vraag toestemming voor een eventuele concept-PR, merge en publicatie. |
 
 De Netlify-connector geeft de huidige publicatie en deploycontext terug. De volledige regels voor branch-deploys staan buiten die weergave. GitHub gaf HTTP 403 bij het uitlezen van repositorywebhooks. De gecontroleerde workflows en voorzorg voor de directe documentatiepush staan in [TEST_RESULTS.md](TEST_RESULTS.md).

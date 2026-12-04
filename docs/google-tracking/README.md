@@ -69,6 +69,19 @@ GTM, GA4 en Contentsquare laden alleen op de twee productiehostnamen. GA4 en Con
 
 Gebruik bij browsertests netwerkblokkering of synthetische netwerkantwoorden om productiemetingen te voorkomen. Vóór productie blijft controle nodig op de bestaande Ads-triggers en verwerking van gebruikersgegevens in de gepubliceerde GTM-container. Zie [TEST_RESULTS.md](TEST_RESULTS.md) voor het testbewijs, de screenshots en de afwegingen vóór productie.
 
+## Website lokaal bekijken
+
+Met Git, Node.js en Python 3 op uw computer:
+
+```sh
+git clone --branch feature/google-tracking-update https://github.com/ALKAVisuals/alkabouwadvies.git
+cd alkabouwadvies
+npm run build
+python3 -m http.server 4173 --bind 127.0.0.1 --directory _site
+```
+
+Open [http://localhost:4173](http://localhost:4173). Met een bestaande checkout kunt u de projectbranch ophalen en op die branch `npm run build` uitvoeren. De pagina’s, dienstenkiezer, cookiebanner en voorkeuren zijn lokaal te bekijken. De drie meetloaders zijn uitgeschakeld op localhost. De statische server bevat geen Netlify Forms-backend. De formuliercontroles in stap 4 gebruikten lokaal gesimuleerde serverantwoorden.
+
 ## Hervatten in een nieuwe sessie
 
 1. Verifieer de checkout, Git-status, actieve projectbranch, verwijzingen op GitHub en recente commits. Synchroniseer veilig en behoud bestaande lokale of externe wijzigingen.

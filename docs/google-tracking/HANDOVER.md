@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 11.00 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 11.17 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 3, cookiebanner en Google Consent Mode V2.
-- Huidige status — stap 4 wacht op instructie van de opdrachtgever.
+- Huidige status — stap 4 is uitgevoerd. Het eindtestverslag is klaar voor verificatie op GitHub.
 
 ## Laatst uitgevoerd
 
@@ -20,6 +20,12 @@ De openbare GTM-container is statisch gelezen zonder JavaScript uit te voeren. D
 
 De banner behoudt de bestaande zwart-gouden vormgeving en gebruikt Inter. De drie keuzes zijn gelijkwaardig en de heropende banner toont de opgeslagen keuze. Intrekking werkt ook in geopende tabbladen met een ruimere toestemming. `ad_user_data` en `ad_personalization` staan altijd op `denied`. De lokale build en 67 tests slaagden. Geïsoleerde Chromium-tests tonen de toestemmingsmatrix, bediening, intrekking in twee tabbladen en het bestaande timerevent zonder aanvraag. Vier screenshots staan in [TEST_RESULTS.md](TEST_RESULTS.md). GitHub toont implementatiecommit [`79e7a11`](https://github.com/ALKAVisuals/alkabouwadvies/commit/79e7a1100db4d0ab060048457dec2af104e15ae2) met alle vijftien bestanden. De gepubliceerde Netlify-deploy en `main` bleven op de uitgangswaarden. Vóór productie vragen de timer en klikconversies, overlap met de GA4-import, URL-parameters en gebruikersgegevens nog verificatie op bestemmingsniveau.
 
+## Stap 4 · Eindtests
+
+De lokale build en 67 tests slaagden. Geïsoleerde browsertests dekten de 31 actieve pagina’s, de 33 uitgesloten HTML-paden, toestemmingsopties, preview, de dienstenkiezer en 29 contact- en offerteformulieren. Een trage GA4-response kan een tweede aanvraag voor dezelfde GA4-bibliotheek opleveren. Geteste volgordewijzigingen veranderden ook bestemmingsevents en zijn teruggenomen.
+
+De bestaande Timer, de native leadactie en de GA4-leadimport staan in Ads alle drie primair. De 60-secondenactie is in een geïsoleerde browser op de contactpagina gekoppeld aan een afgevangen Ads-verzoek. Ook zijn afwijkende URL-parameters in een afgevangen Ads-request aangetoond. [TEST_RESULTS.md](TEST_RESULTS.md) bevat het onderscheid tussen geobserveerde requests, historische Ads-conversies en openstaande beslissingen vóór productie. [README.md](README.md) bevat de lokale beoordelingsinstructies.
+
 ## Beslissingen en openstaande controles
 
 - De actieve scope bestaat uit 31 sitemaproutes, inclusief acht blogartikelen. De 11 stedenpagina’s, 18 vervallen bronpagina’s, twee demo’s en twee technische bestanden zijn uitgesloten.
@@ -30,4 +36,4 @@ De banner behoudt de bestaande zwart-gouden vormgeving en gebruikt Inter. De dri
 
 ## Eerstvolgende actie en toestemming
 
-Wacht op instructie voor stap 4. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
+Push en verifieer het eindtestverslag op GitHub en controleer Netlify. Wacht vervolgens op instructie voor stap 5. Maak geen publicatiebesluit zolang de beleidsafwijkingen en conversieverificatie openstaan. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
