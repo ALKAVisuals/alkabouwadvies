@@ -101,3 +101,7 @@ Start stap 6 vanaf `add12c5`. Registreer de lokale testisolatie, de ontbrekende 
 ## 4 december 2026 · Stap 6.2, GA4-laadvarianten
 
 Leg de proeven met GTM als eerste loader, seriële initialisatie bij wijziging van consent en terugval bij foutrespons vast. De laadvariant is lokaal beproefd. De websitecode bevat nog de eerdere loaders omdat behoud van alle native Ads-paden niet is aangetoond.
+
+## 4 december 2026 · Stap 6.3, URL en gebruikersgegevens
+
+Documenteer de initiator van `/ccm/collect`, het aparte Ads-klik-ID-veld bij Alleen analyse en de resultaten van de geteste redactiemogelijkheden. De websitecode en de verklaringsteksten zijn niet gewijzigd.

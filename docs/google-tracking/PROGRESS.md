@@ -84,6 +84,6 @@ De Netlify-connector geeft de huidige publicatie en deploycontext terug. De voll
 | 6.1 · Lokale testopstelling | `COMPLETED` | Chromium met lokaal nagebootste responses, geblokkeerde DNS, afgevangen meetrequests en lokale kopieën van publieke leveranciersscripts. Geen metingen of formulieren naar productie. |
 | 6.1 · Testcontainer en bestemmingen | `BLOCKED` | De GTM-connector toont geen gekoppelde containers. Er is nog geen afzonderlijke GA4-teststream of Ads-testbestemming beschikbaar. De benodigde inrichting en rechten staan in [HANDOVER.md](HANDOVER.md#stap-6--hervatpunt). |
 | 6.2 · Eén GA4-initialisatie | `BLOCKED` | Een lokaal prototype haalt GA4 eenmaal op en herstelt bij gesimuleerde GTM-uitval. Behoud van de afzonderlijke native Ads-verzoeken is onvoldoende aangetoond. Websitecode behouden. |
-| 6.3 · URL en gebruikersgegevens | `IN_PROGRESS` | Onderzoek van afgevangen `/ccm/collect`-verzoeken en toestemmingswaarden. |
+| 6.3 · URL en gebruikersgegevens | `BLOCKED` | De Google-runtime verstuurt aanvullende URL-gegevens buiten `page_location`. Bij Alleen analyse is een klik-ID aangetroffen in een apart veld. De geteste varianten voldoen nog niet aan URL-minimalisatie en behoud van klik-ID’s bij conversietoestemming. |
 | 6.4 · Conversies behouden | `NOT_STARTED` | Alle acties en bestaande biedinstellingen zijn randvoorwaarde bij de proef. |
 | 6.5 · Eindcontrole | `NOT_STARTED` | Tag Assistant en ontvangstcontrole vereisen veilige testbestemmingen. |
