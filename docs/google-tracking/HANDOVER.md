@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 17.21 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 17.38 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 5, laatste correctie en eindbeoordeling.
-- Huidige status — stap B afgerond op de projectbranch. De bestaande gekoppelde Google-configuratie blijft behouden. Beleidsteksten wachten op akkoord en de resterende gegevensstroom vereist een publicatiebesluit.
+- Huidige status — technisch gereed binnen de beoordeelde scope. Publicatie wacht op akkoord. GA4 blijft beschikbaar bij Alleen analyse.
 
 ## Laatst uitgevoerd
 
@@ -66,4 +66,6 @@ De bevindingen en eerdere publicatieafweging zijn vastgelegd in documentatiecomm
 
 - De opdrachtgever bevestigt dat de oorspronkelijke Google-tag is omgezet naar de GTM-container. Google Ads en Google Analytics zijn gekoppelde bestemmingen. Dubbele configuratieopdrachten worden in beide omgevingen genegeerd en de containerkwaliteit is Goed. Alle bestaande conversietags zijn aanwezig. Bij langdurige praktijkcontrole heeft de opdrachtgever geen dubbeltellingen gezien. De gekoppelde inrichting en alle conversies blijven behouden. De tweede bibliotheekaanvraag staat alleen als optimalisatiepunt genoteerd.
 - De banner en sitecode zijn gericht afgerond. De meegegeven verwijzende URL is gefilterd en bij eerste weigering blijft de bezoeker op dezelfde pagina. De drie opties, huisstijl en integraties zijn behouden. [Gerichte eindtests](TEST_RESULTS.md#stap-b--cookiebanner-en-consent-mode-v2)
-- De [definitieve beleidsteksten](BELEIDSVOORSTEL.md) staan op de projectbranch voor akkoord. De gekoppelde Ads-ping bij Alleen analyse en de ruwe URL-velden in een automatisch Ads-verzoek na conversietoestemming blijven open. Gebruik het [enige websitevoorstel](README.md#actueel-besluit--stap-b) alleen na akkoord op de impact voor GA4-dekking. Wacht op goedkeuring voordat werk aan dit voorstel of publicatie wordt hervat.
+- De opdrachtgever heeft het voorstel om GA4 alleen bij conversietoestemming te laden afgewezen. Behoud GA4, Contentsquare en de gekoppelde inrichting. Het geredigeerde cookieloze Ads-signaal bij Alleen analyse past bij Consent Mode. De test bevestigt de ingestelde keuze en de redactie voor de onderzochte verzoeken.
+- De aanvullende Ads-route kan bij conversietoestemming onbewerkte URL’s meesturen. Dit is met synthetische waarden aangetoond. De beoordeelde flows gaven geen aanwijzing dat echte persoonsgegevens of vertrouwelijke waarden via URL’s naar Ads gaan. Corrigeer een gebruikte link bij de bron als die dergelijke gegevens bevat.
+- De [definitieve beleidsteksten](BELEIDSVOORSTEL.md) staan op de projectbranch voor akkoord. De eerder genoemde blokkade wegens een cookieloos signaal is opgeheven. Wacht op goedkeuring voor publicatie. [Eindbeoordeling](README.md#actueel-besluit--stap-b)

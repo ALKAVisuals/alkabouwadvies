@@ -129,3 +129,7 @@ Leg de openbare bestemming- en triggercontrole, uitvoeringsstappen binnen bestaa
 ## 4 december 2026 · Stap B, banner en definitieve beleidsteksten
 
 Verduidelijk het beperkte signaal naar de gekoppelde Ads-bestemming in de banner en koppel de toelichting aan de dialoog. Behoud de drie keuzes en de huisstijl. Laat een eerste weigering op dezelfde pagina afhandelen. Filter de verwijzende URL in de meegegeven Google-parameter. Werk cookie- en privacyverklaring bij voor goedkeuring en leg het besluit over de bestaande Google-configuratie vast.
+
+## 4 december 2026 · Eindbeoordeling URL en Consent Mode
+
+Leg vast dat GA4 beschikbaar blijft bij Alleen analyse. Maak onderscheid tussen een gedocumenteerd cookieloos signaal en een aantoonbare overdracht van ongewenste gegevens. Beoordeel de bestaande URL-proeven opnieuw en noteer de uitrolstatus. Alleen de projectdocumentatie is bijgewerkt.
