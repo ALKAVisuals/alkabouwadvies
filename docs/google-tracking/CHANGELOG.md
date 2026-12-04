@@ -2,7 +2,7 @@
 
 ## 4 december 2026 · Stap 1
 
-Commitreferentie `docs: prepare Google tracking update [skip netlify]` op `feature/google-tracking-update`. Deze referentie gebruikt de commitnaam omdat de SHA ontstaat bij het committen.
+Commit [`e120774`](https://github.com/ALKAVisuals/alkabouwadvies/commit/e12077401d9c6ed29f37e19066fe9ac4d8e64b78) op `feature/google-tracking-update`.
 
 | Bestand | Wijziging en reden |
 | --- | --- |
@@ -13,3 +13,14 @@ Commitreferentie `docs: prepare Google tracking update [skip netlify]` op `featu
 | `HANDOVER.md` | Leg de precieze uitgangspositie en de eerstvolgende actie voor een volgende sessie vast. |
 
 De documentatiemap blijft buiten het Netlify-buildresultaat via de bestaande lijst van te publiceren bestanden.
+
+## 4 december 2026 · Verificatie van stap 1
+
+Commit `docs: record GitHub and deployment verification [skip netlify]`.
+
+| Bestand | Wijziging en reden |
+| --- | --- |
+| `PROGRESS.md` | Rond stap 1 af op basis van de geverifieerde push. |
+| `TEST_RESULTS.md` | Registreer de feitelijke resultaten van GitHub, Netlify en de documentatiecontrole. |
+| `HANDOVER.md` | Noteer de gepushte commit en leg vast dat stap 2 op instructie wacht. |
+| `CHANGELOG.md` | Koppel de voorbereidingscommit en deze verificatiewijzigingen aan het project. |

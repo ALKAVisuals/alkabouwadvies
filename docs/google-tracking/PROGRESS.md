@@ -10,16 +10,18 @@
 
 ## Stap 1 · Voorbereiding en projectbranch
 
+**Status `COMPLETED`**
+
 | Deelwerkzaamheid | Status | Resultaat |
 | --- | --- | --- |
 | Repository en Git-status controleren | `COMPLETED` | De publieke repository is toegankelijk. De nieuwe checkout was schoon. |
 | Actuele `main` en referentiecommit controleren | `COMPLETED` | `main` en de gepubliceerde Netlify-versie wezen bij aanvang naar `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`. |
-| Projectbranch controleren en aanmaken | `COMPLETED` | De branch ontbrak op GitHub. Lokaal aangemaakt vanaf de geverifieerde referentiecommit. |
+| Projectbranch controleren en aanmaken | `COMPLETED` | De branch ontbrak op GitHub. Vanaf de geverifieerde referentiecommit aangemaakt en met de documentatie naar GitHub gepusht. |
 | Bestaande documentatie en trackinglocaties onderzoeken | `COMPLETED` | Bestaande projectdocumentatie, consentcode, build en Google-bronnen doorgelopen. Zie [README.md](README.md). |
 | HTML-bestanden en productiebereik inventariseren | `COMPLETED` | 64 bronbestanden, waarvan 31 actief en regulier. Alle categorieën en afwijkingen van de aangeleverde telling staan in [README.md](README.md). |
 | Deployment controleren | `COMPLETED` | GitHub Pages gebruikt `main`. Netlify toont een productieversie van `main`. Voor een push van uitsluitend documentatie is `[skip netlify]` gekozen om de directe Netlify-deploy over te slaan. |
 | Centrale documentatie en nulmeting vastleggen | `COMPLETED` | Vijf documenten, lokale build en 66 geslaagde bestaande tests. |
-| Commit pushen en GitHub en productie opnieuw controleren | `IN_PROGRESS` | Verificatie volgt na de documentatiecommit. |
+| Commit pushen en GitHub en productie opnieuw controleren | `COMPLETED` | GitHub toont [`e120774`](https://github.com/ALKAVisuals/alkabouwadvies/commit/e12077401d9c6ed29f37e19066fe9ac4d8e64b78) en alle vijf bestanden. De `main`-SHA en het gepubliceerde Netlify-deploy-ID komen overeen met de uitgangswaarden. |
 
 ## Stappen 2–5
 
