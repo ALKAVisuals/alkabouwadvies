@@ -69,6 +69,26 @@ GTM, GA4 en Contentsquare laden alleen op de twee productiehostnamen. GA4 en Con
 
 Gebruik bij browsertests netwerkblokkering of synthetische netwerkantwoorden om productiemetingen te voorkomen. Vóór productie blijft controle nodig op de bestaande Ads-triggers en verwerking van gebruikersgegevens in de gepubliceerde GTM-container. Zie [TEST_RESULTS.md](TEST_RESULTS.md) voor het testbewijs, de screenshots en de afwegingen vóór productie.
 
+## Beoordeling voor livegang
+
+**NOG NIET GEREED VOOR LIVEGANG.** De gedeelde pagina-URL voor Google wordt nu gefilterd volgens de gekozen toestemming. De dubbele GA4-bibliotheekaanvraag bij een laadwedstrijd en een aanvullend Google-verzoek met de onbewerkte URL blijven open. De bestaande timer en klikacties zijn bewust gekozen en blijven behouden. Zie [testresultaten](TEST_RESULTS.md#stap-5--definitieve-technische-beoordeling-4-december-2026) en het [beleidstekstvoorstel](BELEIDSVOORSTEL.md).
+
+### Terugdraaien
+
+De actieve Netlify-versie draait op de ongewijzigde productiebranch. Er is nu geen productieversie van deze projectbranch om terug te draaien. Draai uitsluitend de URL-codewijziging [`8a3e58a`](https://github.com/ALKAVisuals/alkabouwadvies/commit/8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a) terug op `feature/google-tracking-update` als deze bij beoordeling moet vervallen. Gebruik een revert-commit met deployskip en behoud de commitgeschiedenis.
+
+```sh
+git switch feature/google-tracking-update
+git diff 8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a^ 8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a -- privacy-consent.js tests/privacy-consent.test.mjs | git apply --reverse --check
+git diff 8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a^ 8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a -- privacy-consent.js tests/privacy-consent.test.mjs | git apply --reverse
+git add -- privacy-consent.js tests/privacy-consent.test.mjs
+git commit -m 'revert: restore previous Google page location [skip netlify]'
+npm run build
+npm test
+```
+
+Controleer de diff. Als de controle aangeeft dat latere codewijzigingen raken aan deze patch, pas de inverse patch dan gericht aan. De projectdocumentatie blijft beschikbaar voor het besluitenlog. Push een revert pas na opdracht naar de projectbranch. Een latere productie-rollback vereist afzonderlijke toestemming en vertrekt van de daadwerkelijk gepubliceerde commit en de bijbehorende Netlify-deploy. Deze stap heeft geen live Ads- of GTM-configuratie om terug te draaien.
+
 ## Website lokaal bekijken
 
 Met Git, Node.js en Python 3 op uw computer:

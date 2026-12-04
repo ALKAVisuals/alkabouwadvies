@@ -127,3 +127,43 @@ De tests gebruikten de Netlify-build van de projectbranch, Chromium, nagebootste
 4. De afhankelijkheid van animatiescripts voor de dienstenkiezer kan afzonderlijk worden aangepakt. De normale formulier- en kiezerpaden slaagden met de bestaande scripts.
 
 Stap 4 omvatte geen wijziging van live Ads- of GTM-instellingen, conversieacties, toestemmingsparameters of websitebestanden. Geen van de geïsoleerde verzoeken is naar echte meetbestemmingen of Netlify Forms doorgestuurd.
+
+## Stap 5 · Definitieve technische beoordeling, 4 december 2026
+
+**NOG NIET GEREED VOOR LIVEGANG.** De beperkte URL-correctie is getest. Een aanvullend Google-verzoek bevat nog de onbewerkte pagina-URL. De tweede GA4-aanvraag bij een laadwedstrijd blijft mogelijk. De voorgestelde beleidstekst en verdere ingrepen in taginstellingen wachten op beoordeling. De live Ads-acties, doelen, primaire en secundaire inrichting, budgetten, campagnes, biedstrategieën en de live GTM-container zijn ongemoeid gelaten.
+
+### Uitgevoerde eindtests
+
+De Netlify-build draaide lokaal in Chromium met nagebootste hostnamen, geblokkeerde DNS, afgevangen requests en synthetische gegevens. Google-scripts zijn als statische bestanden lokaal teruggespeeld. Formulier-POST’s, Ads-verzoeken en Google Analytics-verzoeken zijn lokaal beantwoord of geblokkeerd voordat ze een externe bestemming bereikten.
+
+| Controle | Resultaat |
+| --- | --- |
+| Build en regressiesuite | `npm run build` geslaagd. `npm test` meldde 67 geslaagd, 0 mislukt en 0 overgeslagen. |
+| Scope en preview | Alle 31 reguliere routes, inclusief acht blogartikelen, gecontroleerd. De site biedt GTM pas aan na de keuze voor conversiemeting. De 33 uitgesloten HTML-paden hebben zelf geen nieuwe GTM-loader. De bestaande doorverwijzing van `aankoopadvies.html` landt wel op de in-scope homepage. Op de previewhost werd GTM, GA4 of Contentsquare niet aangevraagd, ook niet na toestemming en navigatie. |
+| Consent en opmaak | Eerste bezoek, Weigeren, Alleen analyse, Analyse + conversiemeting, opgeslagen en ongeldige keuzes, intrekking en intrekking over twee tabbladen geslaagd. Startwaarden en `ad_user_data: 'denied'` en `ad_personalization: 'denied'` gecontroleerd. Lay-outcontroles op desktop, tablet, mobiel en drie tussenformaten geslaagd. De zwart-gouden Inter-banner en drie gelijkwaardige knoppen zijn behouden. [Screenshots uit stap 3](#screenshots) |
+| Metingen en formulieren | GA4, Contentsquare-loader en ChatGPT Ads-attributie gecontroleerd onder hun bestaande keuzes. De 23 gedeelde contactformulieren en de zes afwijkende formulieren, inclusief de dienstenkiezer, slaagden met lokale serverantwoorden. Ook validatiefout, HTTP-fout en retry, campagnevelden, gesimuleerde bijlage en voorrang voor Google-klik zijn gecontroleerd. |
+| Timer, telefoon, e-mail en native offerte | Met vertraagde GA4-responses zijn een timer na 60 seconden, telefoon- en e-mailklikken en één geslaagde synthetische offerte getest. In deze proef zijn alle vier de gelabelde Ads-verzoeken afgevangen. Ze gebruikten de gefilterde URL. In het offertescenario zijn één gelabeld native conversieverzoek en één GA4-`generate_lead`-verzoek voor dezelfde lokale aanvraag waargenomen. Het afzonderlijke bestaande Ads-event was ook zichtbaar. De serverregistratie is in deze opstelling niet getest. |
+| URL en klik-ID’s | In de normale proef met Alleen analyse bevatte het GA4-paginaweergaveverzoek geen synthetische Google-klik-ID. Na toestemming voor conversiemeting bevatte het gewone Ads-verzoek en de volgende GA4-lead die toegestane ID wel. De extra synthetische queryparameter was afwezig in die verzoeken en in de geteste gelabelde Ads-conversies. Het aanvullende Ads-gerelateerde `/ccm/collect`-verzoek bevatte die extra parameter nog. Volledige URL-minimalisatie is daarmee **niet geslaagd**. |
+| Aangeleverde gegevens | Geen geteste synthetische e-mailwaarde of bijbehorende hash en geen `em`-parameter gevonden in de afgevangen verzoeken uit de proef. De openbare container bevat nog automatische herkenning en een `user_data`-koppeling. Dit ene onderzochte pad bewijst geen volledige afwezigheid van verwerking in alle tagpaden. |
+| Dubbele GA4-aanvraag | Met één snelle respons werd één GA4-bibliotheekaanvraag gemeten. Bij vertraagde GA4-responses, en incidenteel ook bij normale reactiesnelheid, vroeg de Google-runtime een tweede bibliotheek voor hetzelfde meet-ID aan. In de gemeten formuliertest was één GA4-leadrequest zichtbaar. De test op afwezigheid van een dubbele bibliotheekaanvraag is **niet geslaagd**. |
+| Tag Assistant en bestemmingsontvangst | Niet uitgevoerd. De normale preview blokkeert tagging. Er is geen afzonderlijke geautoriseerde testbestemming met veilige meetdoelen voor deze branch. De browsertest ziet opgebouwde requests en verifieert geen ontvangen, toegerekende of voor biedingen gebruikte conversies. [Google over controle met Tag Assistant](https://developers.google.com/tag-platform/security/guides/consent-debugging) |
+| GitHub en productie na push | Volgt na push van het eindverslag. |
+
+### Beoordeling van de laadvarianten
+
+GTM pas na het afronden van de rechtstreekse GA4-aanvraag starten, ook met de door Google gedocumenteerde GTM-startmelding, bracht de gemeten bibliotheekaanvragen terug naar één. De geïsoleerde proef liet dan bepaalde gelabelde native Ads-verzoeken niet meer zien. Die aanpak is niet toegepast.
+
+In een tweede prototype startte na conversietoestemming alleen GTM rechtstreeks. De runtime haalde daarna GA4 eenmaal op. In de vertraagde proef waren timer, telefoon, e-mail, native offerte en GA4-lead aanwezig. Deze variant laat het laden van GA4 afhangen van de opstart van GTM. Failover bij een geblokkeerd of onvolledig geladen GTM-script en een snelle overstap vanuit Alleen analyse zijn nog niet voldoende aangetoond. De bestaande loaders blijven daarom op de projectbranch. Leg het eigenaarschap van één GA4-initialisatiepad in een afzonderlijke testwerkruimte vast vóór een wijziging. [Google over Google-tagconfiguratie en laadwedstrijden](https://developers.google.com/tag-platform/gtagjs/configure)
+
+### Betekenis voor de bestaande Ads-acties
+
+- De timer meet bewust betrokkenheid. De telefoon- en e-mailklikken meten contactintentie. Die gebeurtenissen zijn afzonderlijke acties naast contact- of offerteaanvragen. In het geval van één aanvraag zijn de native offerteactie en de GA4-import wel twee paden voor dezelfde handeling. De afgevangen verzoeken tonen beide technische routes. Google Ads kan beide verwerken, maar daadwerkelijke dubbeltelling van één aanvraag is niet bewezen. De eerdere alleen-lezen controle bevestigde dat beide acties primair zijn. Geen actie of instelling is gewijzigd.
+- De code geeft met Alleen analyse geen klik-ID door in de ingestelde pagina-URL. Bij toestemming voor conversiemeting blijven de drie gevalideerde klik-ID’s beschikbaar. `ad_user_data: 'denied'` kan volgens Google de export van conversies op basis van klik-ID’s naar Ads beperken. `ad_personalization: 'denied'` schakelt gebruik voor advertentiepersonalisatie uit. De proeven bevestigen de ingestelde waarden. Ze meten geen effect op live conversievolumes. [Google Ads Consent Mode-referentie](https://support.google.com/google-ads/answer/13802165?hl=en)
+
+### Blokkades en goedkeuringen
+
+1. **Resterende URL-verwerking.** Breng in een geautoriseerde, niet-gepubliceerde GTM-werkruimte de bron van de onbewerkte URL in kaart en verifieer dezelfde domein-, pad- en klik-ID-beperking voor aanvullende Google-verzoeken. Controleer ook automatische gebruikersgegevens. Behoud de timer en alle overige bewust ingestelde acties.
+2. **Eén GA4-initialisatiepad.** Bevestig in die werkruimte één ondersteunde initialisatie, met behoud van GA4 bij Alleen analyse, Ads-labels bij conversietoestemming en een aantoonbare terugval of herstelroute bij uitval. Laat zien dat de timer, klikken en afzonderlijke leadpaden blijven werken en verifieer de verwerking bij de bestemmingen.
+3. **Beleid.** Beoordeel de [voorgestelde teksten](BELEIDSVOORSTEL.md) en keur concrete aanpassingen pas goed als de uiteindelijke gegevensverwerking daarbij aansluit. De huidige beleidspagina’s zijn ongewijzigd.
+
+De lokaal geteste instructies en rollback staan in [README.md](README.md). De werkende code van stappen 2 en 3 is behouden. Stap 5 wijzigt alleen het doorgeven van de gefilterde pagina-URL en de documentatie.

@@ -74,14 +74,18 @@ Commit `docs: record step four verification [skip netlify]`. De voortgang, overd
 
 ## 4 december 2026 · Stap 5, analyse en beleidsvoorstel
 
-Commit `docs: record launch review and draft policy copy [skip netlify]`. Leg de onderzochte laadvarianten, de privacygrens en het concrete [beleidstekstvoorstel](BELEIDSVOORSTEL.md) vast voor beoordeling.
+Commit [`d903216`](https://github.com/ALKAVisuals/alkabouwadvies/commit/d90321666a41cfb0f657b00ca669ab2ad33e7ad4). Leg de onderzochte laadvarianten, de privacygrens en het concrete [beleidstekstvoorstel](BELEIDSVOORSTEL.md) vast voor beoordeling.
 
 ## 4 december 2026 · Stap 5, URL-minimalisatie
 
-Commit `fix: limit Google page location to consented click IDs [skip netlify]`.
+Commit [`8a3e58a`](https://github.com/ALKAVisuals/alkabouwadvies/commit/8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a).
 
 | Onderdeel | Wijziging en reden |
 | --- | --- |
 | `privacy-consent.js` | Stel de gefilterde pagina-URL via de gedeelde Google-tagparameter in. Neem alleen bij advertentietoestemming geldige `gclid`, `gbraid` en `wbraid` op. Herbereken de parameter bij wijzigingen en verwijder klik-ID’s bij volledige intrekking. Het browseradres en de bestaande meetbestemmingen blijven gelijk. |
 | `tests/privacy-consent.test.mjs` | Actualiseer de bestaande check voor de consentgebonden URL-parameter en volledige intrekking. |
 | `PROGRESS.md` en `HANDOVER.md` | Leg uitvoering en grenzen van de correctie vast. |
+
+## 4 december 2026 · Stap 5, eindcontrole en rollback
+
+Commit `docs: capture final tracking tests and rollout decision [skip netlify]`. Leg testresultaten, behouden instellingen, openstaande verificaties, livegangbeoordeling, lokaal bekijken en rollback vast.

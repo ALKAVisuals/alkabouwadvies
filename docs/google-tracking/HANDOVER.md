@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 11.33 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 11.36 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 4, testen en controleren.
-- Huidige status — stap 5 is in uitvoering. Een beperkte URL-correctie is aangebracht. De eindtests lopen.
+- Huidige status — stap 5 is uitgevoerd. Verificatie van de einddocumentatie volgt na push. De uitrol is NOG NIET GEREED VOOR LIVEGANG.
 
 ## Laatst uitgevoerd
 
@@ -26,6 +26,12 @@ De lokale build en 67 tests slaagden. Geïsoleerde browsertests dekten de 31 act
 
 De bestaande Timer, de native leadactie en de GA4-leadimport staan in Ads alle drie primair. De 60-secondenactie is in een geïsoleerde browser op de contactpagina gekoppeld aan een afgevangen Ads-verzoek. Ook zijn afwijkende URL-parameters in een afgevangen Ads-request aangetoond. [TEST_RESULTS.md](TEST_RESULTS.md) bevat het onderscheid tussen geobserveerde requests, historische Ads-conversies en openstaande beslissingen vóór productie. [README.md](README.md) bevat de lokale beoordelingsinstructies. GitHub toont [`591bc0e`](https://github.com/ALKAVisuals/alkabouwadvies/commit/591bc0e5d66f2586e809ea4b07128a0d1b0e0d53) met alle vijf documenten. De gepubliceerde Netlify-deploy en `main` bleven op de uitgangswaarden.
 
+## Stap 5 · Laatste correctie en eindbeoordeling
+
+Analyse [`d903216`](https://github.com/ALKAVisuals/alkabouwadvies/commit/d90321666a41cfb0f657b00ca669ab2ad33e7ad4) en de gerichte URL-codewijziging [`8a3e58a`](https://github.com/ALKAVisuals/alkabouwadvies/commit/8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a) staan op de projectbranch. `privacy-consent.js` geeft een gefilterde locatie door via de officiële Google-tagparameter, met geldige klik-ID’s alleen na advertentietoestemming. Gelabelde Ads-verzoeken en GA4 gebruikten die gefilterde URL in de test. Een extra Google-verzoek bevatte nog de onbewerkte URL. De proef met één GTM-loader gaf één GA4-bibliotheekaanvraag en behoud van de onderzochte meetrequests, maar verplaatst de verantwoordelijkheid voor het laden van GA4 naar GTM. De overgang van Alleen analyse naar conversiemeting en terugval bij mislukte of onvolledige GTM-initialisatie zijn onvoldoende bevestigd. Daarom blijven de bestaande loaders in de branch.
+
+De timer, telefoon- en e-mailklikken, native offerteactie en GA4-lead zijn als afgevangen verzoeken geverifieerd. De huidige consentwaarden en primaire/secundaire inrichting zijn intact. Ontvangst van testconversies is niet vastgesteld. De 67 tests en de functionele browserregressie zijn geslaagd. Er staan concrete vervolgstappen en een [beleidstekstvoorstel](BELEIDSVOORSTEL.md) klaar. Zie [README.md](README.md) voor de lokale beoordelingsroute en rollback.
+
 ## Beslissingen en openstaande controles
 
 - De actieve scope bestaat uit 31 sitemaproutes, inclusief acht blogartikelen. De 11 stedenpagina’s, 18 vervallen bronpagina’s, twee demo’s en twee technische bestanden zijn uitgesloten.
@@ -36,4 +42,4 @@ De bestaande Timer, de native leadactie en de GA4-leadimport staan in Ads alle d
 
 ## Eerstvolgende actie en toestemming
 
-Verifieer de beperkte URL-correctie en voer de eindtests uit. Regel geen omzetting van de GA4-loader zolang behoud van de native acties niet is bevestigd. Het [beleidstekstvoorstel](BELEIDSVOORSTEL.md) wacht op beoordeling. Maak geen publicatiebesluit zolang de beleidsafwijkingen en conversieverificatie openstaan. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
+Verifieer na push de einddocumentatie en de ongewijzigde productieversie. Wacht vervolgens op expliciete goedkeuring voor vervolg. Vraag toestemming voor een geïsoleerde GTM-opzet waarin de openstaande verwerking en het enkele GA4-laadpad kunnen worden geverifieerd. Het beleidstekstvoorstel vereist afzonderlijk akkoord vóór toepassing. Maak geen publicatiebesluit zolang de beleidsafwijkingen en conversieverificatie openstaan. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
