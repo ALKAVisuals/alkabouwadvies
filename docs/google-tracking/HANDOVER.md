@@ -1,6 +1,6 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 16.47 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 16.53 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 5, laatste correctie en eindbeoordeling.
@@ -54,3 +54,10 @@ De bevindingen en eerdere publicatieafweging zijn vastgelegd in documentatiecomm
 - De enige wijzigingen in de websitecode raken de Google-parameters en de tests daarvoor. Tagdekking, de huidige aanbieders, triggers, conversieacties en banneropmaak zijn behouden. Het dubbele GA4-laadpad blijft een optimalisatiepunt, zonder bevestigde dubbele conversies.
 - Het Ads-verzoek bij Alleen analyse en de ruwe URL bij conversietoestemming blijven open. Ontvangst van native conversies en verwerking van aangeleverde gebruikersgegevens zijn in stap 7 niet bevestigd. [Gerichte resultaten](TEST_RESULTS.md#stap-7--praktische-afronding)
 - Wacht op afzonderlijke toestemming om de gedeelde tagbestemming en de automatische verwerking in de bestaande Google-configuratie aan te passen. De exacte voorgestelde instellingen en gevolgen staan in [README.md](README.md#google-tag--en-gtm-configuratie). Eventuele publicatie en nieuwe beleidstekst vragen daarna afzonderlijk akkoord.
+
+## Scheiding GA4 en Ads · Wacht op goedkeuring
+
+- De openbare directe GA4-tag bevat `G-3LX2KFD76S` én `AW-18344101020`. De openbare container `GTM-P467L5JC` toont dezelfde Ads-bestemming rechtstreeks en de vier bestaande native labels. De live homepage laadt GTM nog direct. De geraadpleegde contact- en blogpagina’s laten de directe GA4-route zien en hebben geen statische GTM-loader. De gecontroleerde productiedeploy was `6aec9c6ca3f06a0ab4f681a2`.
+- De beoogde beheerwijziging is alleen verplaatsing van Ads naar een geverifieerde, reeds bestaande Google Ads-tag. De doeltag in de beheerkeuzelijst is nog onbevestigd. De connector toont geen gekoppelde container en er zijn geen accountscreenshots beschikbaar. Leg vóór opslaan de bestemmingen, de live container-/actie-instellingen en de exacte oorspronkelijke tag-ID vast.
+- **Een Google-tagwijziging kan de bestaande live meting raken zonder site-deploy.** Waar nu alleen de directe GA4-tag laadt, kan aanvullende Ads-meting vervallen. Behoud alle bestaande acties, labels, imports en instellingen. Wijzigingen aan `user_data` of advertentiestrategie vallen buiten de bestemmingsscheiding.
+- Wacht op goedkeuring. Gebruik daarna het [draaiboek voor de tagbestemmingen](README.md#draaiboek-voor-de-tagbestemmingen) om eerst de bestaande doeltag en productie-impact te bevestigen. Het terugdraaipunt is de oorspronkelijke Google-tag. Voeg dezelfde Ads-bestemming daar opnieuw toe als een goedgekeurde wijziging moet worden teruggezet.

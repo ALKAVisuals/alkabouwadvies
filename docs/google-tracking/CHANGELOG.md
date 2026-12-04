@@ -121,3 +121,7 @@ Leg het besluit vast om de oorspronkelijke scope aan te houden en verder onderzo
 ## 4 december 2026 · Stap 7, klik-ID-redactie en beoordeling
 
 Voeg `ads_data_redaction` toe bij Alleen analyse en intrekking. Herstel de gefilterde locatie met toegestane klik-ID’s pas na de advertentieconsent-update. Leg de gerichte tests, resterende blokkades, afzonderlijke publicatie en voorgestelde Google-instellingen vast.
+
+## 4 december 2026 · Draaiboek scheiding GA4 en Ads
+
+Leg de openbare bestemming- en triggercontrole, uitvoeringsstappen binnen bestaande tags, het productierisico en het terugdraaipad vast. Deze wijziging bestaat uit projectdocumentatie.
