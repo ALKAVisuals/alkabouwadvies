@@ -1,0 +1,33 @@
+# Voortgang
+
+| Status | Betekenis |
+| --- | --- |
+| `NOT_STARTED` | Nog niet begonnen |
+| `IN_PROGRESS` | Uitvoering loopt |
+| `COMPLETED` | Uitgevoerd en waar van toepassing gecontroleerd |
+| `BLOCKED` | Een afhankelijkheid verhindert afronding |
+| `AWAITING_APPROVAL` | Expliciete toestemming nodig |
+
+## Stap 1 · Voorbereiding en projectbranch
+
+| Deelwerkzaamheid | Status | Resultaat |
+| --- | --- | --- |
+| Repository en Git-status controleren | `COMPLETED` | De publieke repository is toegankelijk. De nieuwe checkout was schoon. |
+| Actuele `main` en referentiecommit controleren | `COMPLETED` | `main` en de gepubliceerde Netlify-versie wezen bij aanvang naar `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`. |
+| Projectbranch controleren en aanmaken | `COMPLETED` | De branch ontbrak op GitHub. Lokaal aangemaakt vanaf de geverifieerde referentiecommit. |
+| Bestaande documentatie en trackinglocaties onderzoeken | `COMPLETED` | Bestaande projectdocumentatie, consentcode, build en Google-bronnen doorgelopen. Zie [README.md](README.md). |
+| HTML-bestanden en productiebereik inventariseren | `COMPLETED` | 64 bronbestanden, waarvan 31 actief en regulier. Alle categorieën en afwijkingen van de aangeleverde telling staan in [README.md](README.md). |
+| Deployment controleren | `COMPLETED` | GitHub Pages gebruikt `main`. Netlify toont een productieversie van `main`. Voor een push van uitsluitend documentatie is `[skip netlify]` gekozen om de directe Netlify-deploy over te slaan. |
+| Centrale documentatie en nulmeting vastleggen | `COMPLETED` | Vijf documenten, lokale build en 66 geslaagde bestaande tests. |
+| Commit pushen en GitHub en productie opnieuw controleren | `IN_PROGRESS` | Verificatie volgt na de documentatiecommit. |
+
+## Stappen 2–5
+
+| Stap | Status | Openstaande werkzaamheden |
+| --- | --- | --- |
+| 2 · Google Ads-tag toepassen | `AWAITING_APPROVAL` | Wacht op instructie. Verifieer installatiemethode en laadvolgorde met consent. Bepaal de kleinste implementatie voor de 31 pagina’s en controleer bestaande tags, dubbelen, uitsluitingen en preview-isolatie. |
+| 3 · Cookiebanner en Consent Mode V2 | `NOT_STARTED` | Onderzoek keuzeovergangen en de weergave van de bestaande banner. Voer benodigde wijzigingen, toetsenbordcontrole en screenshots uit. |
+| 4 · Testen en controleren | `NOT_STARTED` | Voer de browser-, meet-, formulier-, dienstenkiezer-, responsiviteits- en previewtests uit onder de geldende randvoorwaarden. [TEST_RESULTS.md](TEST_RESULTS.md) bevat de detailpunten. |
+| 5 · Afronding en goedkeuring | `NOT_STARTED` | Controleer de diff, pagina’s, tests, screenshots en terugdraaibaarheid. Lever beoordelingsinstructies. Vraag toestemming voor een eventuele concept-PR, merge en publicatie. |
+
+De Netlify-connector geeft de huidige publicatie en deploycontext terug. De volledige regels voor branch-deploys staan buiten die weergave. GitHub gaf HTTP 403 bij het uitlezen van repositorywebhooks. De gecontroleerde workflows en voorzorg voor de directe documentatiepush staan in [TEST_RESULTS.md](TEST_RESULTS.md).
