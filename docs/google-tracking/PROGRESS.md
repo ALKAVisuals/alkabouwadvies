@@ -61,10 +61,16 @@
 | Lokale beoordelingsinstructies | `COMPLETED` | `npm run build` en de lokale statische server zijn uitgevoerd. Homepage, contactpagina, blog en consentscript gaven HTTP 200. Zie [README.md](README.md). |
 | Commit pushen en GitHub en productie controleren | `COMPLETED` | GitHub toont [`591bc0e`](https://github.com/ALKAVisuals/alkabouwadvies/commit/591bc0e5d66f2586e809ea4b07128a0d1b0e0d53) met de verwachte inhoud van de vijf documenten. `main` en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. |
 
-## Stap 5
+## Stap 5 · Laatste correcties en beoordeling
 
-| Stap | Status | Openstaande werkzaamheden |
+**Status `IN_PROGRESS`**
+
+| Deelwerkzaamheid | Status | Resultaat |
 | --- | --- | --- |
-| 5 · Afronding en goedkeuring | `AWAITING_APPROVAL` | Wacht op instructie. Controleer de diff, pagina’s, tests, screenshots en terugdraaibaarheid. Lever beoordelingsinstructies. Vraag toestemming voor een eventuele concept-PR, merge en publicatie. |
+| Opdracht lezen, documentatie controleren en branch synchroniseren | `COMPLETED` | Werkbasis `2adac9b`. De timer, telefoon- en e-mailklikken, native Ads-acties, bestaande GA4-imports en primaire/secundaire instellingen zijn bewust gekozen en blijven behouden. |
+| GA4-laadvolgorde en meetpaden onderzoeken | `IN_PROGRESS` | De standaard GTM-start na GA4 voorkomt de extra aanvraag, maar reproduceert niet alle native hits. Met GTM als enige initiële loader zijn de timer en GA4-lead gereproduceerd. Deze variant laat GA4 echter afhangen van GTM en volledige behoud van native paden is nog niet aangetoond. |
+| URL-gegevens, gebruikersgegevens en verklaringsteksten | `IN_PROGRESS` | De bestaande site-allowlist filtert bij een vroeg ingestelde Google-tagparameter ook gelabelde Ads-verzoeken. Een aanvullend Google-verzoek blijft de onbewerkte URL gebruiken. Het [beleidstekstvoorstel](BELEIDSVOORSTEL.md) is klaar voor beoordeling. |
+| Definitieve regressietests en beoordeling | `NOT_STARTED` | |
+| Commit, push en GitHub-verificatie | `NOT_STARTED` | |
 
 De Netlify-connector geeft de huidige publicatie en deploycontext terug. De volledige regels voor branch-deploys staan buiten die weergave. GitHub gaf HTTP 403 bij het uitlezen van repositorywebhooks. De gecontroleerde workflows en voorzorg voor de directe documentatiepush staan in [TEST_RESULTS.md](TEST_RESULTS.md).

@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 11.18 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 11.31 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 4, testen en controleren.
-- Huidige status — stap 5 wacht op instructie van de opdrachtgever.
+- Huidige status — stap 5 is in uitvoering. De loader- en privacyvarianten zijn in een geïsoleerde browser onderzocht.
 
 ## Laatst uitgevoerd
 
@@ -36,4 +36,4 @@ De bestaande Timer, de native leadactie en de GA4-leadimport staan in Ads alle d
 
 ## Eerstvolgende actie en toestemming
 
-Wacht op instructie voor stap 5. Maak geen publicatiebesluit zolang de beleidsafwijkingen en conversieverificatie openstaan. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
+Verifieer de beperkte URL-correctie en voer de eindtests uit. Regel geen omzetting van de GA4-loader zolang behoud van de native acties niet is bevestigd. Het [beleidstekstvoorstel](BELEIDSVOORSTEL.md) wacht op beoordeling. Maak geen publicatiebesluit zolang de beleidsafwijkingen en conversieverificatie openstaan. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.

@@ -71,3 +71,7 @@ Commit [`591bc0e`](https://github.com/ALKAVisuals/alkabouwadvies/commit/591bc0e5
 ## 4 december 2026 · Verificatie van stap 4
 
 Commit `docs: record step four verification [skip netlify]`. De voortgang, overdracht en testresultaten bevatten de verificatie van de vijf documenten op GitHub en de vergelijking met de eerder gepubliceerde versie.
+
+## 4 december 2026 · Stap 5, analyse en beleidsvoorstel
+
+Commit `docs: record launch review and draft policy copy [skip netlify]`. Leg de onderzochte laadvarianten, de privacygrens en het concrete [beleidstekstvoorstel](BELEIDSVOORSTEL.md) vast voor beoordeling.
