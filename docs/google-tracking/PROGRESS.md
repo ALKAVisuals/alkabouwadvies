@@ -37,7 +37,7 @@
 
 ## Stap 3 · Cookiebanner en Google Consent Mode V2
 
-**Status `IN_PROGRESS`**
+**Status `COMPLETED`**
 
 | Deelwerkzaamheid | Status | Resultaat |
 | --- | --- | --- |
@@ -45,7 +45,7 @@
 | Bestaande banner, consent en beleid toetsen | `COMPLETED` | De nulmeting gaf 436 px bannerhoogte op tablet. Cookie- en privacybeleid beperken meting tot de beschreven paginagegevens en geslaagde aanvragen. Afwijkende Ads-tagpaden zijn vastgelegd voor controle vóór productie. |
 | Gerichte wijzigingen doorvoeren | `COMPLETED` | Bestaand zwart-goud, Inter en drie gelijkwaardige knoppen. Heropenen toont de huidige keuze. `ad_user_data` en `ad_personalization` zijn altijd `denied`. |
 | Geïsoleerde tests en screenshots | `COMPLETED` | Bouw, 67 tests, geïsoleerde browsercontroles en vier screenshots geslaagd. Intrekking is ook tussen twee tabbladen getest. |
-| Commit pushen en GitHub en productie controleren | `IN_PROGRESS` | Code, documentatie en screenshots zijn klaar voor de push met `[skip netlify]`. |
+| Commit pushen en GitHub en productie controleren | `COMPLETED` | GitHub toont [`79e7a11`](https://github.com/ALKAVisuals/alkabouwadvies/commit/79e7a1100db4d0ab060048457dec2af104e15ae2) met de verwachte inhoud van alle vijftien bestanden, inclusief vier screenshots. `main` en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. |
 
 ## Stappen 4–5
 

@@ -66,7 +66,7 @@ De toestemmingsmatrix geldt voor de productiehostnamen. Op de previewhost hield 
 | Weergave en overlap | Gecontroleerd op 1440 × 900, 1024 × 768, 820 × 1180, 390 × 844, 320 × 568 en 667 × 375. De drie keuzes hebben steeds dezelfde afmetingen en opmaak. Op tablet daalde de bannerhoogte van 436 naar 153 px. Mobiele navigatie kon over de banner heen open. De offerteknop en dienstenkiezer waren met de banner in beeld bereikbaar door te scrollen. |
 | Werkelijke container onder isolatie | Het gedownloade openbare GTM-script startte na toestemming op de contactpagina. Na het vooruitzetten van de browserklok ontstond precies één `gtm.timer`-event van 60 seconden zonder formulieractie. Externe requests bleven tegengehouden. |
 | Productie en GitHub vóór push | `main` stond op `5d7ef56`, GitHub Pages gebruikte `main:/`, voor de projectbranch was geen open PR en Netlify publiceerde deploy `6aec9c6ca3f06a0ab4f681a2`. |
-| GitHub en productie na push | Volgt na push. |
+| GitHub en productie na push | GitHub toont [`79e7a11`](https://github.com/ALKAVisuals/alkabouwadvies/commit/79e7a1100db4d0ab060048457dec2af104e15ae2) en de blob-ID’s van alle vijftien bestanden, inclusief de vier screenshots, kwamen overeen. Er waren nul GitHub-deployments voor de projectbranch. `main` stond op `5d7ef56` en Netlify publiceerde nog deploy `6aec9c6ca3f06a0ab4f681a2`. |
 
 ### Screenshots
 

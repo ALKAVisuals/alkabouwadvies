@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 10.59 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 11.00 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
-- Laatste afgeronde stap — stap 2, Google Ads-tag toepassen.
-- Huidige status — stap 3 is geïmplementeerd en getest. De branch- en deployverificatie volgt na de push.
+- Laatste afgeronde stap — stap 3, cookiebanner en Google Consent Mode V2.
+- Huidige status — stap 4 wacht op instructie van de opdrachtgever.
 
 ## Laatst uitgevoerd
 
@@ -18,7 +18,7 @@ De openbare GTM-container is statisch gelezen zonder JavaScript uit te voeren. D
 
 ## Stap 3 · Uitvoering
 
-De banner behoudt de bestaande zwart-gouden vormgeving en gebruikt Inter. De drie keuzes zijn gelijkwaardig en de heropende banner toont de opgeslagen keuze. Intrekking werkt ook in geopende tabbladen met een ruimere toestemming. `ad_user_data` en `ad_personalization` staan altijd op `denied`. De lokale build en 67 tests slaagden. Geïsoleerde Chromium-tests tonen de toestemmingsmatrix, bediening, intrekking in twee tabbladen en het bestaande timerevent zonder aanvraag. Vier screenshots staan in [TEST_RESULTS.md](TEST_RESULTS.md). Vóór productie vragen de timer en klikconversies, overlap met de GA4-import, URL-parameters en gebruikersgegevens nog verificatie op bestemmingsniveau.
+De banner behoudt de bestaande zwart-gouden vormgeving en gebruikt Inter. De drie keuzes zijn gelijkwaardig en de heropende banner toont de opgeslagen keuze. Intrekking werkt ook in geopende tabbladen met een ruimere toestemming. `ad_user_data` en `ad_personalization` staan altijd op `denied`. De lokale build en 67 tests slaagden. Geïsoleerde Chromium-tests tonen de toestemmingsmatrix, bediening, intrekking in twee tabbladen en het bestaande timerevent zonder aanvraag. Vier screenshots staan in [TEST_RESULTS.md](TEST_RESULTS.md). GitHub toont implementatiecommit [`79e7a11`](https://github.com/ALKAVisuals/alkabouwadvies/commit/79e7a1100db4d0ab060048457dec2af104e15ae2) met alle vijftien bestanden. De gepubliceerde Netlify-deploy en `main` bleven op de uitgangswaarden. Vóór productie vragen de timer en klikconversies, overlap met de GA4-import, URL-parameters en gebruikersgegevens nog verificatie op bestemmingsniveau.
 
 ## Beslissingen en openstaande controles
 
@@ -30,4 +30,4 @@ De banner behoudt de bestaande zwart-gouden vormgeving en gebruikt Inter. De dri
 
 ## Eerstvolgende actie en toestemming
 
-Push en verifieer de geteste code, documentatie en screenshots op GitHub. Wacht vervolgens op instructie voor stap 4. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
+Wacht op instructie voor stap 4. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.

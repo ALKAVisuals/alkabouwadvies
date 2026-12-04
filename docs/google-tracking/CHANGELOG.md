@@ -43,7 +43,7 @@ Commit `docs: record step two verification [skip netlify]`. De voortgang, overdr
 
 ## 4 december 2026 · Stap 3
 
-Commit `fix: align cookie banner and consent mode [skip netlify]`.
+Commit [`79e7a11`](https://github.com/ALKAVisuals/alkabouwadvies/commit/79e7a1100db4d0ab060048457dec2af104e15ae2) op `feature/google-tracking-update`.
 
 | Onderdeel | Wijziging en reden |
 | --- | --- |
@@ -52,3 +52,7 @@ Commit `fix: align cookie banner and consent mode [skip netlify]`.
 | `site-header.js` | Werk de zwevende acties direct bij bij openen en sluiten, ook bij Escape. |
 | `tests/privacy-consent.test.mjs`, `tests/public-build.test.mjs` | Werk de controles bij voor geweigerde toestemming voor advertentiegegevens, validatie van opslag en de bestaande huisstijl. |
 | Projectdocumentatie en screenshots | Leg de resultaten, de verschillen met de cookie- en privacyverklaring en de openstaande livegangcontroles vast. |
+
+## 4 december 2026 · Verificatie van stap 3
+
+Commit `docs: record step three verification [skip netlify]`. De voortgang, overdracht en testresultaten bevatten de verificatie van de implementatie, screenshots en productieversie.
