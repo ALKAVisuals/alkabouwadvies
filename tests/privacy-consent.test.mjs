@@ -180,8 +180,23 @@ test('Google page location permits only Google click identifiers with Ads consen
     assert.match(consent, /new Set\(\['gclid', 'gbraid', 'wbraid'\]\)/);
     assert.match(consent, /\^\[A-Za-z0-9_-\]\{10,200\}\$/);
     assert.match(consent, /if \(!includeClickIds\) return measuredUrl\.toString\(\)/);
-    assert.match(consent, /window\.gtag\('set', \{ page_location: measurementPageLocation\(adsConsent === 'granted'\) \}\)/);
-    assert.match(consent, /page_location: measurementPageLocation\(false\)/);
+    const updateCommand = "window.gtag('consent', 'update',";
+    const redactedLocation = 'ads_data_redaction: true, page_location: measurementPageLocation(false)';
+    const adLocation = 'ads_data_redaction: false, page_location: measurementPageLocation(true)';
+    const loadMeasurement = consent.slice(
+        consent.indexOf('function loadMeasurement('),
+        consent.indexOf('function removeGoogleCookies(')
+    );
+    const [beforeUpdate, afterUpdate] = loadMeasurement.split(updateCommand);
+    assert.match(beforeUpdate, /if \(adsConsent === 'denied'\)/);
+    assert.ok(beforeUpdate.includes(redactedLocation));
+    assert.match(afterUpdate, /if \(adsConsent === 'granted'\)/);
+    assert.ok(afterUpdate.includes(adLocation));
+    const revokeMeasurement = consent.slice(
+        consent.indexOf('function revokeMeasurement('),
+        consent.indexOf('function policyHref(')
+    );
+    assert.ok(revokeMeasurement.split(updateCommand)[0].includes(redactedLocation));
     assert.match(consent, /currentUrl\.searchParams\.get\(parameter\)/);
     assert.match(consent, /CLICK_ID_PATTERN\.test\(value\)/);
     assert.doesNotMatch(consent, /page_location:[^\n]+window\.location\.href/);

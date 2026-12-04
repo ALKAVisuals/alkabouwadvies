@@ -77,7 +77,7 @@ De Netlify-connector geeft de huidige publicatie en deploycontext terug. De voll
 
 ## Stap 6 · Resterende technische blokkades
 
-**Status `AWAITING_APPROVAL`**. Lokale proeven afgerond vanaf `add12c5`. De eigenaar bespreekt de open punten met Google binnen de bestaande inrichting. Verdere onderzoeken, tests en publicatie wachten op instructie.
+**Status `COMPLETED` voor de lokale proeven** vanaf `add12c5`. De eerder gekozen bespreking met Google is vervallen. Zie stap 7 voor het actuele besluit.
 
 | Deelwerkzaamheid | Status | Resultaat |
 | --- | --- | --- |
@@ -86,5 +86,17 @@ De Netlify-connector geeft de huidige publicatie en deploycontext terug. De voll
 | 6.3 · URL en gebruikersgegevens | `BLOCKED` | De Google-runtime bouwt aanvullende URL-gegevens op buiten `page_location`. Bij Alleen analyse is een klik-ID aangetroffen in een apart veld. De geteste varianten voldoen nog niet aan URL-minimalisatie en behoud van klik-ID’s bij conversietoestemming. |
 | 6.4 · Conversies behouden, lokale controle | `COMPLETED` | Eén website-leadevent per geslaagde test-POST. De vier native Ads-labels en de afzonderlijke GA4-lead zijn geobserveerd. Bestemmingsontvangst en ontdubbeling staan open bij 6.5. |
 | 6.5 · Lokale regressie en beleidstoets | `COMPLETED` | Build, 67 tests, scope, banner, beide formulierpaden en dienstenkiezer gecontroleerd. De beleidsvoorstellen voor URL en gebruikersgegevens wachten op verdere verificatie en afzonderlijk akkoord. |
-| 6.5 · Bestemmingsontvangst | `BLOCKED` | Ontvangst, toerekening en technische dubbeltelling zijn onbevestigd. Google wordt gevraagd hoe dit binnen de bestaande inrichting kan worden vastgesteld. |
+| 6.5 · Bestemmingsontvangst | `BLOCKED` | Ontvangst, toerekening en technische dubbeltelling zijn onbevestigd. Overgedragen naar de eindbeoordeling van stap 7. |
 | Besluit over publicatie | `AWAITING_APPROVAL` | Zuiver visuele banner-CSS komt na afbakening in aanmerking voor afzonderlijke publicatie. Tagdekking, consentgedrag en beleid volgen de [publicatiestatus per onderdeel](README.md#afzonderlijke-publicatie). |
+
+## Stap 7 · Praktische afronding
+
+**Status `BLOCKED` voor de volledige trackingrelease.** Werkbasis `fc25e16`.
+
+| Deelwerkzaamheid | Status | Resultaat |
+| --- | --- | --- |
+| Klik-ID’s bij Alleen analyse | `COMPLETED` | Redactie vóór weigering of intrekking. Vrijgave van toegestane ID’s pas nadat advertentietoestemming in de wachtrij staat. Gerichte browsertest geslaagd voor de drie ID’s in de onderzochte verzoeken. |
+| Dubbele GA4-aanvraag | Optimalisatie | Bestaande laadpaden behouden. Eén eigenaar per bestemming is het eenvoudigste ondersteunde ontwerp. De sporadische tweede bibliotheekaanvraag bevestigt geen dubbele conversies. |
+| Onbewerkte URL en gekoppelde Ads-bestemming | `BLOCKED` | `/ccm/collect` blijft mogelijk bij Alleen analyse en bevatte bij conversietoestemming de onbewerkte locatie. De bestaande tagkoppelingen en instellingen vragen beoordeling vóór uitrol. |
+| Behoud van conversies | Gerichte lokale controle | Timer- en linkkliktriggers, één website-leadevent en een afgevangen GA4-lead zijn aangetoond. Native labels en bestemmingsontvangst onbevestigd in deze proef. |
+| Verklaringen en publicatie | `AWAITING_APPROVAL` | Toets vastgelegd. Alleen zuiver visuele banner-CSS komt na afbakening in aanmerking voor een aparte release. [Publicatiestatus](README.md#afzonderlijke-publicatie) |

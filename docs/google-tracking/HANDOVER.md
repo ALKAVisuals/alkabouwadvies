@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 16.34 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 16.47 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 5, laatste correctie en eindbeoordeling.
-- Huidige status — de lokale proeven van stap 6 zijn afgerond. De eigenaar bespreekt de open punten met Google en beslist daarna over vervolg en eventuele publicatie.
+- Huidige status — in stap 7 is de redactie van advertentieklik-ID’s bij Alleen analyse gecorrigeerd. De volledige trackingrelease wacht op beoordeling van de Google-tag en GTM-configuratie.
 
 ## Laatst uitgevoerd
 
@@ -44,11 +44,13 @@ De timer, telefoon- en e-mailklikken, native offerteactie en GA4-lead zijn als a
 
 De einddocumentatie van stap 5 staat in commit [`0fa1955`](https://github.com/ALKAVisuals/alkabouwadvies/commit/0fa1955c4c6cbfdfc88d6e7552e57bd5472ade2a). De websitecode van die stap blijft het vertrekpunt. De lokale proeven uit stap 6 staan in [TEST_RESULTS.md](TEST_RESULTS.md#stap-6--resterende-technische-blokkades).
 
-## Stap 6 · Hervatpunt
+## Stap 6 · Afbakening
 
-De eigenaar heeft het onderzoek en de tests stopgezet. Er komen geen afzonderlijke GTM-container, GA4-property of Ads-testaccount. De eigenaar bespreekt de [drie technische punten](README.md#bespreekpunten-voor-google) met de contactpersoon bij Google. Wacht op de reactie en de instructie van de eigenaar voordat het technische werk wordt hervat.
+De bevindingen en eerdere publicatieafweging zijn vastgelegd in documentatiecommit [`fc25e16`](https://github.com/ALKAVisuals/alkabouwadvies/commit/fc25e1689c722bb07bd7f47ba1ee0aee35b9abbb). De eigenaar heeft daarna stap 7 vrijgegeven binnen de bestaande Google-inrichting. De eerdere route via Google-contact en aparte testmiddelen is afgesloten.
 
-- **Scope.** Eén bestaande Google-tag op de 31 reguliere sitemaproutes, gekoppeld aan de cookiebanner via Consent Mode V2. Behoud de 33 uitsluitingen, de zwart-gouden Inter-huisstijl, GA4, Contentsquare, ChatGPT Ads-attributie en alle bestaande conversieacties en Ads-instellingen. Houd `ad_user_data` en `ad_personalization` op `denied`.
-- **Stand van de branch.** De websitecode is sinds `add12c5` gelijk. De commits vanaf die referentie leggen de uitgevoerde proeven, het publicatiebesluit en de overdracht vast. De prototypes zijn lokaal gebleven.
-- **Publicatiebesluit.** Alleen zuiver visuele CSS voor de banner komt na afbakening en akkoord in aanmerking voor een aparte release. De gecombineerde uitrol van tagdekking en consentgedrag wacht op de bestaande technische controles. Beleidswijzigingen vragen afzonderlijk akkoord. [Publicatiestatus per onderdeel](README.md#afzonderlijke-publicatie)
-- **Eerstvolgende actie na instructie.** Leg het antwoord van Google vast en bepaal welke kleine wijziging binnen de oorspronkelijke opdracht nodig is. Beoordeel daarna met de eigenaar of een afzonderlijke visuele release of de volledige release kan worden vrijgegeven.
+## Stap 7 · Hervatpunt
+
+- De website heeft een beperkte correctie in `privacy-consent.js`. Bij Alleen analyse of intrekking staan de gefilterde locatie en `ads_data_redaction: true` vóór de consent-update in de wachtrij. De code herstelt toegestane klik-ID’s pas na het vernieuwde advertentieconsent. `ad_user_data` en `ad_personalization` blijven op `denied`.
+- De enige wijzigingen in de websitecode raken de Google-parameters en de tests daarvoor. Tagdekking, de huidige aanbieders, triggers, conversieacties en banneropmaak zijn behouden. Het dubbele GA4-laadpad blijft een optimalisatiepunt, zonder bevestigde dubbele conversies.
+- Het Ads-verzoek bij Alleen analyse en de ruwe URL bij conversietoestemming blijven open. Ontvangst van native conversies en verwerking van aangeleverde gebruikersgegevens zijn in stap 7 niet bevestigd. [Gerichte resultaten](TEST_RESULTS.md#stap-7--praktische-afronding)
+- Wacht op afzonderlijke toestemming om de gedeelde tagbestemming en de automatische verwerking in de bestaande Google-configuratie aan te passen. De exacte voorgestelde instellingen en gevolgen staan in [README.md](README.md#google-tag--en-gtm-configuratie). Eventuele publicatie en nieuwe beleidstekst vragen daarna afzonderlijk akkoord.

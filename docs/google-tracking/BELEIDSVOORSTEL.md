@@ -48,6 +48,6 @@ Vervang de vermelding van Google Analytics en Google Ads door:
 
 Behoud de bestaande, afzonderlijke uitleg van Contentsquare en de bediening van de knop Cookie-instellingen. Gebruik de tweede alinea pas nadat de definitieve dataminimalisatie en werking van de tags zijn bevestigd.
 
-## Te besluiten en te verifiëren
+## Toets in stap 7
 
-De contactpersoon bij Google krijgt de vragen over het GA4-laadpad, de aanvullende URL- en gegevensverwerking en conversietoerekening binnen de bestaande inrichting. Behoud alle timer-, klik- en formulieracties, native Google Ads-conversies, GA4-imports en primaire/secundaire instellingen. Stem de definitieve tekst af op de bevestigde werking en leg die afzonderlijk ter goedkeuring voor. [Bespreekpunten voor Google](README.md#bespreekpunten-voor-google)
+De knoppen en de algemene omschrijving blijven bruikbaar als concept. Beschrijf in cookiebeleid §4 dat GA4 en Contentsquare bij Alleen analyse kunnen laden. Laat in de uiteindelijke beschrijving van conversiemeting de 60-secondenactie, telefoon- en e-mailklikken en beide bestaande aanvraagpaden terugkomen. Gebruik de claims over de URL, een analysekeuze zonder Ads-verwerking en automatisch opgepikte gebruikersgegevens pas wanneer het feitelijke meetgedrag ermee overeenkomt. De websitecode beperkt nu klik-ID’s in de gemeten analyseverzoeken. Het aanvullende Ads-verzoek en de onbewerkte URL elders blijven open. Laat de concepttekst afzonderlijk goedkeuren vóór publicatie. [Gerichte testresultaten](TEST_RESULTS.md#stap-7--praktische-afronding)

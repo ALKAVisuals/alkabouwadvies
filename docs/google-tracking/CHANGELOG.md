@@ -117,3 +117,7 @@ Leg de geslaagde regressie, de actuele beleidsafwijkingen en de resterende blokk
 ## 4 december 2026 · Afbakening en overdracht aan Google
 
 Leg het besluit vast om de oorspronkelijke scope aan te houden en verder onderzoek te pauzeren. Vervang de eerdere route via afzonderlijke testmiddelen door de bespreekpunten voor de Google-contactpersoon. Documenteer welke zuiver visuele bannerwijzigingen afzonderlijk in aanmerking komen voor publicatie en welke onderdelen op bevestiging en akkoord wachten.
+
+## 4 december 2026 · Stap 7, klik-ID-redactie en beoordeling
+
+Voeg `ads_data_redaction` toe bij Alleen analyse en intrekking. Herstel de gefilterde locatie met toegestane klik-ID’s pas na de advertentieconsent-update. Leg de gerichte tests, resterende blokkades, afzonderlijke publicatie en voorgestelde Google-instellingen vast.

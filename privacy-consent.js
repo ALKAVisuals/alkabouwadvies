@@ -104,8 +104,10 @@
         if (!mayLoadAnalytics(consent)) return;
         loadContentsquare(consent);
         const adsConsent = consent.ads === 'granted' ? 'granted' : 'denied';
-        // Share the filtered location with both Google destinations, including after a choice changes.
-        window.gtag('set', { page_location: measurementPageLocation(adsConsent === 'granted') });
+        // Redact before a withdrawal and restore click IDs only after the grant is queued.
+        if (adsConsent === 'denied') {
+            window.gtag('set', { ads_data_redaction: true, page_location: measurementPageLocation(false) });
+        }
         window.gtag('consent', 'update', {
             analytics_storage: 'granted',
             ad_storage: adsConsent,
@@ -113,6 +115,9 @@
             ad_user_data: 'denied',
             ad_personalization: 'denied'
         });
+        if (adsConsent === 'granted') {
+            window.gtag('set', { ads_data_redaction: false, page_location: measurementPageLocation(true) });
+        }
         if (!measurementLoaded) {
             window.gtag('js', new Date());
             measurementLoaded = true;
@@ -155,7 +160,7 @@
 
     function revokeMeasurement() {
         if (typeof window.gtag === 'function') {
-            window.gtag('set', { page_location: measurementPageLocation(false) });
+            window.gtag('set', { ads_data_redaction: true, page_location: measurementPageLocation(false) });
             window.gtag('consent', 'update', {
                 analytics_storage: 'denied',
                 ad_storage: 'denied',

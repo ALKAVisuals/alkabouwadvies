@@ -170,7 +170,7 @@ De lokaal geteste instructies en rollback staan in [README.md](README.md). De lo
 
 ## Stap 6 · Resterende technische blokkades
 
-Dit onderdeel bewaart de eerder uitgevoerde proeven. Het actuele vervolg loopt via de [bespreekpunten voor Google](README.md#bespreekpunten-voor-google). De eerdere route via aparte testmiddelen is afgesloten.
+Dit onderdeel bewaart de eerder uitgevoerde proeven. Het actuele resultaat en publicatiebesluit staan bij [stap 7](#stap-7--praktische-afronding).
 
 
 ### 6.1 · Isolatie en toegang
@@ -223,3 +223,19 @@ Controleer in een afzonderlijke testcontainer welke instelling de automatische A
 | Beleidsvoorstel | Beoordeeld tegen het gedrag van `/ccm/collect`, afzonderlijke klik-ID’s en de ingestelde automatische gebruikersgegevens. De voorgestelde uitspraken over minimale URL’s, Alleen analyse en gebruikersgegevens zijn nog niet vrij te geven. [Beleidsvoorstel](BELEIDSVOORSTEL.md) |
 
 **De volledige trackingrelease wacht op beoordeling.** De testwijzigingen zijn lokaal gebleven. Voor het actuele publicatiebesluit en de overdracht gelden de centrale projectafspraken. [Publicatiestatus](README.md#afzonderlijke-publicatie) · [Hervatpunt](HANDOVER.md#stap-6--hervatpunt)
+
+## Stap 7 · Praktische afronding
+
+De test gebruikte de bestaande build en lokale kopieën van de publieke GA4-, GTM- en Ads-scripts. Chromium gebruikte nagebootste hostnamen, geblokkeerde DNS, uitgeschakelde proxy en serviceworkers en afgevangen requests. Alle Google-verzoeken zijn lokaal beantwoord of geblokkeerd. Er zijn geen echte testconversies verzonden. De vergelijking gebruikte `fc25e16` en de nieuwe websitecode.
+
+| Gerichte controle | Resultaat |
+| --- | --- |
+| Build en regressie | `npm run build` geslaagd. 23 checks voor consent, formulieren en ChatGPT-attributie en 3 gerichte publieke-buildchecks voor scope en banner geslaagd. |
+| Alleen analyse | De referentieproef gaf een afzonderlijke `gclid` in `/ccm/collect`. Na de wijziging ontbraken de drie afzonderlijk geteste klik-ID’s `gclid`, `gbraid` en `wbraid` in de afgevangen Google-verzoeken. GA4-paginaweergave en de Contentsquare-loader bleven zichtbaar. Het aanvullende Ads-verzoek is nog opgebouwd. |
+| Weigeren en intrekken | Een opgeslagen geweigerde keuze gaf geen meetloaders of meetrequests. Na intrekking tot Alleen analyse herlaadde de site met GA4 en Contentsquare en zonder de GTM-loader. Na volledig intrekken stond geen van de drie loaders op de herladen pagina. |
+| Conversietoestemming en keuzeovergang | Met opgeslagen conversietoestemming en bij een snelle of al geladen overgang vanuit Alleen analyse bleef de geteste `gclid` aanwezig in één GA4-leadrequest per gecontroleerde proef. Opgeslagen conversietoestemming gaf ook gevalideerde `gbraid` en `wbraid` door in de afzonderlijke GA4-paginaweergaveproeven. De gefilterde GA4-locaties bevatten de extra synthetische queryparameter niet. |
+| Timer, klikken en native Ads | In de drie proeven met conversietoestemming zijn twee `gtm.linkClick`-events, één `gtm.timer`-event en één website-`generate_lead` waargenomen. De gerichte vergelijking ving bij zowel de referentie als de gewijzigde code geen native conversielabels af. Behoud en ontvangst van alle native Ads-labels zijn in stap 7 niet bevestigd. |
+| Onbewerkte locatie en GA4-laadpad | Ook met de correctie bleef de onbewerkte locatie in een Ads-gerelateerde `/ccm/collect`-paginaweergave zichtbaar. De vertraagde referentie en de kandidaat konden ieder twee GA4-bibliotheekaanvragen tonen. De correctie wijzigt de loaders niet. |
+| Verklaringen | De bestaande tekstkeuze voor alleen analyse, de omschrijving van timer- en klikacties en de garantie over URL- en gebruikersgegevens sluiten nog niet aan op alle geobserveerde paden. De openbare verklaringen zijn niet aangepast. [Beleidsvoorstel](BELEIDSVOORSTEL.md) |
+
+Het verschil in ontvangen en toegerekende Ads-conversies is niet getest. De volledige trackingrelease blijft open wegens het Ads-verzoek bij Alleen analyse, de onbewerkte URL en onbevestigde verwerking en ontvangst. [Voorgestelde instellingen en publicatiestatus](README.md#google-tag--en-gtm-configuratie)

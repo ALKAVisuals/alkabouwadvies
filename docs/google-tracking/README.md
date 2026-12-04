@@ -16,7 +16,8 @@ De bestaande Google Tag Manager-container `GTM-P467L5JC` toepassen op de regulie
 4. **Testen en controleren** — gebruik een lokale of geïsoleerde omgeving. Valideer laadvolgorde, keuzeovergangen, navigatie, meetintegraties, formulieren, dienstenkiezer, responsiviteit, uitgesloten pagina’s en dubbele metingen. Leg externe controles vast en gebruik Tag Assistant zodra een veilige test mogelijk is.
 5. **Afronding voor beoordeling** — vergelijk met `main`, beoordeel scope, testbewijs en vormgeving, geef de gebruiker het paginaoverzicht, screenshots, lokale of veilige preview-instructies en een terugdraaipad. Vraag toestemming voor een eventuele concept-PR en wacht op expliciete goedkeuring voor merge en productie.
 
-6. **Resterende technische blokkades** — de lokale proeven zijn afgerond. Bespreek de open punten met de contactpersoon bij Google binnen de bestaande inrichting. Vervolg wacht op goedkeuring.
+6. **Resterende technische blokkades** — lokaal afgebakend en gedocumenteerd.
+7. **Praktische afronding** — corrigeer de advertentie-ID-verwerking binnen de bestaande inrichting. Beoordeel de resterende meetpaden, de verklaringen en publicatie per onderdeel.
 
 ## Werkafspraken
 
@@ -67,45 +68,42 @@ Alle 31 reguliere pagina’s staan in de sitemap. De Netlify-build bevat deze pa
 | GA4 en Contentsquare | `privacy-consent.js` laadt ze na analysetoestemming op de twee productiehostnamen. Het bestaande `generate_lead`-pad vereist ook advertentietoestemming en een succesvol toegestaan formulier. |
 | ChatGPT Ads | `site-header.js` laadt `chatgpt-attribution.js` binnen de bestaande scope. De repo beschrijft de bestaande campagneherkomst in [CHATGPT_ADS_TRACKING_REVIEW.md](../CHATGPT_ADS_TRACKING_REVIEW.md). |
 
-GTM, GA4 en Contentsquare laden alleen op de twee productiehostnamen. GA4 en Contentsquare vereisen analysetoestemming. GTM vereist ook advertentietoestemming. Bij teruggaan naar Alleen analyse herlaadt de site als GTM op de pagina al actief was, zodat de nieuwe pagina zonder de Ads-container begint. De keuze Weigeren trekt alle meettoestemming in. Een intrekking werkt ook door in andere geopende tabbladen met een ruimere toestemming.
+GTM, GA4 en Contentsquare laden alleen op de twee productiehostnamen. De websitecode zet advertentieredactie aan bij Alleen analyse en intrekking. Zie de [gerapporteerde beperking van de gekoppelde Ads-bestemming](#uitkomst-van-stap-7). GA4 en Contentsquare vereisen analysetoestemming. GTM vereist ook advertentietoestemming. Bij teruggaan naar Alleen analyse herlaadt de site als GTM op de pagina al actief was, zodat de nieuwe pagina zonder de Ads-container begint. De keuze Weigeren trekt alle meettoestemming in. Een intrekking werkt ook door in andere geopende tabbladen met een ruimere toestemming.
 
 Gebruik bij browsertests netwerkblokkering of synthetische netwerkantwoorden om productiemetingen te voorkomen. Vóór productie blijft controle nodig op de bestaande Ads-triggers en verwerking van gebruikersgegevens in de gepubliceerde GTM-container. Zie [TEST_RESULTS.md](TEST_RESULTS.md) voor het testbewijs, de screenshots en de afwegingen vóór productie.
 
 ## Beoordeling voor livegang
 
-**De volledige trackingrelease wacht op beoordeling door Google en goedkeuring.** De opdracht blijft beperkt tot de bestaande Google-tag op de 31 reguliere pagina’s, de cookiebanner en Consent Mode V2. De 33 overige HTML-paden blijven buiten de scope. Behoud de zwart-gouden Inter-huisstijl, GA4, Contentsquare, ChatGPT Ads-attributie en alle bestaande Ads-conversies en instellingen. De keuze is gemaakt om binnen de bestaande Google-inrichting te blijven. Nieuwe onderzoeken en tests zijn gepauzeerd. [Overdracht](HANDOVER.md#stap-6--hervatpunt)
+**De volledige trackingrelease is nog niet gereed voor livegang.** De scope blijft de bestaande Google-tag op 31 reguliere sitemaproutes, de zwart-gouden Inter-banner en Consent Mode V2. De 33 overige HTML-paden blijven buiten de uitrol. Stap 7 gebruikt de bestaande Google-inrichting en de lokale afvang van openbare scripts. De eerder geplande bespreking met Google en afzonderlijke testmiddelen zijn vervallen. [Overdracht](HANDOVER.md#stap-7--hervatpunt)
 
-### Bespreekpunten voor Google
+### Uitkomst van stap 7
 
-1. **Eén GA4-initialisatie.** De directe GA4-loader en GTM kunnen bij een vertraagde respons beide `gtag.js` voor hetzelfde meet-ID aanvragen. Welke ondersteunde laadvolgorde werkt binnen de bestaande inrichting bij Alleen analyse, de overstap naar conversiemeting en GTM-uitval, met behoud van de native Ads-tags? De lokale variant met één bibliotheekaanvraag bevestigde die native tags onvoldoende reproduceerbaar.
-2. **URL’s, klik-ID’s en gebruikersgegevens.** Het aanvullende `/ccm/collect`-verzoek gebruikte na conversietoestemming soms de onbewerkte URL, buiten de gefilterde `page_location`. Bij Alleen analyse verscheen via de Ads-bestemming in de directe GA4-tag een afzonderlijke `gclid`. Welke bestaande taginstelling bepaalt die velden? Hoe blijven `gclid`, `gbraid` en `wbraid` beperkt tot de toepasselijke toestemming? Welke werking hebben automatische herkenning en de `user_data`-koppeling met `ad_user_data` en `ad_personalization` op `denied`?
-3. **Ontvangst en technische dubbeltelling.** De browserproeven zagen één website-leadevent per geslaagde test-POST. Bij de synthetische offerte waren de native Ads-route en de GA4-route beide zichtbaar. Kan Google in de bestaande inrichting bevestigen hoe ontvangst, toerekening en eventuele technische dubbeltelling per conversieactie vast te stellen zijn? Behoud de 60-secondenactie, telefoon- en e-mailklikken, contact- en offerteaanvragen, native conversies, GA4-imports en primaire/secundaire instellingen. De twee browserpaden tonen op zichzelf geen dubbeltelling in Ads.
+| Onderdeel | Status |
+| --- | --- |
+| Klik-ID bij Alleen analyse | Gecorrigeerd in de websitecode. `ads_data_redaction` staat aan bij geweigerde advertentietoestemming. In de afgevangen verzoeken ontbraken de geteste `gclid`, `gbraid` en `wbraid`. Na advertentietoestemming geeft de code gevalideerde klik-ID’s weer door via `page_location`. |
+| Aanvullend Ads-verzoek | Blokkade voor livegang. De rechtstreeks geladen Google-tag bevat ook een Ads-bestemming. Bij Alleen analyse blijft een geredigeerd Ads-verzoek mogelijk. Met conversietoestemming bevat de automatische `/ccm/collect`-paginaweergave nog de onbewerkte locatie. |
+| GA4-laadpad | Optimalisatiepunt. Twee bibliotheekaanvragen bij een vertraagde respons zijn eerder aangetoond. Dubbele conversies zijn onbevestigd. Houd GA4 via de directe initialisatie beschikbaar bij Alleen analyse. De ondersteunde inrichting is één eigenaar per bestemming, met de bestaande Ads-bestemming in GTM en de directe GA4-tag voor GA4. Verwijder een extra initialisatie pas als de oorzaak en alle afhankelijke meetpaden zijn bevestigd. |
+| Conversies en gebruikersgegevens | De bestaande triggerconfiguratie, acties en instellingen zijn het uitgangspunt. In de gerichte proeven verschenen de timer- en linkkliktriggers en één GA4-leadrequest per proef. Native Ads-labels en telling bij de bestemming blijven onbevestigd in stap 7. Controleer daarnaast de automatische gebruikersgegevens en de `user_data`-koppeling. |
 
-[Observaties uit stap 6](TEST_RESULTS.md#stap-6--resterende-technische-blokkades)
+[Gerichte testresultaten](TEST_RESULTS.md#stap-7--praktische-afronding)
+
+### Google-tag- en GTM-configuratie
+
+1. **Scheid de bestaande bestemmingen.** Controleer in Tag Manager bij **Google-tags → betreffende Google-tag → Beheer → Google-tag beheren → Bestemmingen** de koppeling tussen GA4 `G-3LX2KFD76S` en Ads `AW-18344101020`. Beoogde wijziging na afzonderlijk akkoord is de Ads-bestemming losmaken van de direct geladen GA4-tag en onderbrengen bij de bestaande Ads-tag die door `GTM-P467L5JC` wordt geladen. Behoud de GA4-stream, de Ads-ID, alle conversielabels en imports. Dit voorkomt dat de directe GA4-tag ook de gekoppelde Ads-bestemming initialiseert, mits er geen andere gedeelde koppeling is. Controleer de gevolgen voor automatische metingen en gedeelde taginstellingen vooraf. [Google-tagbeheer](https://support.google.com/tagmanager/answer/12329709?hl=en)
+2. **Beperk aangeleverde gegevens.** De openbare Ads-configuratie toont automatische herkenning en een `user_data`-eventparameter op de native offerte-tag. De gerichte GTM-wijziging na afzonderlijk akkoord is op die conversietag alleen die eventparameter verwijderen en voor de betrokken Ads-bestemming de automatische herkenning uitschakelen onder **Instellingen → Alle instellingen → Door gebruikers verstrekte gegevens toestaan**. Behoud het label, de trigger en de conversielinker. Als de instelling gedeeld wordt met andere bestemmingen, bepaal eerst de impact. Dit raakt verrijking van conversies met klantgegevens en kan attributie beïnvloeden. [GTM-bestemmingsinstellingen](https://support.google.com/tagmanager/answer/17326492?hl=en)
+3. **Automatische paginaweergave.** Google documenteert dat de eerste paginaweergave bij een GTM-bestemming automatisch wordt gestuurd en niet uit te schakelen is bij automatische gebeurtenisdetectie. Die instelling levert daarom geen bevestigde correctie voor de ruwe URL in `/ccm/collect`. Maak dit meetpad onderdeel van de beoordeling van de bestaande Ads-tagconfiguratie. Activeer **Dubbele configuratie op de pagina negeren** alleen als dubbele `config`-commando’s zijn aangetoond. Die optie garandeert geen enkele netwerkaanvraag voor `gtag.js`. [GTM-bestemmingsinstellingen](https://support.google.com/tagmanager/answer/17326492?hl=en) · [Google-tagbeheer](https://support.google.com/tagmanager/answer/12329709?hl=en#conflicting_on-page_code)
 
 ### Afzonderlijke publicatie
 
 | Onderdeel | Publicatiestatus |
 | --- | --- |
-| Zuiver visuele banner-CSS | Afzonderlijk publiceerbaar na akkoord als de wijziging beperkt blijft tot stijlregels zoals zwart-goud, Inter en de gelijke visuele opmaak van de knoppen. De bestaande commit `79e7a11` combineert vormgeving en consentgedrag. Een afzonderlijke visuele wijziging moet eerst uit die commit worden afgebakend. |
-| Google-tag op 31 routes en de consentkoppeling | Wacht op bevestiging van laadvolgorde, URL- en gegevensverwerking en behoud van conversies. Dit omvat wijzigingen aan taginitialisatie, consentwaarden, laden of blokkeren van tags en intrekking. |
-| Bannertekst, cookie- en privacyverklaring | Het voorstel wacht op bevestiging van het feitelijke meetgedrag en afzonderlijk akkoord op de tekst. [Beleidsvoorstel](BELEIDSVOORSTEL.md) |
+| Zuiver visuele banner-CSS | Afzonderlijk publiceerbaar na akkoord en afbakening tot kleur, Inter en gelijke visuele opmaak. Commit `79e7a11` combineert vormgeving en consentgedrag. |
+| Google-tag op 31 routes, consentkoppeling en redactiewijziging | Beoordeel als één trackingrelease. De websitecorrectie voor klik-ID’s hoort bij de consentgestuurde uitrol. De Ads-URL-verwerking en bevestiging van native conversiepaden staan open. |
+| Bannertekst, cookie- en privacyverklaring | Nog niet in overeenstemming met alle meetpaden. Cookiebeleid §4 beschrijft GA4 bij gecombineerde toestemming, terwijl GA4 ook bij Alleen analyse laadt. De teksten dekken de timer- en klikacties en de aanvullende URL-verwerking onvoldoende. De ontwerpteksten vereisen afzonderlijk akkoord. [Beleidsvoorstel](BELEIDSVOORSTEL.md) |
 
 ### Terugdraaien
 
-De actieve Netlify-versie draait op de ongewijzigde productiebranch. Er is nu geen productieversie van deze projectbranch om terug te draaien. Draai uitsluitend de URL-codewijziging [`8a3e58a`](https://github.com/ALKAVisuals/alkabouwadvies/commit/8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a) terug op `feature/google-tracking-update` als deze bij beoordeling moet vervallen. Gebruik een revert-commit met deployskip en behoud de commitgeschiedenis.
-
-```sh
-git switch feature/google-tracking-update
-git diff 8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a^ 8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a -- privacy-consent.js tests/privacy-consent.test.mjs | git apply --reverse --check
-git diff 8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a^ 8a3e58aca6cc17ef156b5e2b04e2e31b84ce360a -- privacy-consent.js tests/privacy-consent.test.mjs | git apply --reverse
-git add -- privacy-consent.js tests/privacy-consent.test.mjs
-git commit -m 'revert: restore previous Google page location [skip netlify]'
-npm run build
-npm test
-```
-
-Controleer de diff. Als de controle aangeeft dat latere codewijzigingen raken aan deze patch, pas de inverse patch dan gericht aan. De projectdocumentatie blijft beschikbaar voor het besluitenlog. Push een revert pas na opdracht naar de projectbranch. Een latere productie-rollback vereist afzonderlijke toestemming en vertrekt van de daadwerkelijk gepubliceerde commit en de bijbehorende Netlify-deploy. Deze stap heeft geen live Ads- of GTM-configuratie om terug te draaien.
+Er is geen gepubliceerde release van deze projectbranch. De codebasis vóór stap 7 is `fc25e16`. Gebruik `git diff fc25e16..HEAD -- privacy-consent.js tests/privacy-consent.test.mjs` om bij een goedgekeurde rollback de wijziging af te bakenen. Draai uitsluitend de gekozen codewijziging terug met een nieuwe commit. Behoud de documentatie over het besluit. Controleer eventuele latere wijzigingen in dezelfde bestanden en push uitsluitend naar de projectbranch met `[skip netlify]`.
 
 ## Website lokaal bekijken
 
