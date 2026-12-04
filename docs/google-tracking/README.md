@@ -16,7 +16,7 @@ De bestaande Google Tag Manager-container `GTM-P467L5JC` toepassen op de regulie
 4. **Testen en controleren** — gebruik een lokale of geïsoleerde omgeving. Valideer laadvolgorde, keuzeovergangen, navigatie, meetintegraties, formulieren, dienstenkiezer, responsiviteit, uitgesloten pagina’s en dubbele metingen. Leg externe controles vast en gebruik Tag Assistant zodra een veilige test mogelijk is.
 5. **Afronding voor beoordeling** — vergelijk met `main`, beoordeel scope, testbewijs en vormgeving, geef de gebruiker het paginaoverzicht, screenshots, lokale of veilige preview-instructies en een terugdraaipad. Vraag toestemming voor een eventuele concept-PR en wacht op expliciete goedkeuring voor merge en productie.
 
-6. **Resterende technische blokkades** — prepareer een geïsoleerde GTM-opzet. Verifieer één GA4-initialisatiepad, URL- en gebruikersgegevens, de bestaande conversiepaden en de regressie op de projectbranch. De uitrol wacht op definitieve goedkeuring.
+6. **Resterende technische blokkades** — de lokale proeven zijn afgerond. Bespreek de open punten met de contactpersoon bij Google binnen de bestaande inrichting. Vervolg wacht op goedkeuring.
 
 ## Werkafspraken
 
@@ -73,7 +73,23 @@ Gebruik bij browsertests netwerkblokkering of synthetische netwerkantwoorden om 
 
 ## Beoordeling voor livegang
 
-**NOG NIET GEREED VOOR LIVEGANG.** Stap 6 heeft de dubbele GA4-aanvraag en de aanvullende URL-verwerking lokaal onderzocht. De laadvariant met één GA4-aanvraag vereist nog bewijs voor de native Ads-paden. De Google-runtime kan daarnaast een onbewerkte locatie naar `/ccm/collect` opnemen en bij Alleen analyse een apart Ads-klik-ID opbouwen. De actieve branch bevat de eerder geteste websitecode van stap 5. [Testresultaten](TEST_RESULTS.md#stap-6--resterende-technische-blokkades) · [Hervatpunt](HANDOVER.md#stap-6--hervatpunt) · [Beleidsvoorstel](BELEIDSVOORSTEL.md)
+**De volledige trackingrelease wacht op beoordeling door Google en goedkeuring.** De opdracht blijft beperkt tot de bestaande Google-tag op de 31 reguliere pagina’s, de cookiebanner en Consent Mode V2. De 33 overige HTML-paden blijven buiten de scope. Behoud de zwart-gouden Inter-huisstijl, GA4, Contentsquare, ChatGPT Ads-attributie en alle bestaande Ads-conversies en instellingen. De keuze is gemaakt om binnen de bestaande Google-inrichting te blijven. Nieuwe onderzoeken en tests zijn gepauzeerd. [Overdracht](HANDOVER.md#stap-6--hervatpunt)
+
+### Bespreekpunten voor Google
+
+1. **Eén GA4-initialisatie.** De directe GA4-loader en GTM kunnen bij een vertraagde respons beide `gtag.js` voor hetzelfde meet-ID aanvragen. Welke ondersteunde laadvolgorde werkt binnen de bestaande inrichting bij Alleen analyse, de overstap naar conversiemeting en GTM-uitval, met behoud van de native Ads-tags? De lokale variant met één bibliotheekaanvraag bevestigde die native tags onvoldoende reproduceerbaar.
+2. **URL’s, klik-ID’s en gebruikersgegevens.** Het aanvullende `/ccm/collect`-verzoek gebruikte na conversietoestemming soms de onbewerkte URL, buiten de gefilterde `page_location`. Bij Alleen analyse verscheen via de Ads-bestemming in de directe GA4-tag een afzonderlijke `gclid`. Welke bestaande taginstelling bepaalt die velden? Hoe blijven `gclid`, `gbraid` en `wbraid` beperkt tot de toepasselijke toestemming? Welke werking hebben automatische herkenning en de `user_data`-koppeling met `ad_user_data` en `ad_personalization` op `denied`?
+3. **Ontvangst en technische dubbeltelling.** De browserproeven zagen één website-leadevent per geslaagde test-POST. Bij de synthetische offerte waren de native Ads-route en de GA4-route beide zichtbaar. Kan Google in de bestaande inrichting bevestigen hoe ontvangst, toerekening en eventuele technische dubbeltelling per conversieactie vast te stellen zijn? Behoud de 60-secondenactie, telefoon- en e-mailklikken, contact- en offerteaanvragen, native conversies, GA4-imports en primaire/secundaire instellingen. De twee browserpaden tonen op zichzelf geen dubbeltelling in Ads.
+
+[Observaties uit stap 6](TEST_RESULTS.md#stap-6--resterende-technische-blokkades)
+
+### Afzonderlijke publicatie
+
+| Onderdeel | Publicatiestatus |
+| --- | --- |
+| Zuiver visuele banner-CSS | Afzonderlijk publiceerbaar na akkoord als de wijziging beperkt blijft tot stijlregels zoals zwart-goud, Inter en de gelijke visuele opmaak van de knoppen. De bestaande commit `79e7a11` combineert vormgeving en consentgedrag. Een afzonderlijke visuele wijziging moet eerst uit die commit worden afgebakend. |
+| Google-tag op 31 routes en de consentkoppeling | Wacht op bevestiging van laadvolgorde, URL- en gegevensverwerking en behoud van conversies. Dit omvat wijzigingen aan taginitialisatie, consentwaarden, laden of blokkeren van tags en intrekking. |
+| Bannertekst, cookie- en privacyverklaring | Het voorstel wacht op bevestiging van het feitelijke meetgedrag en afzonderlijk akkoord op de tekst. [Beleidsvoorstel](BELEIDSVOORSTEL.md) |
 
 ### Terugdraaien
 

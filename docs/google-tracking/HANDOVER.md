@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 15.56 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 16.34 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 5, laatste correctie en eindbeoordeling.
-- Huidige status — stap 6 is lokaal uitgevoerd. Een onafhankelijke GTM-testcontainer en meetbestemmingen ontbreken. De uitrol is NOG NIET GEREED VOOR LIVEGANG.
+- Huidige status — de lokale proeven van stap 6 zijn afgerond. De eigenaar bespreekt de open punten met Google en beslist daarna over vervolg en eventuele publicatie.
 
 ## Laatst uitgevoerd
 
@@ -42,17 +42,13 @@ De timer, telefoon- en e-mailklikken, native offerteactie en GA4-lead zijn als a
 
 ## Overdracht na stap 5
 
-De einddocumentatie [`0fa1955`](https://github.com/ALKAVisuals/alkabouwadvies/commit/0fa1955c4c6cbfdfc88d6e7552e57bd5472ade2a) is geverifieerd op GitHub. `main` en de gepubliceerde Netlify-deploy komen overeen met de uitgangswaarden. Wacht op expliciete goedkeuring voor vervolg. Vraag toestemming voor een geïsoleerde GTM-opzet waarin de openstaande verwerking en het enkele GA4-laadpad kunnen worden geverifieerd. Het beleidstekstvoorstel vereist afzonderlijk akkoord vóór toepassing. Maak geen publicatiebesluit zolang de beleidsafwijkingen en conversieverificatie openstaan. De openstaande privacy- en meetcontroles staan in het testverslag. Een concept-PR, een merge naar `main`, publicatie naar productie en een strategie die extra gegevens naar Google stuurt vereisen afzonderlijke toestemming.
+De einddocumentatie van stap 5 staat in commit [`0fa1955`](https://github.com/ALKAVisuals/alkabouwadvies/commit/0fa1955c4c6cbfdfc88d6e7552e57bd5472ade2a). De websitecode van die stap blijft het vertrekpunt. De lokale proeven uit stap 6 staan in [TEST_RESULTS.md](TEST_RESULTS.md#stap-6--resterende-technische-blokkades).
 
 ## Stap 6 · Hervatpunt
 
-De eigenaar heeft stap 6 vrijgegeven voor lokaal onderzoek en voor een afzonderlijke, ongepubliceerde testopstelling. De voortgang voor elke deelwerkzaamheid en de actuele blokkades staan in [PROGRESS.md](PROGRESS.md#stap-6--resterende-technische-blokkades). De branch bevat uitsluitend documentatiecommits bovenop de websitecode van `add12c5`. De [proeven](TEST_RESULTS.md#stap-6--resterende-technische-blokkades) gebruikten lokaal afgespeelde Google-scripts, nagebootste hosts en afgevangen requests.
+De eigenaar heeft het onderzoek en de tests stopgezet. Er komen geen afzonderlijke GTM-container, GA4-property of Ads-testaccount. De eigenaar bespreekt de [drie technische punten](README.md#bespreekpunten-voor-google) met de contactpersoon bij Google. Wacht op de reactie en de instructie van de eigenaar voordat het technische werk wordt hervat.
 
-1. De beheerder maakt een afzonderlijke GTM-webcontainer en werkruimte aan of wijst een bestaande testcontainer aan. Geef bewerk- en previewtoegang tot die testwerkruimte en deel de publieke GTM-ID. Verbind de testcontainer desgewenst met de beschikbare GTM-connector.
-2. Maak een afzonderlijke GA4-testproperty met webstream aan. Deel het meet-ID en geef inzage in DebugView voor ontvangstcontrole. Wijs uitsluitend afzonderlijke Ads-testbestemmingen buiten het productieaccount aan die voor dit soort tests zijn ingericht. Deel de test-ID’s en labels en geef inzage in de ontvangst. Laat de teststream ongekoppeld van productie.
-3. Controleer vóór Preview dat elke bestemming, import en eventuele automatische koppeling uitsluitend naar de testmiddelen verwijst. Gebruik een geïsoleerde host. Test eerst met geblokkeerde uitgaande requests, vervolgens met de afzonderlijke testbestemmingen voor zover ontvangst daar mogelijk is. Laat de container ongepubliceerd.
-4. Herneem voor 6.2 de seriële laadvariant. Start bij opgeslagen conversietoestemming lokaal eerst GTM. Laat bij een upgrade vanaf Alleen analyse de lopende directe GA4-aanvraag afronden. Controleer terugval bij scriptfouten en onvolledige initialisatie. Vergelijk met de referentie en verifieer alle native labels en de GA4-lead.
-5. Herneem voor 6.3 de automatische Ads-paginaweergave en de Ads-bestemming in de rechtstreekse GA4-tag. Controleer op aanvullende URL-velden, alle drie toegestane advertentieklik-ID’s, automatische herkenning en de `user_data`-koppeling. Houd `ad_user_data` en `ad_personalization` op `denied`.
-6. Bevestig in Tag Assistant en bij de testbestemmingen de ondersteunde laadvolgorde en aantallen per actie. Behoud alle productieconversies en de primaire/secundaire inrichting. Leg de feitelijke resultaten vast en leg het [beleidsvoorstel](BELEIDSVOORSTEL.md) afzonderlijk voor. Wacht vervolgens op definitieve goedkeuring voor vervolg richting livegang.
-
-Voor lokaal herhalen van de gerichte proeven kan de volgende sessie de website bouwen met `npm run build` en de publieke `gtm.js` en `gtag/js` als bestanden ophalen. Speel de bestanden af via browserinterceptie op nagebootste hosts. Gebruik een schoon browserprofiel, blokkeer DNS, proxy en serviceworkers en laat geen route naar het open netwerk door. Start voor de laadproef met 700–800 ms vertraging op `gtag/js`. Vergelijk Network-initiators, locatie- en klik-ID-velden, labels en `generate_lead` per scenario. Gebruik een synthetische extra queryparameter en synthetische contactgegevens.
+- **Scope.** Eén bestaande Google-tag op de 31 reguliere sitemaproutes, gekoppeld aan de cookiebanner via Consent Mode V2. Behoud de 33 uitsluitingen, de zwart-gouden Inter-huisstijl, GA4, Contentsquare, ChatGPT Ads-attributie en alle bestaande conversieacties en Ads-instellingen. Houd `ad_user_data` en `ad_personalization` op `denied`.
+- **Stand van de branch.** De websitecode is sinds `add12c5` gelijk. De commits vanaf die referentie leggen de uitgevoerde proeven, het publicatiebesluit en de overdracht vast. De prototypes zijn lokaal gebleven.
+- **Publicatiebesluit.** Alleen zuiver visuele CSS voor de banner komt na afbakening en akkoord in aanmerking voor een aparte release. De gecombineerde uitrol van tagdekking en consentgedrag wacht op de bestaande technische controles. Beleidswijzigingen vragen afzonderlijk akkoord. [Publicatiestatus per onderdeel](README.md#afzonderlijke-publicatie)
+- **Eerstvolgende actie na instructie.** Leg het antwoord van Google vast en bepaal welke kleine wijziging binnen de oorspronkelijke opdracht nodig is. Beoordeel daarna met de eigenaar of een afzonderlijke visuele release of de volledige release kan worden vrijgegeven.

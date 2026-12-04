@@ -113,3 +113,7 @@ Leg het onderscheid vast tussen website-events, afgevangen Ads-verzoeken en conv
 ## 4 december 2026 · Stap 6.5, eindcontrole en overdracht
 
 Leg de geslaagde regressie, de actuele beleidsafwijkingen en de resterende blokkades vast. Documenteer de testmiddelen die de beheerder kan aanmaken of aanwijzen om de volgende sessie direct te laten hervatten.
+
+## 4 december 2026 · Afbakening en overdracht aan Google
+
+Leg het besluit vast om de oorspronkelijke scope aan te houden en verder onderzoek te pauzeren. Vervang de eerdere route via afzonderlijke testmiddelen door de bespreekpunten voor de Google-contactpersoon. Documenteer welke zuiver visuele bannerwijzigingen afzonderlijk in aanmerking komen voor publicatie en welke onderdelen op bevestiging en akkoord wachten.

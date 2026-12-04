@@ -170,6 +170,9 @@ De lokaal geteste instructies en rollback staan in [README.md](README.md). De lo
 
 ## Stap 6 · Resterende technische blokkades
 
+Dit onderdeel bewaart de eerder uitgevoerde proeven. Het actuele vervolg loopt via de [bespreekpunten voor Google](README.md#bespreekpunten-voor-google). De eerdere route via aparte testmiddelen is afgesloten.
+
+
 ### 6.1 · Isolatie en toegang
 
 De lokale proef gebruikt een nieuw headless Chromium-profiel, een lokale build en via Playwright afgevangen reële hostnamen. DNS is in Chromium geblokkeerd, proxygebruik is uitgeschakeld, serviceworkers zijn uitgeschakeld en alle opgevraagde URL’s krijgen een lokaal bestand, een synthetisch antwoord of een blokkade. Publieke Google-scripts zijn vooraf als statische bestanden opgehaald. Er zijn geen echte formulieren of testconversies verstuurd.
@@ -219,4 +222,4 @@ Controleer in een afzonderlijke testcontainer welke instelling de automatische A
 | Tag Assistant en ontvangst | Open wegens ontbrekende toegang tot een gescheiden testcontainer en veilige meetbestemmingen. |
 | Beleidsvoorstel | Beoordeeld tegen het gedrag van `/ccm/collect`, afzonderlijke klik-ID’s en de ingestelde automatische gebruikersgegevens. De voorgestelde uitspraken over minimale URL’s, Alleen analyse en gebruikersgegevens zijn nog niet vrij te geven. [Beleidsvoorstel](BELEIDSVOORSTEL.md) |
 
-**NOG NIET GEREED VOOR LIVEGANG.** Uitrol vereist bewijs voor één betrouwbare GA4-initialisatie met behoud van alle acties, dataminimalisatie voor alle betrokken verzoeken en ontvangstcontrole in de geïsoleerde opstelling. De testwijzigingen zijn lokaal gebleven. Productie, Ads- en GTM-configuratie en websitecode zijn bij stap 6 niet gewijzigd. [Hervatpunt](HANDOVER.md#stap-6--hervatpunt)
+**De volledige trackingrelease wacht op beoordeling.** De testwijzigingen zijn lokaal gebleven. Voor het actuele publicatiebesluit en de overdracht gelden de centrale projectafspraken. [Publicatiestatus](README.md#afzonderlijke-publicatie) · [Hervatpunt](HANDOVER.md#stap-6--hervatpunt)

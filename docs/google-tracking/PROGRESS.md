@@ -77,14 +77,14 @@ De Netlify-connector geeft de huidige publicatie en deploycontext terug. De voll
 
 ## Stap 6 · Resterende technische blokkades
 
-**Status `BLOCKED`**. Lokale proeven afgerond vanaf `add12c5`. Afzonderlijke testmiddelen zijn nodig om de resterende meetpaden en ontvangst te valideren.
+**Status `AWAITING_APPROVAL`**. Lokale proeven afgerond vanaf `add12c5`. De eigenaar bespreekt de open punten met Google binnen de bestaande inrichting. Verdere onderzoeken, tests en publicatie wachten op instructie.
 
 | Deelwerkzaamheid | Status | Resultaat |
 | --- | --- | --- |
 | 6.1 · Lokale testopstelling | `COMPLETED` | Chromium met lokaal nagebootste responses, geblokkeerde DNS, afgevangen meetrequests en lokale kopieën van publieke leveranciersscripts. Geen metingen of formulieren naar productie. |
-| 6.1 · Testcontainer en bestemmingen | `BLOCKED` | De GTM-connector toont geen gekoppelde containers. Er is nog geen afzonderlijke GA4-teststream of Ads-testbestemming beschikbaar. De benodigde inrichting en rechten staan in [HANDOVER.md](HANDOVER.md#stap-6--hervatpunt). |
 | 6.2 · Eén GA4-initialisatie | `BLOCKED` | Een lokaal prototype haalt GA4 eenmaal op en herstelt bij gesimuleerde GTM-uitval. Behoud van de afzonderlijke native Ads-verzoeken is onvoldoende aangetoond. Websitecode behouden. |
 | 6.3 · URL en gebruikersgegevens | `BLOCKED` | De Google-runtime bouwt aanvullende URL-gegevens op buiten `page_location`. Bij Alleen analyse is een klik-ID aangetroffen in een apart veld. De geteste varianten voldoen nog niet aan URL-minimalisatie en behoud van klik-ID’s bij conversietoestemming. |
 | 6.4 · Conversies behouden, lokale controle | `COMPLETED` | Eén website-leadevent per geslaagde test-POST. De vier native Ads-labels en de afzonderlijke GA4-lead zijn geobserveerd. Bestemmingsontvangst en ontdubbeling staan open bij 6.5. |
 | 6.5 · Lokale regressie en beleidstoets | `COMPLETED` | Build, 67 tests, scope, banner, beide formulierpaden en dienstenkiezer gecontroleerd. De beleidsvoorstellen voor URL en gebruikersgegevens wachten op verdere verificatie en afzonderlijk akkoord. |
-| 6.5 · Tag Assistant en bestemmingsontvangst | `BLOCKED` | Vereist een ongepubliceerde testcontainer en verifieerbare afgescheiden GA4- en Ads-bestemmingen. De website is nog niet gereed voor livegang. |
+| 6.5 · Bestemmingsontvangst | `BLOCKED` | Ontvangst, toerekening en technische dubbeltelling zijn onbevestigd. Google wordt gevraagd hoe dit binnen de bestaande inrichting kan worden vastgesteld. |
+| Besluit over publicatie | `AWAITING_APPROVAL` | Zuiver visuele banner-CSS komt na afbakening in aanmerking voor afzonderlijke publicatie. Tagdekking, consentgedrag en beleid volgen de [publicatiestatus per onderdeel](README.md#afzonderlijke-publicatie). |
