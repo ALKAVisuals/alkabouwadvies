@@ -69,8 +69,8 @@
 | --- | --- | --- |
 | Opdracht lezen, documentatie controleren en branch synchroniseren | `COMPLETED` | Werkbasis `2adac9b`. De timer, telefoon- en e-mailklikken, native Ads-acties, bestaande GA4-imports en primaire/secundaire instellingen zijn bewust gekozen en blijven behouden. |
 | GA4-laadvolgorde en meetpaden onderzoeken | `IN_PROGRESS` | De standaard GTM-start na GA4 voorkomt de extra aanvraag, maar reproduceert niet alle native hits. Met GTM als enige initiële loader zijn de timer en GA4-lead gereproduceerd. Deze variant laat GA4 echter afhangen van GTM en volledige behoud van native paden is nog niet aangetoond. |
-| URL-gegevens, gebruikersgegevens en verklaringsteksten | `IN_PROGRESS` | De bestaande site-allowlist filtert bij een vroeg ingestelde Google-tagparameter ook gelabelde Ads-verzoeken. Een aanvullend Google-verzoek blijft de onbewerkte URL gebruiken. Het [beleidstekstvoorstel](BELEIDSVOORSTEL.md) is klaar voor beoordeling. |
-| Definitieve regressietests en beoordeling | `NOT_STARTED` | |
+| URL-gegevens, gebruikersgegevens en verklaringsteksten | `COMPLETED` | `privacy-consent.js` geeft een gefilterde pagina-URL via de officiële Google-tagparameter door. Klik-ID’s worden alleen bij advertentietoestemming opgenomen in deze URL en bij intrekking gewist uit de parameter. Een aanvullend Google-verzoek blijft de onbewerkte URL gebruiken. Het [beleidstekstvoorstel](BELEIDSVOORSTEL.md) staat los van deze codewijziging. |
+| Definitieve regressietests en beoordeling | `IN_PROGRESS` | Build en 67 bestaande geautomatiseerde tests geslaagd. De browser- en bestemmingscontroles lopen. |
 | Commit, push en GitHub-verificatie | `NOT_STARTED` | |
 
 De Netlify-connector geeft de huidige publicatie en deploycontext terug. De volledige regels voor branch-deploys staan buiten die weergave. GitHub gaf HTTP 403 bij het uitlezen van repositorywebhooks. De gecontroleerde workflows en voorzorg voor de directe documentatiepush staan in [TEST_RESULTS.md](TEST_RESULTS.md).

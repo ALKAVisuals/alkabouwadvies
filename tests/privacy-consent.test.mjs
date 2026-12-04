@@ -175,11 +175,13 @@ test('consent expires and can change between denied and granted on the same page
     assert.match(consent, /window\.location\.reload\(\)/);
 });
 
-test('page measurement permits only Google click identifiers from query strings', () => {
+test('Google page location permits only Google click identifiers with Ads consent', () => {
     assert.match(consent, /return window\.location\.pathname \|\| '\/'/);
     assert.match(consent, /new Set\(\['gclid', 'gbraid', 'wbraid'\]\)/);
     assert.match(consent, /\^\[A-Za-z0-9_-\]\{10,200\}\$/);
-    assert.match(consent, /page_location: measurementPageLocation\(\)/);
+    assert.match(consent, /if \(!includeClickIds\) return measuredUrl\.toString\(\)/);
+    assert.match(consent, /window\.gtag\('set', \{ page_location: measurementPageLocation\(adsConsent === 'granted'\) \}\)/);
+    assert.match(consent, /page_location: measurementPageLocation\(false\)/);
     assert.match(consent, /currentUrl\.searchParams\.get\(parameter\)/);
     assert.match(consent, /CLICK_ID_PATTERN\.test\(value\)/);
     assert.doesNotMatch(consent, /page_location:[^\n]+window\.location\.href/);

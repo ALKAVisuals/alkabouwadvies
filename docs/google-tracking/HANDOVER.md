@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 11.31 CET** (Europe/Amsterdam).
+- Laatste update **4 december 2026, 11.33 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
 - Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
 - Laatste afgeronde stap — stap 4, testen en controleren.
-- Huidige status — stap 5 is in uitvoering. De loader- en privacyvarianten zijn in een geïsoleerde browser onderzocht.
+- Huidige status — stap 5 is in uitvoering. Een beperkte URL-correctie is aangebracht. De eindtests lopen.
 
 ## Laatst uitgevoerd
 

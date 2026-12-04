@@ -59,8 +59,9 @@
         return window.location.pathname || '/';
     }
 
-    function measurementPageLocation() {
+    function measurementPageLocation(includeClickIds) {
         const measuredUrl = new URL(`${window.location.origin}${cleanPath()}`);
+        if (!includeClickIds) return measuredUrl.toString();
         const currentUrl = new URL(window.location.href);
         ALLOWED_CLICK_IDS.forEach((parameter) => {
             const value = currentUrl.searchParams.get(parameter);
@@ -103,6 +104,8 @@
         if (!mayLoadAnalytics(consent)) return;
         loadContentsquare(consent);
         const adsConsent = consent.ads === 'granted' ? 'granted' : 'denied';
+        // Share the filtered location with both Google destinations, including after a choice changes.
+        window.gtag('set', { page_location: measurementPageLocation(adsConsent === 'granted') });
         window.gtag('consent', 'update', {
             analytics_storage: 'granted',
             ad_storage: adsConsent,
@@ -114,7 +117,6 @@
             window.gtag('js', new Date());
             measurementLoaded = true;
             window.gtag('config', MEASUREMENT_ID, {
-                page_location: measurementPageLocation(),
                 page_path: cleanPath(),
                 allow_google_signals: false,
                 allow_ad_personalization_signals: false,
@@ -153,6 +155,7 @@
 
     function revokeMeasurement() {
         if (typeof window.gtag === 'function') {
+            window.gtag('set', { page_location: measurementPageLocation(false) });
             window.gtag('consent', 'update', {
                 analytics_storage: 'denied',
                 ad_storage: 'denied',
