@@ -27,6 +27,13 @@ Andere diensten alleen toevoegen als zoekopdrachten en aanvragen een aparte klan
 - Controleer de route op mobiel en desktop in een conceptomgeving: kop, prijs, knop, keuze in het formulier, leesbaarheid en cookiebanner. Geen echt testformulier versturen of productiemeting genereren om de knop te controleren.
 - Laat bestaande pagina’s, websitebrede tracking, campagne-instellingen, budgetten en biedstrategie ongemoeid. Twee exacte doe-het-zelfuitsluitingen zijn een apart Ads-besluit: `[dakkapel zelf maken tekening]` en `[bouwtekening dakkapel zelf maken]`.
 
+## Dienstenmenu: tegelijk met de nieuwe pagina
+
+- **Bouwtekeningen:** vervang het bestaande menu-item “Dakkapel” door **“Dakkapel laten tekenen”** met als ondertekst “Bouwtekening voor uw dakkapel”. Verwijs naar de nieuwe tekenpagina zodra die bestaat. Voeg geen tweede dakkapelitem toe binnen Bouwtekeningen.
+- **Vergunningen:** voeg **“Dakkapelvergunning”** toe, of maak een al passend item expliciet, met als ondertekst “Hulp bij uw vergunningsaanvraag”. Laat deze route naar de bestaande `/dakkapel.html` gaan.
+- Pas de gedeelde navigatie in `site-header.js` aan, niet losse menu’s per pagina. Controleer het menu op desktop en mobiel, de dienstaantallen, de exacte bestemmingen en eventuele gelijknamige links in de footer. De bestaande offerteknoppen blijven werken.
+- Neem de menuwijziging mee in dezelfde websiteversie als de nieuwe pagina, zodat er geen link naar een niet-bestaande pagina verschijnt. Publiceer of merge niet zonder expliciet akkoord. Dit wijzigt geen bestemmingen in Google Ads; die worden afzonderlijk omgezet na akkoord.
+
 ## Nulmeting en evaluatie
 
 Google Ads, 8 september t/m 6 december 2026: `dakkapel tekening` **4/10**, 70 kliks; `bouwtekening dakkapel` **5/10**, 25 kliks. Bij beide is de ervaring op de landingspagina ondergemiddeld. Samen: 95 kliks en €190,89; hele dakkapelgroep: 101 kliks en €223,31. Netlify bevat twee echte dakkapelaanvragen. Voor de analyse nemen we aan dat die via Ads kwamen, maar de advertentiegroep en het zoekwoord zijn niet vastgesteld; geen kosten per aanvraag voor deze groep rapporteren op basis van die aanname.
