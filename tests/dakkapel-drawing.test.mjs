@@ -61,3 +61,12 @@ test('the first visual card uses illustrative reference sheets without extra con
     assert.match(card, /intake-montage__sheet--photo[\s\S]*?loading="lazy"[\s\S]*?>Foto<\//);
     assert.doesNotMatch(card, /<(?:button|input|a)\b/);
 });
+
+test('the desktop stack uses equal rows and changes progress at the sticky anchor', async () => {
+    const html = await page();
+    assert.match(html, /\.process-steps\s*\{\s*grid-auto-rows: 1fr/);
+    assert.match(html, /stacks \? scrollY \+ 1 >= destinations\[i\]/);
+    assert.match(html, /translateX\(-36px\)/);
+    assert.match(html, /clip-path: inset\(0 0 0 100%\)/);
+    assert.match(html, /translateY\(24px\)/);
+});

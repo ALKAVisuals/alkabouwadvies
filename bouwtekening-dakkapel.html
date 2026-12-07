@@ -394,6 +394,7 @@
         .process-quote-sheet i { width: 7px; height: 7px; background: var(--gold); }
         .process-visual--drawing svg { width: 100%; height: auto; color: var(--ink); }
         .process-example-link { justify-self: start; color: var(--gold-dark); font-size: .875rem; font-weight: 700; text-underline-offset: 3px; }
+        .dormer-process { overflow: clip; }
         .dormer-process.is-measuring .process-step { position: static !important; }
         @media (min-width: 1024px) {
             .process-step { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -404,6 +405,12 @@
         }
         @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
             .process-step { position: sticky; top: var(--process-top); }
+            .process-steps {
+                grid-auto-rows: 1fr;
+                isolation: isolate;
+                gap: clamp(48px, 8vh, 96px);
+                padding-bottom: clamp(32px, 6vh, 80px);
+            }
             .process-step:nth-child(1) { z-index: 1; }
             .process-step:nth-child(2) { z-index: 2; }
             .process-step:nth-child(3) { z-index: 3; }
@@ -418,8 +425,25 @@
             .process-rail a[aria-current="step"] { border-color: var(--gold); background: var(--gold-light); color: var(--ink); }
         }
         @media (prefers-reduced-motion: no-preference) {
-            .process-step.has-entered > * { animation: tba-process-enter 480ms cubic-bezier(.22, 1, .36, 1) both; }
-            @keyframes tba-process-enter { from { opacity: .63; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+            .dormer-process.has-motion .process-step > * {
+                transition: opacity 700ms ease, transform 900ms cubic-bezier(.22, 1, .36, 1), clip-path 1000ms cubic-bezier(.22, 1, .36, 1);
+            }
+            .dormer-process.has-motion .process-visual { clip-path: inset(0); transition-delay: 80ms; }
+            .dormer-process.has-motion .process-step:not(.has-entered):not(:focus-within) > * { opacity: 0; }
+            .dormer-process.has-motion .process-step:not(.has-entered):not(:focus-within) > .process-copy { transform: translateX(-36px); }
+            .dormer-process.has-motion .process-step:not(.has-entered):not(:focus-within) > .process-visual {
+                transform: translateX(36px);
+                clip-path: inset(0 100% 0 0);
+            }
+            .dormer-process.has-motion .process-step:nth-child(even):not(.has-entered):not(:focus-within) > .process-copy { transform: translateX(36px); }
+            .dormer-process.has-motion .process-step:nth-child(even):not(.has-entered):not(:focus-within) > .process-visual {
+                transform: translateX(-36px);
+                clip-path: inset(0 0 0 100%);
+            }
+            @media (max-width: 1023px) {
+                .dormer-process.has-motion .process-step:nth-child(n):not(.has-entered):not(:focus-within) > * { transform: translateY(24px); }
+                .dormer-process.has-motion .process-step:nth-child(n):not(.has-entered):not(:focus-within) > .process-visual { clip-path: inset(12% 0 0 0); }
+            }
         }
     </style>
     <script type="application/ld+json">
@@ -853,8 +877,9 @@
             function sync() {
                 frame = 0;
                 let index = 0;
+                const stacks = getComputedStyle(steps[0]).position === 'sticky';
                 for (let i = 1; i < tops.length; i++) {
-                    if (scrollY + innerHeight * .42 >= tops[i]) index = i;
+                    if (stacks ? scrollY + 1 >= destinations[i] : scrollY + innerHeight * .42 >= tops[i]) index = i;
                 }
                 if (active === index) return;
                 active = index;
@@ -889,13 +914,14 @@
             measure();
 
             if (!reduced.matches && 'IntersectionObserver' in window) {
+                section.classList.add('has-motion');
                 const observer = new IntersectionObserver((entries) => {
                     for (const entry of entries) {
                         if (!entry.isIntersecting) continue;
                         entry.target.classList.add('has-entered');
                         observer.unobserve(entry.target);
                     }
-                }, { threshold: .12 });
+                }, { rootMargin: '0px 0px -12% 0px', threshold: .14 });
                 steps.forEach((step) => observer.observe(step));
             }
         })();
