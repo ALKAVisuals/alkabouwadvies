@@ -66,14 +66,14 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 
 #### Werkwijze: stijlreferentie voor het concept
 
-Neem de opbouw van [Onze werkwijze op de ALKA-dienstenpagina](https://alka-visuals-website.autumn-feather-6614.workers.dev/diensten/) als referentie: genummerde stappen, korte titels en illustraties die uitleg geven. Behoud de zwart-gouden TBA-huisstijl. Toon de vier stappen op mobiel onder elkaar en houd ze leesbaar zonder interactie of animatie. Eén eenvoudig icoon per stap is voldoende; het voorbeeld bestaand/nieuw mag de uitwerking illustreren zonder hetzelfde beeld twee keer te laden.
+**Behoud de huidige TBA-stijl.** Hergebruik de bestaande typografie, zwart-gouden kleuren, knoppen, genummerde stapkaarten, afstanden en mobiele opmaak van de [bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html). [ALKA’s werkwijze](https://alka-visuals-website.autumn-feather-6614.workers.dev/diensten/) is alleen inspiratie voor de opbouw in vier stappen: neem geen componenten, beelden, animaties of andere vormgeving over.
 
 1. **Intake** — de klant deelt foto’s, gewenste maten en wat aan bestaande tekeningen beschikbaar is.
 2. **Offerte** — TBA spreekt vooraf af welk tekenwerk nodig is, wat het kost en wat eventueel apart wordt aangeboden.
 3. **Uitwerking** — TBA tekent de bestaande en nieuwe situatie. Een controlemoment of revisie alleen aanbieden als dat in de offerte staat.
 4. **Oplevering** — de klant ontvangt de afgesproken tekeningen als PDF. Vergunningbegeleiding blijft een aparte dienst.
 
-Zet dit blok onder het aanbod en het tekenvoorbeeld; bezoekers kunnen bovenaan al direct een offerte aanvragen. Dit is een ontwerpvoorstel voor de conceptpagina, geen besluit om de ALKA-component of beelden over te nemen.
+**Vaste paginavolgorde:** aanbod → tekenvoorbeeld bestaand/nieuw → werkwijze → offerteformulier. De werkwijze staat dus direct vóór het formulier. De aparte offerteknop bovenaan springt rechtstreeks naar het bestaande formulier met **Dakkapel** voorgeselecteerd; de bezoeker hoeft het stappenplan niet eerst te doorlopen.
 
 #### Dienstenmenu: tegelijk met de nieuwe pagina
 
