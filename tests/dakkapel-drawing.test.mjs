@@ -28,3 +28,15 @@ test('shared navigation separates drawings from permits for desktop and mobile',
     const permits = await readFile(new URL('../_site/dakkapel.html', import.meta.url), 'utf8');
     assert.match(permits, /<h1[^>]*>Hulp nodig bij uw dakkapelvergunning\?<\/h1>/);
 });
+
+
+test('the first workflow card separates required context from optional examples', async () => {
+    const html = await page();
+    const card = html.match(/<article class="step-card step-card--intake">([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(card);
+    assert.match(card, /Vertel wat u wilt aanpassen[\s\S]*?Een korte omschrijving[\s\S]*?Voeg toe wat u al heeft[\s\S]*?Optioneel/);
+    assert.match(card, /Archief(?:<wbr>)?tekening[\s\S]*?Schets[\s\S]*?Foto/);
+    const upload = html.match(/<input[^>]*name="schets-foto"[^>]*>/)?.[0];
+    assert.ok(upload);
+    assert.doesNotMatch(upload, /\brequired\b/);
+});

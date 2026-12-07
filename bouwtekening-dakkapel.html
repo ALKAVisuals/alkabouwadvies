@@ -148,6 +148,15 @@
         .step-card { padding: 22px; border: 1px solid var(--line); }
         .step-number { display: block; margin-bottom: 18px; color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .14em; }
         .step-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+        .intake-parts { display: grid; min-width: 0; gap: 12px; }
+        .intake-parts > div + div { border-top: 1px solid var(--line); padding-top: 12px; }
+        .intake-parts h4 { margin: 0 0 5px; font-size: .93rem; line-height: 1.35; }
+        .intake-optional { display: inline-block; margin-left: .2rem; color: var(--gold-dark); font-size: .7rem; font-weight: 650; }
+        .intake-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; list-style: none; padding: 0; margin: 11px 0 0; }
+        .intake-examples li { display: grid; justify-items: center; align-content: start; gap: 5px; min-width: 0; padding: 7px 3px; border: 1px solid var(--line); background: var(--paper); color: var(--gold-dark); text-align: center; }
+        .intake-examples span { color: var(--ink); font-size: .68rem; font-weight: 650; overflow-wrap: anywhere; }
+        @media (max-width: 390px) { .intake-examples { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); } }
+
 
         .klantervaringen { padding: 72px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fbfaf7; }
         .ervaringen-inner {
@@ -281,6 +290,7 @@
             .step-card { display: grid; grid-template-columns: 42px 1fr; gap: 0 12px; align-items: start; padding: 18px; }
             .step-number { grid-row: 1 / 3; margin: 2px 0 0; }
             .step-card h3 { margin-bottom: 4px; }
+            .step-card--intake h3, .intake-parts { grid-column: 2; }
             .klantervaringen { padding: 52px 0; }
             .ervaringen-inner { width: min(100% - 32px, 1200px); padding: 1.5rem 1rem; }
             .ervaringen-header { margin-bottom: 2.25rem; }
@@ -482,7 +492,25 @@
                 <p class="eyebrow">Eenvoudig geregeld</p>
                 <h2 id="steps-title">Zo werkt het</h2>
                 <div class="steps-grid">
-                    <article class="step-card"><span class="step-number">01</span><h3>Aanvraag</h3><p>Deel uw plannen, gewenste maten en eventuele foto’s of tekeningen.</p></article>
+                    <article class="step-card step-card--intake">
+                        <span class="step-number">01</span>
+                        <h3>Aanvraag</h3>
+                        <div class="intake-parts">
+                            <div>
+                                <h4>Vertel wat u wilt aanpassen</h4>
+                                <p>Een korte omschrijving van uw dakkapelplannen is genoeg om te starten.</p>
+                            </div>
+                            <div>
+                                <h4>Voeg toe wat u al heeft <span class="intake-optional">Optioneel</span></h4>
+                                <p>Een bijlage helpt ons uw plan beter te begrijpen, maar is niet verplicht.</p>
+                                <ul class="intake-examples" aria-label="Voorbeelden van bijlagen">
+                                    <li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3.5h11.5L25 10v18.5H7zM18.5 3.5V10H25M11 21h10m-9-.1v-5l4-3 4 3v5m-6 0v-3h4v3"/></svg><span>Archief<wbr>tekening</span></li>
+                                    <li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 25h23m-20-2v-7l7-5 7 5v7m-11 0h8M17 16l7.5-9 3 2.5L20 18.5l-4 1zM23.5 8.5l3 2.5"/></svg><span>Schets</span></li>
+                                    <li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="6" width="24" height="20" rx="1"/><circle cx="21.5" cy="12" r="2"/><path d="m5 22 7-7 5.2 5.2 3-3L27 23"/></svg><span>Foto</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
                     <article class="step-card"><span class="step-number">02</span><h3>Offerte</h3><p>U ontvangt een vrijblijvende offerte met de prijs en het tekenwerk dat daarin zit.</p></article>
                     <article class="step-card"><span class="step-number">03</span><h3>Uitwerking en oplevering</h3><p>Na akkoord tekenen we de bestaande en nieuwe situatie. U ontvangt de afgesproken tekeningen als PDF.</p></article>
                 </div>
