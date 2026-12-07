@@ -32,11 +32,21 @@ test('shared navigation separates drawings from permits for desktop and mobile',
 
 test('the first workflow card separates required context from optional examples', async () => {
     const html = await page();
-    const card = html.match(/<article class="step-card step-card--intake">([\s\S]*?)<\/article>/)?.[1];
+    const card = html.match(/<article class="step-card step-card--intake process-copy">([\s\S]*?)<\/article>/)?.[1];
     assert.ok(card);
     assert.match(card, /Vertel wat u wilt aanpassen[\s\S]*?Een korte omschrijving[\s\S]*?Voeg toe wat u al heeft[\s\S]*?Optioneel/);
-    assert.match(card, /Archief(?:<wbr>)?tekening[\s\S]*?Schets[\s\S]*?Foto/);
+    assert.match(html, /Archief(?:<wbr>)?tekening[\s\S]*?Schets[\s\S]*?Foto/);
     const upload = html.match(/<input[^>]*name="schets-foto"[^>]*>/)?.[0];
     assert.ok(upload);
     assert.doesNotMatch(upload, /\brequired\b/);
+});
+
+
+test('the workflow uses three ordered pairs with anchors and reduced-motion protection', async () => {
+    const html = await page();
+    assert.equal((html.match(/<li id="werkwijze-[^"]+" class="process-step"/g) || []).length, 3);
+    assert.equal((html.match(/class="process-visual process-visual--/g) || []).length, 3);
+    assert.match(html, /aria-label="Stappen van onze werkwijze"[\s\S]*?href="#werkwijze-aanvraag"[\s\S]*?href="#werkwijze-offerte"[\s\S]*?href="#werkwijze-uitwerking"/);
+    assert.match(html, /@media \(min-width: 1024px\) and \(min-height: 640px\) and \(prefers-reduced-motion: no-preference\)\s*\{\s*\.process-step \{ position: sticky/);
+    assert.match(html, /class="steps-section dormer-process"[\s\S]*?id="aanvraag"/);
 });

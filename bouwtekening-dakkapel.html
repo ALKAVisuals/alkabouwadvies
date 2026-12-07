@@ -347,6 +347,56 @@
         @media (max-width: 650px) {
             .dormer-comparison { grid-template-columns: minmax(0, 1fr); }
         }
+        .dormer-process { --process-top: clamp(95px, 12vh, 118px); }
+        .dormer-process-layout { position: relative; margin-top: 28px; }
+        .process-rail { display: none; }
+        .process-steps { display: grid; gap: clamp(24px, 5vw, 58px); margin: 0; padding: 0; list-style: none; }
+        .process-step { display: grid; gap: clamp(10px, 1.8vw, 22px); min-width: 0; scroll-margin-top: 96px; }
+        .process-step .process-copy, .process-visual { min-width: 0; min-height: 0; border: 1px solid var(--line); }
+        .process-step .process-copy { display: block; padding: clamp(22px, 3.4vw, 46px); background: var(--white); }
+        .process-copy h3 { margin: 0 0 13px; font-size: clamp(1.45rem, 3vw, 2.45rem); line-height: 1.12; }
+        .process-copy .step-number { display: inline-block; margin: 0 0 18px; padding: 6px 10px; border: 1px solid var(--line); color: var(--gold-dark); text-transform: uppercase; }
+        .process-copy p { margin: 0; font-size: .99rem; }
+        .process-visual { display: grid; place-items: center; padding: clamp(18px, 3vw, 38px); background: var(--paper); }
+        .process-board { display: grid; gap: 12px; width: min(100%, 340px); }
+        .process-board p { margin: 0; }
+        .process-visual .intake-examples { margin: 0; }
+        .process-visual .intake-examples li { padding: clamp(8px, 1.8vw, 18px) 5px; background: var(--white); }
+        .process-visual .intake-examples span { font-size: .72rem; }
+        .process-visual-note { color: var(--muted); font-size: .84rem; }
+        .process-quote-sheet { padding: clamp(15px, 2.5vw, 29px); border: 1px solid var(--line); background: var(--white); }
+        .process-quote-sheet strong { margin-bottom: 5px; color: var(--ink); font-size: clamp(1rem, 2vw, 1.35rem); }
+        .process-quote-sheet span:not(.eyebrow) { display: flex; align-items: center; gap: 9px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+        .process-quote-sheet i { width: 7px; height: 7px; background: var(--gold); }
+        .process-visual--drawing svg { width: 100%; height: auto; color: var(--ink); }
+        .process-example-link { justify-self: start; color: var(--gold-dark); font-size: .875rem; font-weight: 700; text-underline-offset: 3px; }
+        .dormer-process.is-measuring .process-step { position: static !important; }
+        @media (min-width: 1024px) {
+            .process-step { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .process-steps { padding-bottom: 45px; }
+            .process-step:nth-child(even) .process-copy { grid-column: 2; grid-row: 1; }
+            .process-step:nth-child(even) .process-visual { grid-column: 1; grid-row: 1; }
+            .process-step .process-copy, .process-visual { min-height: clamp(270px, 32vw, 395px); }
+        }
+        @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+            .process-step { position: sticky; top: var(--process-top); }
+            .process-step:nth-child(1) { z-index: 1; }
+            .process-step:nth-child(2) { z-index: 2; }
+            .process-step:nth-child(3) { z-index: 3; }
+            .process-step:not(:first-child) > * { box-shadow: 0 -12px 32px rgb(21 21 21 / 7%); }
+        }
+        @media (min-width: 1152px) {
+            .dormer-process-layout { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: clamp(15px, 2vw, 29px); }
+            .process-rail { display: block; z-index: 4; }
+            .process-rail ol { display: grid; justify-items: center; gap: 12px; position: sticky; top: clamp(118px, 16vh, 154px); margin: 0; padding: 0; list-style: none; }
+            .process-rail ol::before { content: ""; position: absolute; z-index: -1; top: 20px; bottom: 20px; width: 1px; background: var(--line); }
+            .process-rail a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--gold-dark); font-size: .76rem; font-weight: 750; text-decoration: none; }
+            .process-rail a[aria-current="step"] { border-color: var(--gold); background: var(--gold-light); color: var(--ink); }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .process-step.has-entered > * { animation: tba-process-enter 480ms cubic-bezier(.22, 1, .36, 1) both; }
+            @keyframes tba-process-enter { from { opacity: .63; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+        }
     </style>
     <script type="application/ld+json">
     {
@@ -487,32 +537,74 @@
             </div>
         </section>
 
-        <section class="steps-section" aria-labelledby="steps-title">
+        <section class="steps-section dormer-process" aria-labelledby="steps-title" data-dormer-process>
             <div class="page-shell">
                 <p class="eyebrow">Eenvoudig geregeld</p>
                 <h2 id="steps-title">Zo werkt het</h2>
-                <div class="steps-grid">
-                    <article class="step-card step-card--intake">
-                        <span class="step-number">01</span>
-                        <h3>Aanvraag</h3>
-                        <div class="intake-parts">
-                            <div>
-                                <h4>Vertel wat u wilt aanpassen</h4>
-                                <p>Een korte omschrijving van uw dakkapelplannen is genoeg om te starten.</p>
+                <div class="dormer-process-layout">
+                    <nav class="process-rail" aria-label="Stappen van onze werkwijze">
+                        <ol>
+                            <li><a href="#werkwijze-aanvraag" aria-label="Stap 1: Aanvraag" aria-current="step">01</a></li>
+                            <li><a href="#werkwijze-offerte" aria-label="Stap 2: Offerte">02</a></li>
+                            <li><a href="#werkwijze-uitwerking" aria-label="Stap 3: Uitwerking en oplevering">03</a></li>
+                        </ol>
+                    </nav>
+                    <ol class="process-steps" aria-label="Werkwijze dakkapeltekening">
+                    <li id="werkwijze-aanvraag" class="process-step" aria-labelledby="process-title-1" data-process-step>
+                        <article class="step-card step-card--intake process-copy">
+                            <span class="step-number">Stap 01</span>
+                            <h3 id="process-title-1">Aanvraag</h3>
+                            <div class="intake-parts">
+                                <div><h4>Vertel wat u wilt aanpassen</h4><p>Een korte omschrijving van uw dakkapelplannen is genoeg om te starten.</p></div>
+                                <div><h4>Voeg toe wat u al heeft <span class="intake-optional">Optioneel</span></h4><p>Een archieftekening, schets of foto helpt ons uw plan beter te begrijpen.</p></div>
                             </div>
-                            <div>
-                                <h4>Voeg toe wat u al heeft <span class="intake-optional">Optioneel</span></h4>
-                                <p>Een bijlage helpt ons uw plan beter te begrijpen, maar is niet verplicht.</p>
+                        </article>
+                        <div class="process-visual process-visual--intake">
+                            <div class="process-board">
+                                <p class="eyebrow">Wat u kunt meesturen</p>
                                 <ul class="intake-examples" aria-label="Voorbeelden van bijlagen">
                                     <li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3.5h11.5L25 10v18.5H7zM18.5 3.5V10H25M11 21h10m-9-.1v-5l4-3 4 3v5m-6 0v-3h4v3"/></svg><span>Archief<wbr>tekening</span></li>
                                     <li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 25h23m-20-2v-7l7-5 7 5v7m-11 0h8M17 16l7.5-9 3 2.5L20 18.5l-4 1zM23.5 8.5l3 2.5"/></svg><span>Schets</span></li>
                                     <li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="6" width="24" height="20" rx="1"/><circle cx="21.5" cy="12" r="2"/><path d="m5 22 7-7 5.2 5.2 3-3L27 23"/></svg><span>Foto</span></li>
                                 </ul>
+                                <p class="process-visual-note">Heeft u nog niets? Ook dan kunt u een aanvraag doen.</p>
                             </div>
                         </div>
-                    </article>
-                    <article class="step-card"><span class="step-number">02</span><h3>Offerte</h3><p>U ontvangt een vrijblijvende offerte met de prijs en het tekenwerk dat daarin zit.</p></article>
-                    <article class="step-card"><span class="step-number">03</span><h3>Uitwerking en oplevering</h3><p>Na akkoord tekenen we de bestaande en nieuwe situatie. U ontvangt de afgesproken tekeningen als PDF.</p></article>
+                    </li>
+                    <li id="werkwijze-offerte" class="process-step" aria-labelledby="process-title-2" data-process-step>
+                        <article class="step-card process-copy">
+                            <span class="step-number">Stap 02</span>
+                            <h3 id="process-title-2">Offerte</h3>
+                            <p>U ontvangt een vrijblijvende offerte. Daarin staat welke tekeningen u krijgt, wat het kost en welke diensten apart worden aangeboden.</p>
+                        </article>
+                        <div class="process-visual process-visual--quote" aria-hidden="true">
+                            <div class="process-board process-quote-sheet">
+                                <span class="eyebrow">Uw project</span>
+                                <strong>Offerte dakkapeltekening</strong>
+                                <span><i></i> Tekenwerk</span>
+                                <span><i></i> Afgesproken inhoud</span>
+                                <span><i></i> Prijs vooraf</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li id="werkwijze-uitwerking" class="process-step" aria-labelledby="process-title-3" data-process-step>
+                        <article class="step-card process-copy">
+                            <span class="step-number">Stap 03</span>
+                            <h3 id="process-title-3">Uitwerking en oplevering</h3>
+                            <p>Na akkoord tekenen we de bestaande en nieuwe situatie. U ontvangt de afgesproken tekeningen als PDF.</p>
+                        </article>
+                        <div class="process-visual process-visual--drawing">
+                            <div class="process-board">
+                                <p class="eyebrow">Bestaand en nieuw</p>
+                                <svg viewBox="0 0 310 117" width="310" height="117" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M12 101h120m46 0h120M25 67l24-39h47l24 39zm166 0l24-39h47l24 39zM32 67v34m80-34v34m86-34v34m80-34v34M53 101V79h21v22m28-9H83V80h19zm36-30h34m-9-8 9 8-9 8m58 31V79h21v22m28-9h-19V80h19z" />
+                                    <path d="M54 46h37v13H54zm18 0v13m137-13h57v13h-57zm19 0v13m19-13v13" stroke="#997637" stroke-width="2.1"/>
+                                </svg>
+                                <a class="process-example-link" href="#example-title">Bekijk het tekenvoorbeeld <span aria-hidden="true">↑</span></a>
+                            </div>
+                        </div>
+                    </li>
+                    </ol>
                 </div>
             </div>
         </section>
@@ -703,5 +795,67 @@
         })();
     </script>
     
+    <script>
+        (() => {
+            const section = document.querySelector('[data-dormer-process]');
+            if (!section) return;
+            const steps = [...section.querySelectorAll('[data-process-step]')];
+            const links = [...section.querySelectorAll('.process-rail a')];
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let destinations = [];
+            let tops = [];
+            let frame = 0;
+            let active = -1;
+
+            function sync() {
+                frame = 0;
+                let index = 0;
+                for (let i = 1; i < tops.length; i++) {
+                    if (scrollY + innerHeight * .42 >= tops[i]) index = i;
+                }
+                if (active === index) return;
+                active = index;
+                links.forEach((link, i) => {
+                    if (i === index) link.setAttribute('aria-current', 'step');
+                    else link.removeAttribute('aria-current');
+                });
+            }
+
+            function measure() {
+                const anchors = steps.map((step) => parseFloat(getComputedStyle(step).top) || 96);
+                section.classList.add('is-measuring');
+                tops = steps.map((step) => scrollY + step.getBoundingClientRect().top);
+                section.classList.remove('is-measuring');
+                destinations = tops.map((top, index) => Math.max(0, top - anchors[index]));
+                sync();
+            }
+
+            links.forEach((link, index) => link.addEventListener('click', (event) => {
+                if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+                if (destinations[index] === undefined) measure();
+                if (destinations[index] === undefined) return;
+                event.preventDefault();
+                window.scrollTo({ top: destinations[index], behavior: reduced.matches ? 'instant' : 'smooth' });
+            }));
+            window.addEventListener('scroll', () => {
+                if (!frame) frame = requestAnimationFrame(sync);
+            }, { passive: true });
+            window.addEventListener('resize', measure, { passive: true });
+            window.addEventListener('load', measure, { once: true });
+            reduced.addEventListener?.('change', measure);
+            measure();
+
+            if (!reduced.matches && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (!entry.isIntersecting) continue;
+                        entry.target.classList.add('has-entered');
+                        observer.unobserve(entry.target);
+                    }
+                }, { threshold: .12 });
+                steps.forEach((step) => observer.observe(step));
+            }
+        })();
+    </script>
 </body>
 </html>
