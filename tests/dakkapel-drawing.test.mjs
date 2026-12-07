@@ -50,3 +50,14 @@ test('the workflow uses three ordered pairs with anchors and reduced-motion prot
     assert.match(html, /@media \(min-width: 1024px\) and \(min-height: 640px\) and \(prefers-reduced-motion: no-preference\)\s*\{\s*\.process-step \{ position: sticky/);
     assert.match(html, /class="steps-section dormer-process"[\s\S]*?id="aanvraag"/);
 });
+
+
+test('the first visual card uses illustrative reference sheets without extra controls', async () => {
+    const html = await page();
+    const card = html.match(/<div class="process-visual process-visual--intake">([\s\S]*?)<\/figure>/)?.[1];
+    assert.ok(card);
+    assert.match(card, /intake-montage__sheet--archive[\s\S]*?Archieftekening/);
+    assert.match(card, /intake-montage__sheet--sketch[\s\S]*?Schets/);
+    assert.match(card, /intake-montage__sheet--photo[\s\S]*?loading="lazy"[\s\S]*?>Foto<\//);
+    assert.doesNotMatch(card, /<(?:button|input|a)\b/);
+});

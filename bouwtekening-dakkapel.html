@@ -360,10 +360,34 @@
         .process-visual { display: grid; place-items: center; padding: clamp(18px, 3vw, 38px); background: var(--paper); }
         .process-board { display: grid; gap: 12px; width: min(100%, 340px); }
         .process-board p { margin: 0; }
-        .process-visual .intake-examples { margin: 0; }
-        .process-visual .intake-examples li { padding: clamp(8px, 1.8vw, 18px) 5px; background: var(--white); }
-        .process-visual .intake-examples span { font-size: .72rem; }
-        .process-visual-note { color: var(--muted); font-size: .84rem; }
+        .process-visual--intake { padding: clamp(16px, 2.45vw, 34px); background: #22201b; color: var(--white); }
+        .intake-montage { width: min(100%, 480px); min-width: 0; margin: 0; }
+        .intake-montage__kicker { margin: 0 0 12px; color: #e4c988; font-size: .73rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+        .intake-montage__stage {
+            position: relative; isolation: isolate; aspect-ratio: 1.56;
+            border: 1px solid rgba(212, 183, 106, .28); overflow: hidden;
+            background-color: #292620;
+            background-image: linear-gradient(rgba(226, 205, 161, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(226, 205, 161, .09) 1px, transparent 1px);
+            background-size: 15px 15px;
+        }
+        .intake-montage__sheet {
+            position: absolute; display: flex; flex-direction: column; min-width: 0; margin: 0;
+            border: 1px solid #b5a689; background: #f3ead4; color: #423c32; box-shadow: 0 8px 18px #13110e9c;
+        }
+        .intake-montage__sheet span {
+            display: block; padding: 5px 8px; border-bottom: 1px solid #663e252f; background: #fcf7e9;
+            font-size: clamp(.65rem, .74vw, .76rem); line-height: 1.1; font-weight: 750;
+        }
+        .intake-montage__sheet svg { display: block; width: 100%; height: auto; }
+        .intake-montage__sheet--archive { z-index: 1; width: 61%; top: 10%; left: 7%; transform: rotate(-7deg); }
+        .intake-montage__sheet--sketch { z-index: 3; width: 50%; left: 10%; bottom: 11%; transform: rotate(-4deg); background: #fff9ec; }
+        .intake-montage__sheet--photo { z-index: 2; width: 52%; right: 6%; bottom: 10%; transform: rotate(7deg); }
+        .intake-montage__sheet--photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; object-position: center 44%; }
+        .intake-montage__sheet--photo span { border-bottom: 0; border-top: 1px solid #663e252f; text-align: right; }
+        .intake-montage__note { margin: 10px 0 0; color: #eee5d4; font-size: .84rem; line-height: 1.45; }
+        @media (max-width: 420px) {
+            .intake-montage__stage { aspect-ratio: 1.45; }
+        }
         .process-quote-sheet { padding: clamp(15px, 2.5vw, 29px); border: 1px solid var(--line); background: var(--white); }
         .process-quote-sheet strong { margin-bottom: 5px; color: var(--ink); font-size: clamp(1rem, 2vw, 1.35rem); }
         .process-quote-sheet span:not(.eyebrow) { display: flex; align-items: center; gap: 9px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
@@ -560,15 +584,34 @@
                             </div>
                         </article>
                         <div class="process-visual process-visual--intake">
-                            <div class="process-board">
-                                <p class="eyebrow">Wat u kunt meesturen</p>
-                                <ul class="intake-examples" aria-label="Voorbeelden van bijlagen">
-                                    <li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3.5h11.5L25 10v18.5H7zM18.5 3.5V10H25M11 21h10m-9-.1v-5l4-3 4 3v5m-6 0v-3h4v3"/></svg><span>Archief<wbr>tekening</span></li>
-                                    <li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 25h23m-20-2v-7l7-5 7 5v7m-11 0h8M17 16l7.5-9 3 2.5L20 18.5l-4 1zM23.5 8.5l3 2.5"/></svg><span>Schets</span></li>
-                                    <li><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="6" width="24" height="20" rx="1"/><circle cx="21.5" cy="12" r="2"/><path d="m5 22 7-7 5.2 5.2 3-3L27 23"/></svg><span>Foto</span></li>
-                                </ul>
-                                <p class="process-visual-note">Heeft u nog niets? Ook dan kunt u een aanvraag doen.</p>
-                            </div>
+                            <figure class="intake-montage">
+                                <figcaption class="intake-montage__kicker">Wat u kunt meesturen</figcaption>
+                                <div class="intake-montage__stage">
+                                    <div class="intake-montage__sheet intake-montage__sheet--archive">
+                                        <span>Archieftekening</span>
+                                        <svg viewBox="0 0 280 150" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                            <defs><pattern id="intake-archive-hatch" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h7M3.5 0v6" stroke="#958d79" stroke-width=".34"/></pattern></defs>
+                                            <path d="M31 122h218M45 115V66h190v49M36 66l30-39h146l31 39z" fill="url(#intake-archive-hatch)"/>
+                                            <path d="M45 115h190m-112 0V83h30v32M60 81h38v20H60zm121 0h38v20h-38zM79 81v20m121-20v20"/>
+                                            <path d="M112 42h56v17h-56zm28 0v17M66 20h146M66 16v8m146-8v8M38 131h199m-191-4v8m189-8v8" stroke="#7d725b" stroke-width=".82"/>
+                                            <path d="M214 149h34v-12h-34zM238 137v12m-24-6h34" stroke="#7d725b" stroke-width=".66"/>
+                                        </svg>
+                                    </div>
+                                    <div class="intake-montage__sheet intake-montage__sheet--sketch">
+                                        <span>Schets</span>
+                                        <svg viewBox="0 0 235 135" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                            <path d="m22 103 187-1M32 98l1-37m-5 0 24-37 128-1 26 37-178 1m11-2 1 43m156-41 1 40m-83 0v-24l20 1v23m-76-22h34v16H58m109-16h18v16h-18"/>
+                                            <path d="m70 52 1-15 93-1v16l-94 1zm26-14v14m23-14v14m22-15v15m-75-18 105-1" stroke="#94713c" stroke-width="2"/>
+                                            <path d="M183 9q-10 5-18 19m2-8-2 8 8-2m24-14 17 1m-21 6 22 1" stroke="#94713c" stroke-dasharray="2.5 3.5"/>
+                                        </svg>
+                                    </div>
+                                    <div class="intake-montage__sheet intake-montage__sheet--photo">
+                                        <img src="images/website-2026/diensten/dakkapel-ontwerp-compact-antraciet-800.webp" width="800" height="533" loading="lazy" decoding="async" alt="Illustratief beeld van een woning met dakkapel">
+                                        <span>Foto</span>
+                                    </div>
+                                </div>
+                                <p class="intake-montage__note">Heeft u nog niets? Ook dan kunt u een aanvraag doen.</p>
+                            </figure>
                         </div>
                     </li>
                     <li id="werkwijze-offerte" class="process-step" aria-labelledby="process-title-2" data-process-step>
