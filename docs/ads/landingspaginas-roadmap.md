@@ -1,6 +1,6 @@
 # TBA Google Ads 2027: roadmap landingspagina’s
 
-**Status op 7 december 2026: plan, geen publicatie.** Werk op een aparte branch en voeg wijzigingen pas na beoordeling en expliciet akkoord samen met `main`. Deze roadmap legt de volgorde vast; er is nog geen nieuwe pagina gebouwd.
+**Status op 7 december 2026: plan, geen publicatie.** Werk op een aparte branch. Voor deze roadmap zijn twee merges naar `main` gepland, elk na aparte beoordeling en expliciet akkoord. Deze roadmap legt de volgorde vast; er is nog geen nieuwe pagina gebouwd.
 
 ## Keuze
 
@@ -11,6 +11,17 @@ Maak één pagina per duidelijke klantvraag, niet per advertentie of zoekwoordva
 Er zijn twee hoofdonderdelen met elk dezelfde drie advertentiegroepen: **Algemeen, Dakkapel en Aanbouw / Uitbouw**. Elke groep heeft hieronder een eigen checklist en status. Rond een stap af of leg vast waarom die voor deze groep niet van toepassing is. Zet een groep niet op ‘afgerond’ zolang een controle, besluit of afgesproken vervolgmeting nog openstaat.
 
 **Werkvolgorde:** Bouwtekeningen / Dakkapel eerst. Daarna Bouwtekeningen / Aanbouw / Uitbouw en Bouwtekeningen / Algemeen. Vergunningbegeleiding staat voorlopig op **behouden**; die drie groepen krijgen later ieder hun eigen beoordeling, zonder alvast iets te wijzigen. Gepauzeerde onderdelen blijven ongemoeid.
+
+## Uitrol naar main: twee releases voor deze roadmap
+
+**Geen losse merges per advertentiegroep of pagina.** De zes groepen worden afzonderlijk uitgewerkt en afgevinkt, maar alleen per hoofdonderdeel samen naar `main` gebracht. Tussentijdse commits en previews blijven op een aparte branch en raken de live site niet.
+
+| Release | Wat moet klaar zijn vóór de merge | Wat blijft buiten de release |
+| --- | --- | --- |
+| 1 — Bouwtekeningen | Alle drie de groepen: **1A Algemeen, 1B Dakkapel en 1C Aanbouw / Uitbouw**. Per groep is de checklist beoordeeld, is bouwen of behouden onderbouwd en zijn alle geplande wijzigingen samen gecontroleerd in preview. De nieuwe tekenpagina’s en bijbehorende menulinks gaan tegelijk mee. Na expliciet akkoord: één merge naar `main`. | Geen wijzigingen aan de bestaande vergunningpagina’s, vergunningadvertenties, budgetten of biedstrategie. De bestaande vergunningroutes blijven bereikbaar. |
+| 2 — Vergunningbegeleiding | **Na release 1**: beoordeel en rond **2A Algemeen, 2B Dakkapel en 2C Aanbouw / Uitbouw** af op een aparte branch vanaf de dan actuele `main`. Controleer alle vergunningswijzigingen samen in preview. Na expliciet akkoord: één merge naar `main`. | Geen ongeplande wijzigingen aan Bouwtekeningen of gepauzeerde onderdelen. |
+
+Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staan. Pas eventuele bestemmingslinks in Google Ads daarna en na afzonderlijk akkoord aan. Evaluatie na livegang blijft in elke relevante checklist open tot er voldoende gegevens zijn; die evaluatie is geen voorwaarde om een nog niet gepubliceerde release in preview goed te keuren.
 
 ## 1. Bouwtekeningen
 
@@ -27,13 +38,13 @@ Er zijn twee hoofdonderdelen met elk dezelfde drie advertentiegroepen: **Algemee
 5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
 6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
-8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
 ### 1B. Dakkapel
 
 **Status:** zoekwoorden en nulmeting afgerond; bouwbrief klaar; niets gebouwd of gepubliceerd.  
 **Nu:** dezelfde algemene bouwtekeningenpagina.  
-**Volgende actie:** bouw op de aparte branch één concept voor `/bouwtekening-dakkapel.html`, met bijbehorende menuroute. Alleen na akkoord wordt de actieve advertentie voor **dakkapeltekenwerk** naar de nieuwe pagina omgezet.
+**Volgende actie:** bouw op de aparte branch één concept voor `/bouwtekening-dakkapel.html`, met bijbehorende menuroute. Niet los publiceren. Pas na de gezamenlijke website-uitrol van Bouwtekeningen en afzonderlijk akkoord wordt de actieve advertentie voor **dakkapeltekenwerk** naar de nieuwe pagina omgezet.
 
 1. [x] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
 2. [x] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
@@ -42,7 +53,7 @@ Er zijn twee hoofdonderdelen met elk dezelfde drie advertentiegroepen: **Algemee
 5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
 6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
-8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
 #### Bouwbrief: dakkapeltekeningen
 
@@ -57,7 +68,7 @@ Er zijn twee hoofdonderdelen met elk dezelfde drie advertentiegroepen: **Algemee
 - **Bouwtekeningen:** vervang het bestaande menu-item “Dakkapel” door **“Dakkapel tekenen”** met als ondertekst “Bouwtekening voor uw dakkapel”. Verwijs naar de nieuwe tekenpagina zodra die bestaat. Voeg geen tweede dakkapelitem toe binnen Bouwtekeningen.
 - **Vergunningen:** voeg **“Dakkapelvergunning”** toe, of maak een al passend item expliciet, met als ondertekst “Hulp bij uw vergunningsaanvraag”. Laat deze route naar de bestaande `/dakkapel.html` gaan.
 - Pas de gedeelde navigatie in `site-header.js` aan, niet losse menu’s per pagina. Controleer het menu op desktop en mobiel, de dienstaantallen, de exacte bestemmingen en eventuele gelijknamige links in de footer. De bestaande offerteknoppen blijven werken.
-- Neem de menuwijziging mee in dezelfde websiteversie als de nieuwe pagina, zodat er geen link naar een niet-bestaande pagina verschijnt. Publiceer of merge niet zonder expliciet akkoord. Dit wijzigt geen bestemmingen in Google Ads; die worden afzonderlijk omgezet na akkoord.
+- Neem de menuwijziging mee in release 1 samen met de nieuwe tekenpagina, zodat er geen link naar een niet-bestaande pagina verschijnt. Publiceer of merge niet zonder expliciet akkoord. Dit wijzigt geen bestemmingen in Google Ads; die worden afzonderlijk omgezet na akkoord.
 
 #### Nulmeting en evaluatie
 
@@ -79,7 +90,7 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
 6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
-8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
 ## 2. Vergunningbegeleiding
 
@@ -96,7 +107,7 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
 6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
-8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
 ### 2B. Dakkapel
 
@@ -111,7 +122,7 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
 6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
-8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
 ### 2C. Aanbouw / Uitbouw
 
@@ -126,7 +137,7 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
 6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
-8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
 ## Bron
 
