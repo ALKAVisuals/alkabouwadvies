@@ -64,6 +64,17 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 - Controleer de route op mobiel en desktop in een conceptomgeving: kop, prijs, knop, keuze in het formulier, leesbaarheid en cookiebanner. Geen echt testformulier versturen of productiemeting genereren om de knop te controleren.
 - Laat bestaande pagina’s, websitebrede tracking, campagne-instellingen, budgetten en biedstrategie ongemoeid. Twee exacte doe-het-zelfuitsluitingen zijn een apart Ads-besluit: `[dakkapel zelf maken tekening]` en `[bouwtekening dakkapel zelf maken]`.
 
+#### Werkwijze: stijlreferentie voor het concept
+
+Neem de opbouw van [Onze werkwijze op de ALKA-dienstenpagina](https://alka-visuals-website.autumn-feather-6614.workers.dev/diensten/) als referentie: genummerde stappen, korte titels en illustraties die uitleg geven. Behoud de zwart-gouden TBA-huisstijl. Toon de vier stappen op mobiel onder elkaar en houd ze leesbaar zonder interactie of animatie. Eén eenvoudig icoon per stap is voldoende; het voorbeeld bestaand/nieuw mag de uitwerking illustreren zonder hetzelfde beeld twee keer te laden.
+
+1. **Intake** — de klant deelt foto’s, gewenste maten en wat aan bestaande tekeningen beschikbaar is.
+2. **Offerte** — TBA spreekt vooraf af welk tekenwerk nodig is, wat het kost en wat eventueel apart wordt aangeboden.
+3. **Uitwerking** — TBA tekent de bestaande en nieuwe situatie. Een controlemoment of revisie alleen aanbieden als dat in de offerte staat.
+4. **Oplevering** — de klant ontvangt de afgesproken tekeningen als PDF. Vergunningbegeleiding blijft een aparte dienst.
+
+Zet dit blok onder het aanbod en het tekenvoorbeeld; bezoekers kunnen bovenaan al direct een offerte aanvragen. Dit is een ontwerpvoorstel voor de conceptpagina, geen besluit om de ALKA-component of beelden over te nemen.
+
 #### Dienstenmenu: tegelijk met de nieuwe pagina
 
 - **Bouwtekeningen:** vervang het bestaande menu-item “Dakkapel” door **“Dakkapel tekenen”** met als ondertekst “Bouwtekening voor uw dakkapel”. Verwijs naar de nieuwe tekenpagina zodra die bestaat. Voeg geen tweede dakkapelitem toe binnen Bouwtekeningen.
