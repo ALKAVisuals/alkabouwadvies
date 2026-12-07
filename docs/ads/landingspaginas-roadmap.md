@@ -6,20 +6,45 @@
 
 Maak één pagina per duidelijke klantvraag, niet per advertentie of zoekwoordvariant. Houd bouwkundig tekenwerk en hulp bij vergunningen herkenbaar gescheiden. Voor de eerste dakkapeltest is een eigen tekenpagina de voorkeursroute: de algemene pagina bedient meerdere actieve groepen en de bestaande dakkapelpagina heeft al verkeer voor vergunningbegeleiding.
 
-## Pagina’s en prioriteit
+## Zo werken we per onderdeel
 
-| Prioriteit | Actieve campagne / groep | Bestemming en actie |
-| --- | --- | --- |
-| 1 — concept voorbereiden | Bouwtekeningen / Dakkapel | Nu [algemene bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html). Voorstel: één nieuwe tekenpagina, `/bouwtekening-dakkapel.html`. Daarheen pas na akkoord alleen de actieve tekenadvertentie voor Dakkapel omzetten. |
-| 2 — na de eerste beoordeling | Bouwtekeningen / Aanbouw / Uitbouw | Nu dezelfde algemene pagina. Later eerst beoordelen of de bestaande [Aanbouw / Uitbouw-pagina](https://technischbouwadvies.nl/aanbouw-uitbouw.html) het tekenaanbod kan verduidelijken zonder de vergunningroute te verstoren. Zo niet, één aparte tekenpagina voor beide termen samen. |
-| Behouden | Bouwtekeningen / Algemeen | Algemene bouwtekeningenpagina houden. Geen aparte pagina per synoniem. |
-| Behouden | Vergunningbegeleiding / Algemeen | [Omgevingsvergunning](https://technischbouwadvies.nl/omgevingsvergunning-aanvragen.html) behouden. |
-| Behouden | Vergunningbegeleiding / Dakkapel | [Dakkapelvergunning](https://technischbouwadvies.nl/dakkapel.html) behouden. Niet vervangen door de tekenpagina. |
-| Behouden | Vergunningbegeleiding / Aanbouw / Uitbouw | Bestaande Aanbouw / Uitbouw-pagina behouden zolang de vergunningroute daarop aansluit. Eén wijziging hier kan ook deze campagne raken. |
+Er zijn twee hoofdonderdelen met elk dezelfde drie advertentiegroepen: **Algemeen, Dakkapel en Aanbouw / Uitbouw**. Elke groep heeft hieronder een eigen checklist en status. Rond een stap af of leg vast waarom die voor deze groep niet van toepassing is. Zet een groep niet op ‘afgerond’ zolang een controle, besluit of afgesproken vervolgmeting nog openstaat.
 
-Andere diensten alleen toevoegen als zoekopdrachten en aanvragen een aparte klantvraag laten zien. Gepauzeerde onderdelen blijven ongemoeid.
+**Werkvolgorde:** Bouwtekeningen / Dakkapel eerst. Daarna Bouwtekeningen / Aanbouw / Uitbouw en Bouwtekeningen / Algemeen. Vergunningbegeleiding staat voorlopig op **behouden**; die drie groepen krijgen later ieder hun eigen beoordeling, zonder alvast iets te wijzigen. Gepauzeerde onderdelen blijven ongemoeid.
 
-## Bouwbrief: dakkapeltekeningen
+## 1. Bouwtekeningen
+
+### 1A. Algemeen
+
+**Status:** huidige pagina behouden; beoordeling per onderdeel volgt.  
+**Nu:** [algemene bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html).  
+**Volgende actie:** analyseer algemene tekenopdrachten en de vergunninggerichte tekenvraag afzonderlijk. Houd de algemene bestemming aan tot de cijfers een andere route onderbouwen.
+
+1. [ ] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
+2. [ ] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
+3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
+4. [ ] Irrelevante zoekopdrachten en eventuele uitsluitingen beoordelen; alleen gericht aanpassen.
+5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
+6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
+7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
+8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+
+### 1B. Dakkapel
+
+**Status:** zoekwoorden en nulmeting afgerond; bouwbrief klaar; niets gebouwd of gepubliceerd.  
+**Nu:** dezelfde algemene bouwtekeningenpagina.  
+**Volgende actie:** bouw op de aparte branch één concept voor `/bouwtekening-dakkapel.html`, met bijbehorende menuroute. Alleen na akkoord wordt de actieve advertentie voor **dakkapeltekenwerk** naar de nieuwe pagina omgezet.
+
+1. [x] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
+2. [x] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
+3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
+4. [ ] Irrelevante zoekopdrachten en eventuele uitsluitingen beoordelen; alleen gericht aanpassen.
+5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
+6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
+7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
+8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+
+#### Bouwbrief: dakkapeltekeningen
 
 - Kop: **Bouwtekening voor uw dakkapel laten maken**.
 - Bovenaan in gewone taal: wat de klant ontvangt, de knop *Vraag een offerte voor uw dakkapel aan* en de vanafprijs alleen als **€250 incl. btw** daadwerkelijk geldt voor de omschreven scope. Beschrijf wat inbegrepen is volgens de offerte, bijvoorbeeld gevelaanzichten en een doorsnede. Constructieberekening en vergunningbegeleiding apart benoemen.
@@ -27,17 +52,82 @@ Andere diensten alleen toevoegen als zoekopdrachten en aanvragen een aparte klan
 - Controleer de route op mobiel en desktop in een conceptomgeving: kop, prijs, knop, keuze in het formulier, leesbaarheid en cookiebanner. Geen echt testformulier versturen of productiemeting genereren om de knop te controleren.
 - Laat bestaande pagina’s, websitebrede tracking, campagne-instellingen, budgetten en biedstrategie ongemoeid. Twee exacte doe-het-zelfuitsluitingen zijn een apart Ads-besluit: `[dakkapel zelf maken tekening]` en `[bouwtekening dakkapel zelf maken]`.
 
-## Dienstenmenu: tegelijk met de nieuwe pagina
+#### Dienstenmenu: tegelijk met de nieuwe pagina
 
-- **Bouwtekeningen:** vervang het bestaande menu-item “Dakkapel” door **“Dakkapel laten tekenen”** met als ondertekst “Bouwtekening voor uw dakkapel”. Verwijs naar de nieuwe tekenpagina zodra die bestaat. Voeg geen tweede dakkapelitem toe binnen Bouwtekeningen.
+- **Bouwtekeningen:** vervang het bestaande menu-item “Dakkapel” door **“Dakkapel tekenen”** met als ondertekst “Bouwtekening voor uw dakkapel”. Verwijs naar de nieuwe tekenpagina zodra die bestaat. Voeg geen tweede dakkapelitem toe binnen Bouwtekeningen.
 - **Vergunningen:** voeg **“Dakkapelvergunning”** toe, of maak een al passend item expliciet, met als ondertekst “Hulp bij uw vergunningsaanvraag”. Laat deze route naar de bestaande `/dakkapel.html` gaan.
 - Pas de gedeelde navigatie in `site-header.js` aan, niet losse menu’s per pagina. Controleer het menu op desktop en mobiel, de dienstaantallen, de exacte bestemmingen en eventuele gelijknamige links in de footer. De bestaande offerteknoppen blijven werken.
 - Neem de menuwijziging mee in dezelfde websiteversie als de nieuwe pagina, zodat er geen link naar een niet-bestaande pagina verschijnt. Publiceer of merge niet zonder expliciet akkoord. Dit wijzigt geen bestemmingen in Google Ads; die worden afzonderlijk omgezet na akkoord.
 
-## Nulmeting en evaluatie
+#### Nulmeting en evaluatie
 
 Google Ads, 8 september t/m 6 december 2026: `dakkapel tekening` **4/10**, 70 kliks; `bouwtekening dakkapel` **5/10**, 25 kliks. Bij beide is de ervaring op de landingspagina ondergemiddeld. Samen: 95 kliks en €190,89; hele dakkapelgroep: 101 kliks en €223,31. Netlify bevat twee echte dakkapelaanvragen. Voor de analyse nemen we aan dat die via Ads kwamen, maar de advertentiegroep en het zoekwoord zijn niet vastgesteld; geen kosten per aanvraag voor deze groep rapporteren op basis van die aanname.
 
 Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een eerste controle en rond 4 weken vergelijken als er voldoende nieuwe vertoningen zijn. Volg eerst *Ervaring op landingspagina*, daarnaast kwaliteitsscore, kliks, kosten en echte dakkapelaanvragen. Richting 7/10 als mijlpaal, 10/10 als ambitie, geen garantie. Trek bij weinig data geen conclusies uit een losse score of aanvraag.
 
-Bron: [Google Ads: kwaliteitsscore en landingspagina-ervaring](https://support.google.com/google-ads/answer/13738235?hl=nl).
+
+### 1C. Aanbouw / Uitbouw
+
+**Status:** volgt na de eerste beoordeling van Dakkapel.  
+**Nu:** de algemene bouwtekeningenpagina.  
+**Volgende actie:** beoordeel of de bestaande [Aanbouw / Uitbouw-pagina](https://technischbouwadvies.nl/aanbouw-uitbouw.html) tekenwerk duidelijk kan aanbieden zonder de vergunningroute te verstoren. Zo niet, maak één aparte tekenpagina voor beide termen samen.
+
+1. [ ] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
+2. [ ] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
+3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
+4. [ ] Irrelevante zoekopdrachten en eventuele uitsluitingen beoordelen; alleen gericht aanpassen.
+5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
+6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
+7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
+8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+
+## 2. Vergunningbegeleiding
+
+### 2A. Algemeen
+
+**Status:** behouden; geen wijzigingen gepland.  
+**Nu:** [Omgevingsvergunning](https://technischbouwadvies.nl/omgevingsvergunning-aanvragen.html).  
+**Volgende actie bij beoordeling:** controleer of algemene vergunningopdrachten en de pagina duidelijk over begeleiding gaan, niet alleen over tekenwerk.
+
+1. [ ] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
+2. [ ] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
+3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
+4. [ ] Irrelevante zoekopdrachten en eventuele uitsluitingen beoordelen; alleen gericht aanpassen.
+5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
+6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
+7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
+8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+
+### 2B. Dakkapel
+
+**Status:** behouden; de nieuwe tekenpagina vervangt deze bestemming niet.  
+**Nu:** [Dakkapelvergunning](https://technischbouwadvies.nl/dakkapel.html).  
+**Volgende actie bij beoordeling:** bewaak het onderscheid tussen *Dakkapel tekenen* en *Dakkapelvergunning* en controleer de menuroute zodra de tekenpagina wordt gebouwd.
+
+1. [ ] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
+2. [ ] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
+3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
+4. [ ] Irrelevante zoekopdrachten en eventuele uitsluitingen beoordelen; alleen gericht aanpassen.
+5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
+6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
+7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
+8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+
+### 2C. Aanbouw / Uitbouw
+
+**Status:** behouden zolang de vergunningroute goed aansluit.  
+**Nu:** de bestaande [Aanbouw / Uitbouw-pagina](https://technischbouwadvies.nl/aanbouw-uitbouw.html).  
+**Volgende actie bij beoordeling:** beoordeel deze route apart voordat er iets op dezelfde pagina verandert voor Bouwtekeningen / Aanbouw / Uitbouw.
+
+1. [ ] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
+2. [ ] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
+3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
+4. [ ] Irrelevante zoekopdrachten en eventuele uitsluitingen beoordelen; alleen gericht aanpassen.
+5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
+6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
+7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
+8. [ ] Besluit vastleggen, zo nodig concept testen en na afzonderlijk akkoord publiceren. Bij verandering na livegang score en echte aanvragen vergelijken. Bij behouden: kort vastleggen waarom.
+
+## Bron
+
+[Google Ads: kwaliteitsscore en landingspagina-ervaring](https://support.google.com/google-ads/answer/13738235?hl=nl).
