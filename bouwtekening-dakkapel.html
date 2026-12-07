@@ -429,6 +429,7 @@
                 transition: opacity 700ms ease, transform 900ms cubic-bezier(.22, 1, .36, 1), clip-path 1000ms cubic-bezier(.22, 1, .36, 1);
             }
             .dormer-process.has-motion .process-visual { clip-path: inset(0); transition-delay: 80ms; }
+            .dormer-process.has-motion .process-step.enters-without-transition > * { transition: none; }
             .dormer-process.has-motion .process-step:not(.has-entered):not(:focus-within) > * { opacity: 0; }
             .dormer-process.has-motion .process-step:not(.has-entered):not(:focus-within) > .process-copy { transform: translateX(-36px); }
             .dormer-process.has-motion .process-step:not(.has-entered):not(:focus-within) > .process-visual {
@@ -873,13 +874,28 @@
             let tops = [];
             let frame = 0;
             let active = -1;
+            let stacks = false;
+            let observer;
+            let lastScroll = scrollY;
+
+            function reveal(step, instant = false) {
+                if (step.classList.contains('has-entered')) return;
+                if (instant) step.classList.add('enters-without-transition');
+                step.classList.add('has-entered');
+                observer?.unobserve(step);
+            }
 
             function sync() {
                 frame = 0;
+                const jumped = Math.abs(scrollY - lastScroll) > innerHeight / 2;
+                lastScroll = scrollY;
                 let index = 0;
-                const stacks = getComputedStyle(steps[0]).position === 'sticky';
                 for (let i = 1; i < tops.length; i++) {
                     if (stacks ? scrollY + 1 >= destinations[i] : scrollY + innerHeight * .42 >= tops[i]) index = i;
+                }
+                if (jumped && observer) {
+                    steps.filter(step => step.getBoundingClientRect().top < innerHeight && step.getBoundingClientRect().bottom > 0)
+                        .forEach(step => reveal(step, true));
                 }
                 if (active === index) return;
                 active = index;
@@ -890,6 +906,7 @@
             }
 
             function measure() {
+                stacks = getComputedStyle(steps[0]).position === 'sticky';
                 const anchors = steps.map((step) => parseFloat(getComputedStyle(step).top) || 96);
                 section.classList.add('is-measuring');
                 tops = steps.map((step) => scrollY + step.getBoundingClientRect().top);
@@ -909,21 +926,48 @@
                 if (!frame) frame = requestAnimationFrame(sync);
             }, { passive: true });
             window.addEventListener('resize', measure, { passive: true });
-            window.addEventListener('load', measure, { once: true });
-            reduced.addEventListener?.('change', measure);
-            measure();
+            function goToLinkedStep() {
+                const index = steps.findIndex(step => '#' + step.id === location.hash);
+                if (index < 0) return;
+                measure();
+                if (observer) reveal(steps[index], true);
+                window.scrollTo({ top: destinations[index], behavior: 'instant' });
+                sync();
+            }
 
-            if (!reduced.matches && 'IntersectionObserver' in window) {
-                section.classList.add('has-motion');
-                const observer = new IntersectionObserver((entries) => {
+            function configureMotion() {
+                observer?.disconnect();
+                observer = undefined;
+                const animate = !reduced.matches && 'IntersectionObserver' in window;
+                section.classList.toggle('has-motion', animate);
+                if (!animate) return;
+                observer = new IntersectionObserver((entries) => {
                     for (const entry of entries) {
-                        if (!entry.isIntersecting) continue;
-                        entry.target.classList.add('has-entered');
-                        observer.unobserve(entry.target);
+                        if (entry.isIntersecting) reveal(entry.target);
                     }
                 }, { rootMargin: '0px 0px -12% 0px', threshold: .14 });
-                steps.forEach((step) => observer.observe(step));
+                steps.filter(step => !step.classList.contains('has-entered')).forEach(step => observer.observe(step));
             }
+
+            section.addEventListener('focusin', (event) => {
+                const step = event.target.closest('[data-process-step]');
+                if (!step) return;
+                const index = steps.indexOf(step);
+                if (observer) reveal(step, true);
+                if (stacks && index !== active) window.scrollTo({ top: destinations[index], behavior: 'instant' });
+            });
+            window.addEventListener('hashchange', goToLinkedStep);
+            window.addEventListener('load', () => {
+                measure();
+                requestAnimationFrame(goToLinkedStep);
+            }, { once: true });
+            reduced.addEventListener?.('change', () => {
+                configureMotion();
+                measure();
+            });
+            if ('ResizeObserver' in window) new ResizeObserver(measure).observe(section);
+            configureMotion();
+            measure();
         })();
     </script>
 </body>

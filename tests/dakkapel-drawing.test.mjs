@@ -70,3 +70,12 @@ test('the desktop stack uses equal rows and changes progress at the sticky ancho
     assert.match(html, /clip-path: inset\(0 0 0 100%\)/);
     assert.match(html, /translateY\(24px\)/);
 });
+
+test('deep links, focus and live motion preferences share the same step positions', async () => {
+    const html = await page();
+    assert.match(html, /function goToLinkedStep\(\)[\s\S]*?destinations\[index\]/);
+    assert.match(html, /addEventListener\('hashchange', goToLinkedStep\)/);
+    assert.match(html, /addEventListener\('focusin',[\s\S]*?destinations\[index\]/);
+    assert.match(html, /reduced\.addEventListener\?\.\('change',[\s\S]*?configureMotion\(\)/);
+    assert.match(html, /enters-without-transition[\s\S]*?transition: none/);
+});
