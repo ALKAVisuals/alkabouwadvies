@@ -42,9 +42,9 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 
 ### 1B. Dakkapel
 
-**Status:** zoekwoorden en nulmeting afgerond; bouwbrief klaar; niets gebouwd of gepubliceerd.  
+**Status:** zoekwoorden en nulmeting afgerond; conceptpagina en dienstenmenu gebouwd op deze branch. De lokale build en 69 geautomatiseerde controles zijn geslaagd. Er is niets gepubliceerd.
 **Nu:** dezelfde algemene bouwtekeningenpagina.  
-**Volgende actie:** bouw op de aparte branch één concept voor `/bouwtekening-dakkapel.html`, met bijbehorende menuroute. Niet los publiceren. Pas na de gezamenlijke website-uitrol van Bouwtekeningen en afzonderlijk akkoord wordt de actieve advertentie voor **dakkapeltekenwerk** naar de nieuwe pagina omgezet.
+**Volgende actie:** beoordeel de conceptpagina en het dienstenmenu in preview, bevestig wanneer de geadverteerde vanafprijs van €250 incl. btw van toepassing is, en rond daarna 1C en 1A af op deze branch. De conceptpagina noemt voorlopig alleen een prijsopgave vooraf; controleer de prijsmatch met de bestaande advertentie vóór uitrol. Niet los publiceren. Pas na de gezamenlijke website-uitrol van Bouwtekeningen en afzonderlijk akkoord wordt de actieve advertentie voor **dakkapeltekenwerk** naar de nieuwe pagina omgezet.
 
 1. [x] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
 2. [x] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.

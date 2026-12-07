@@ -1,0 +1,30 @@
+import { readFile } from 'node:fs/promises';
+import { strict as assert } from 'node:assert';
+import { test } from 'node:test';
+
+const page = () => readFile(new URL('../_site/bouwtekening-dakkapel.html', import.meta.url), 'utf8');
+test('the drawing landing page uses its own URL and keeps the original Netlify lead route', async () => {
+    const html = await page();
+    assert.match(html, /rel="canonical" href="https:\/\/technischbouwadvies\.nl\/bouwtekening-dakkapel\.html"/);
+    assert.match(html, /name="form-name" value="offerteaanvraag"/);
+    assert.match(html, /name="bron" value="bouwtekening-dakkapel-landingspagina"/);
+    assert.match(html, /<option value="dakkapel" selected>Dakkapel<\/option>/);
+    assert.match(html, /landing-hero[\s\S]*?class="gold-button" href="#aanvraag"/);
+    assert.match(html, /await fetch\('\/', \{ method: 'POST'[\s\S]*?if \(!response\.ok\)[\s\S]*?tbaTrackLead\('offerteaanvraag'\)/);
+    assert.doesNotMatch(html, /<form[^>]*data-netlify=/);
+});
+test('existing and new elevations precede the workflow and quote form', async () => {
+    const html = await page();
+    for (const id of ['example-title', 'steps-title', 'form-title']) assert.match(html, new RegExp(`id="${id}"`));
+    assert.match(html, /id="example-title"[\s\S]*?id="bestaand-svg-title"[\s\S]*?id="nieuw-svg-title"[\s\S]*?id="steps-title"[\s\S]*?id="form-title"/);
+    assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1);
+    assert.doesNotMatch(html, /Wietse|Kruisstraat|€250/);
+});
+test('shared navigation separates drawings from permits for desktop and mobile', async () => {
+    const js = await readFile(new URL('../_site/site-header.js', import.meta.url), 'utf8');
+    assert.match(js, /label: 'Bouwtekeningen'[\s\S]*?\['bouwtekening-dakkapel\.html', 'Dakkapel tekenen'/);
+    assert.match(js, /label: 'Vergunningen'[\s\S]*?\['dakkapel\.html', 'Dakkapelvergunning'/);
+    assert.match(js, /function prepareMobileServicesMenu\(\)[\s\S]*?desktopServiceGroups\.forEach/);
+    const permits = await readFile(new URL('../_site/dakkapel.html', import.meta.url), 'utf8');
+    assert.match(permits, /<h1[^>]*>Hulp nodig bij uw dakkapelvergunning\?<\/h1>/);
+});

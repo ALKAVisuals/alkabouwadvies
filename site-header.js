@@ -42,6 +42,7 @@
         'bijgebouw.html',
         'bouwkundig-advies.html',
         'bouwtekening-laten-maken.html',
+        'bouwtekening-dakkapel.html',
         'bouwtekening-digitaliseren.html',
         '3d-visualisaties-vloerplannen.html',
         'carport-vergunning.html',
@@ -75,7 +76,7 @@
             description: 'Ontwerp en tekenwerk voor verbouwing en uitbreiding.',
             services: [
                 ['bouwtekening-laten-maken.html', 'Bouwtekeningen laten maken', 'Professionele tekeningen voor uw bouwplan'],
-                ['dakkapel.html', 'Dakkapel', 'Meer licht en ruimte op zolder'],
+                ['bouwtekening-dakkapel.html', 'Dakkapel tekenen', 'Bouwtekening voor uw dakkapel'],
                 ['aanbouw-uitbouw.html', 'Aanbouw & uitbouw', 'Vergroot uw woonoppervlak zorgvuldig'],
                 ['dakopbouw-vergunningen.html', 'Dakopbouw', 'Een complete extra verdieping'],
                 ['bijgebouw.html', 'Bijgebouw', 'Schuur, garage of tuinkamer'],
@@ -97,6 +98,7 @@
             description: 'Van vergunningcheck tot complete aanvraag bij de gemeente.',
             services: [
                 ['omgevingsvergunning-aanvragen.html', 'Omgevingsvergunning', 'Aanvraag en gemeentecontact binnen afgesproken scope'],
+                ['dakkapel.html', 'Dakkapelvergunning', 'Hulp bij uw vergunningsaanvraag'],
                 ['kozijnen-vervangen-vergunning.html', 'Kozijnen vervangen', 'Duidelijkheid over regels en aanvraag'],
                 ['carport-vergunning.html', 'Carport', 'Snel weten wat er op uw perceel kan']
             ]
@@ -365,7 +367,7 @@
             });
             return;
         }
-        if (filename === 'contact.html' || filename === 'constructieberekening.html' || cityPages.has(filename)) return;
+        if (filename === 'contact.html' || filename === 'constructieberekening.html' || filename === 'bouwtekening-dakkapel.html' || cityPages.has(filename)) return;
 
         const contactHref = window.location.pathname.includes('/blog/') ? '../contact.html' : 'contact.html';
         header.querySelectorAll('.tba-nav-cta, .tba-mobile-cta').forEach((link) => {
