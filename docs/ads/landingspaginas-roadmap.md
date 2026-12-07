@@ -66,12 +66,11 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 
 #### Werkwijze: stijlreferentie voor het concept
 
-**Behoud de huidige TBA-stijl.** Hergebruik de bestaande typografie, zwart-gouden kleuren, knoppen, genummerde stapkaarten, afstanden en mobiele opmaak van de [bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html). [ALKA’s werkwijze](https://alka-visuals-website.autumn-feather-6614.workers.dev/diensten/) is alleen inspiratie voor de opbouw in vier stappen: neem geen componenten, beelden, animaties of andere vormgeving over.
+**Behoud de huidige TBA-stijl.** Hergebruik de bestaande typografie, zwart-gouden kleuren, knoppen, genummerde stapkaarten, afstanden en mobiele opmaak van de [bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html). [ALKA’s werkwijze](https://alka-visuals-website.autumn-feather-6614.workers.dev/diensten/) is alleen inspiratie voor korte, genummerde stappen: neem geen componenten, beelden, animaties of andere vormgeving over. Het aantal stappen is niet vast. Gebruik de kortste volgorde die het proces duidelijk maakt; drie stappen past bij de bestaande TBA-opmaak.
 
-1. **Intake** — de klant deelt foto’s, gewenste maten en wat aan bestaande tekeningen beschikbaar is.
-2. **Offerte** — TBA spreekt vooraf af welk tekenwerk nodig is, wat het kost en wat eventueel apart wordt aangeboden.
-3. **Uitwerking** — TBA tekent de bestaande en nieuwe situatie. Een controlemoment of revisie alleen aanbieden als dat in de offerte staat.
-4. **Oplevering** — de klant ontvangt de afgesproken tekeningen als PDF. Vergunningbegeleiding blijft een aparte dienst.
+1. **Aanvraag** — de klant deelt foto’s, gewenste maten en beschikbare tekeningen.
+2. **Offerte** — TBA spreekt vooraf af welk tekenwerk nodig is, wat het kost en welke diensten apart worden aangeboden.
+3. **Uitwerking en oplevering** — TBA tekent de bestaande en nieuwe situatie en levert de afgesproken tekeningen als PDF. Een controlemoment of revisie alleen aanbieden als dat in de offerte staat.
 
 **Vaste paginavolgorde:** aanbod → tekenvoorbeeld bestaand/nieuw → werkwijze → offerteformulier. De werkwijze staat dus direct vóór het formulier. De aparte offerteknop bovenaan springt rechtstreeks naar het bestaande formulier met **Dakkapel** voorgeselecteerd; de bezoeker hoeft het stappenplan niet eerst te doorlopen.
 
