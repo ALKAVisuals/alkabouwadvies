@@ -231,6 +231,8 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 - Verschillende prijs- en pakketinhoud; geen conclusie over wie goedkoper, sneller of winstgevender is. De TBA-belofte is **vanaf €250 incl. btw voor een plattegrond, gevelaanzichten en een dwarsdoorsnede bij eenvoudig tekenwerk**. Constructie en vergunningbegeleiding apart. Geen levertijdbelofte kopiëren en niet op concurrentnamen bieden.
 - Dit zijn aanbieders van vergelijkbaar werk. Geen conclusie over werkelijke Ads-overlap voor 1C op basis van het Dakkapel-rapport. Voor definitieve bevestiging: [Veilinginzichten](https://support.google.com/google-ads/answer/2579754?hl=nl) van **Bouwtekeningen | Search | NL → Aanbouw / Uitbouw**, 9 september t/m 7 december 2026. Als het verkeer onder de minimumdrempel ligt, probeer een langere periode en label de periode. Niets gewijzigd in Google Ads.
 
+- Voorlopige export van 1 t/m 7 december 2026: 21 andere domeinen. Hoogste overlap: SK Tekenwerk 44,19%, De Online Constructeur 34,88%, De Prefabriek 25,58%, CREW-A 20,93%, Bouwtekeningmaken.nl 16,28%. De CSV vermeldt geen advertentiegroep en de eigen rij (28,86% vertoningsaandeel) komt niet exact overeen met de gekoppelde cijfers voor deze groep over dezelfde week. Gebruik dit daarom als voorlopige aanwijzing, niet als geverifieerde nulmeting voor 1C. Gevraagde vervolgstap: screenshot met groepsfilter en 90-daagse datumselectie zichtbaar.
+
 ## 2. Vergunningbegeleiding
 
 ### 2A. Algemeen
