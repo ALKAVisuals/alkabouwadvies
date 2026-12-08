@@ -95,3 +95,14 @@ test('the workflow connects contractor input to the technical drawing without a 
     assert.match(html, /technische bouwtekening van de bestaande en de nieuwe situatie[\s\S]*?stemmen we die eerst met u af/);
     assert.match(html, /Technische bouwtekening<\/p>[\s\S]*?Bestaande en nieuwe situatie · PDF/);
 });
+
+test('the example shows a new dormer rather than widening an existing one', async () => {
+    const html = await page();
+    const before = html.match(/<title id="bestaand-svg-title"[\s\S]*?<\/svg>/)?.[0];
+    const after = html.match(/<title id="nieuw-svg-title"[\s\S]*?<\/svg>/)?.[0];
+    assert.match(before, /schuin dak zonder dakkapel/);
+    assert.doesNotMatch(before, /M168 116V72/);
+    assert.match(after, /toegevoegde dakkapel[\s\S]*?M129 116V72/);
+    assert.match(html, /d="M209 46h57v13h-57z/);
+    assert.doesNotMatch(html, /d="M54 46h37v13H54z/);
+});
