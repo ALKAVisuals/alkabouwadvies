@@ -127,3 +127,13 @@ test('quote and output each show a labeled document without prices or client dat
     assert.match(pair, /<figcaption>Bestaand<\/figcaption>[\s\S]*?<figcaption>Nieuw<\/figcaption>/);
     assert.equal((pair.match(/M41 49V30h68v19z/g) || []).length, 1);
 });
+
+test('the full ad landing page offers the drawing preview and answers cost and scope questions', async () => {
+    const html = await page();
+    assert.match(html, /Bouwtekening voor uw dakkapel laten maken/);
+    assert.match(html, /class="hero-example-link" href="#example-title"/);
+    assert.match(html, /id="price-title"[\s\S]*?id="example-title"[\s\S]*?id="steps-title"[\s\S]*?id="aanvraag"[\s\S]*?id="dormer-faq-title"/);
+    assert.match(html, /Wat kost een bouwtekening voor een dakkapel\?/);
+    assert.match(html, /Kan ik aanvragen zonder bestaande tekeningen\?/);
+    assert.match(html, /Is vergunningbegeleiding inbegrepen\?/);
+});
