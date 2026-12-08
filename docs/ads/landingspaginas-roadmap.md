@@ -52,7 +52,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 4. [x] Irrelevante zoekopdrachten beoordeeld; twee exacte uitsluitingen toegevoegd en gecontroleerd.
 5. [x] Positie en vertoningsaandeel gecontroleerd. Biedingen en budget behouden.
 6. [x] Google-aanbevelingen voor Bouwtekeningen beoordeeld voor Dakkapel; niets toegepast.
-7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
+7. [x] Openbare concurrentenvergelijking afgerond. Werkelijke veilingoverlap nog te verifiëren in Google Ads.
 8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
 #### Bouwbrief: dakkapeltekeningen
@@ -120,6 +120,18 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 
 - In het live Netlify-project `bouwadvies` is het bestaande formulier `offerteaanvraag` actief. Het formulier voor de nieuwe dakkapelpagina hergebruikt dit. Eén verborgen veld heette op de testbranch `diensten[]`, terwijl het geregistreerde Netlify-veld `diensten` heet. De dakkapelpagina gebruikt nu `diensten=bouwtekening`; alle verzonden velden zijn statisch naast de geregistreerde velden gelegd.
 - Geen publicatie, Netlify-instellingen of testaanvraag. Controle na livegang: één gemarkeerde aanvraag, ontvangst met bron en dienst in Netlify controleren, en afzonderlijk nagaan of de websiteconversie bij geschikte toestemming wordt geregistreerd. De bestaande Ads-actie `GA4 - Offerteformulier verzonden` is niet hetzelfde als `Leadformulier - Verzenden` voor Googles eigen advertentieformulier. Geen actief Google-leadformulier op campagne of account aangetroffen; niets ingeschakeld of gekoppeld.
+
+#### Stap 7: concurrentenvergelijking Dakkapel (8 december 2026)
+
+| Aanbieder | Openbare aanbieding | Relevantie voor TBA |
+| --- | --- | --- |
+| [SK Tekenwerk](https://sktekenwerk.nl/verbouwen/dakkapel/) | Vanaf €275 incl. btw, 5–7 werkdagen; pakketten voor tekenwerk, constructie en aanvraag | Direct vergelijkbaar zoekdoel, maar de inbegrepen stukken kunnen verschillen |
+| [Tekening-Dakkapel.nl, partner van Bewust Bouwadvies](https://tekening-dakkapel.nl/) | Adverteert op de eigen site met vanaf €250 en levering binnen 3 werkdagen | Niet claimen de snelste of goedkoopste te zijn |
+| [AK Bouwadvies](https://akbouwadvies.nl/diensten/bouwkundig-tekenwerk/dakkapel-tekening) | Vanaf circa €300 voor standaardwerk; meestal binnen 5 werkdagen; compleet tekenpakket aangeboden | Vijf werkdagen is nuttig, maar niet uniek |
+| [Tekenburo Vreeker](https://www.tekenburovreeker.nl/bouwtekening-dakkapel) | Vanaf €450 incl. btw voor tekenwerk; ook het vergunningstraject als afzonderlijke mogelijkheid | Prijzen niet rechtstreeks vergelijken zonder pakketinhoud |
+
+- Dit zijn bevestigde **aanbieders van vergelijkbaar werk**, geen bevestigde adverteerders in dezelfde veilingen. Openbare pagina’s zeggen niets over hun klikprijzen, budget of aanvragen. Voor werkelijk overlap: [Veilinginzichten](https://support.google.com/google-ads/answer/2579754?hl=nl) van de advertentiegroep **bouwtekening / dakkapel**, 9 september t/m 7 december 2026. Beschikbaarheid hangt af van Google's minimumactiviteit. Het rapport was niet beschikbaar via de gebruikte koppeling.
+- Besluit voor TBA: bied aan dat klanten bestaande stukken, schets of aannemerstekening meesturen en dat vooraf duidelijk is welk tekenwerk nog nodig is. Gebruik **vanaf €250 incl. btw** en **gebruikelijk 5 werkdagen** als ondersteunende beloften, geen prijs- of snelheidsclaim, geen garantie op goedkeuring. Laat het tekenvoorbeeld op de pagina als bewijs van werk, niet als lokmiddel. Geen biedingen op concurrentnamen, geen Google Ads- of websitewijziging.
 
 ### 1C. Aanbouw / Uitbouw
 
