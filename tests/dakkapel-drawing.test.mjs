@@ -18,7 +18,7 @@ test('existing and new elevations precede the workflow and quote form', async ()
     for (const id of ['example-title', 'steps-title', 'form-title']) assert.match(html, new RegExp(`id="${id}"`));
     assert.match(html, /id="example-title"[\s\S]*?id="bestaand-svg-title"[\s\S]*?id="nieuw-svg-title"[\s\S]*?id="steps-title"[\s\S]*?id="form-title"/);
     assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1);
-    assert.doesNotMatch(html, /Wietse|Kruisstraat|€250/);
+    assert.doesNotMatch(html, /Wietse|Kruisstraat/);
 });
 test('shared navigation separates drawings from permits for desktop and mobile', async () => {
     const js = await readFile(new URL('../_site/site-header.js', import.meta.url), 'utf8');
@@ -180,4 +180,13 @@ test('review transitions fade only the content and respect reduced motion', asyn
     assert.match(html, /is-review-new > \* \{ animation: dormer-review-in/);
     assert.match(html, /transform: translateY\(9px\)/);
     assert.match(html, /if \(motion.matches\) \{\s*replaceContent\(\);/);
+});
+
+test('the preview aligns the starting price and separates permit drawings from filing', async () => {
+    const html = await page();
+    assert.match(html, /class="hero-price">Vanaf €250 incl\. btw/);
+    assert.match(html, /id="price-title"[\s\S]*?class="price-amount">Vanaf €250 incl\. btw[\s\S]*?uiteindelijke prijs hangt af/);
+    assert.match(html, /id="permit-drawing-title">Tekening nodig voor uw vergunningsaanvraag\?[\s\S]*?href="dakkapel\.html"[\s\S]*?is een aparte dienst/);
+    const flow = html.match(/id="steps-title"[\s\S]*?<\/section>/)?.[0];
+    assert.doesNotMatch(flow, /€250|[0-9]+ (?:mm|cm|m)\b/);
 });

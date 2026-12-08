@@ -64,6 +64,11 @@
         .hero-copy { position: relative; z-index: 1; }
         .landing-hero .subtitle { margin: 0 0 20px; color: rgba(255,255,255,.78); font-size: clamp(1.05rem, 2vw, 1.35rem); }
         .hero-price { margin: 0 0 24px; color: var(--gold-light); font-size: 1.04rem; font-weight: 700; }
+        .hero-price span { display: block; margin-top: 5px; color: #e5dfd1; font-size: .86rem; font-weight: 500; }
+        .price-summary .price-amount { margin: 0 0 5px; color: var(--gold-light); font-weight: 750; font-size: clamp(1.25rem, 2.4vw, 1.8rem); line-height: 1.2; }
+        .price-permit-note { grid-column: 1 / -1; padding: 14px 16px; border-left: 2px solid var(--gold); background: var(--paper); }
+        .price-permit-note p { margin: 4px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.53; }
+        .price-permit-note a { color: var(--gold-dark); text-underline-offset: 3px; }
         .hero-example-link { display: block; width: fit-content; margin-top: 14px; color: var(--gold-light); font-size: .92rem; font-weight: 680; text-underline-offset: 4px; }
         .dormer-reviews { padding: clamp(42px, 6vw, 76px) 0; background: var(--white); }
         .dormer-reviews h2 { margin: 0 0 10px; }
@@ -572,7 +577,7 @@
                     <p class="eyebrow">Technisch Bouwadvies · Bouwtekeningen</p>
                     <h1 id="hero-title">Bouwtekening voor uw dakkapel laten maken</h1>
                     <p class="subtitle">Plaatst of vergroot u een dakkapel? Wij tekenen de bestaande en nieuwe situatie, bijvoorbeeld voor uw aannemer of als onderdeel van een vergunningsaanvraag.</p>
-                    <p class="hero-price">U ontvangt vooraf een vrijblijvende prijsopgave.</p>
+                    <p class="hero-price">Vanaf €250 incl. btw <span>· Prijs en inhoud vooraf in uw offerte</span></p>
                     <a class="gold-button" href="#aanvraag">Vraag vrijblijvend een offerte aan</a>
                     <a class="hero-example-link" href="#example-title">Bekijk het tekenvoorbeeld <span aria-hidden="true">↓</span></a>
                 </div>
@@ -587,15 +592,18 @@
             <div class="page-shell">
                 <div class="price-card">
                     <div class="price-summary">
-                        <p class="eyebrow">Onze dienstverlening</p>
-                        <h2 id="price-title">Wat krijgt u bij uw dakkapeltekening?</h2>
-                        <p>We stemmen het tekenpakket af op uw woning en op waarvoor u de tekeningen wilt gebruiken.</p>
-                        <p>De offerte vermeldt vooraf de prijs en de inhoud van uw tekenpakket.</p>
+                        <p class="eyebrow">Prijs en inhoud</p>
+                        <h2 id="price-title">Wat kost een dakkapeltekening?</h2>
+                        <p class="price-amount">Vanaf €250 incl. btw</p>
+                        <p>De uiteindelijke prijs hangt af van uw plan en de tekeningen die u nodig heeft. In uw vrijblijvende offerte ziet u vooraf de prijs inclusief btw en welke tekeningen zijn inbegrepen.</p>
                     </div>
                     <div class="price-details">
                         <div><h3>Wat zit erin?</h3><ul class="check-list"><li>Bouwkundig tekenadvies.</li><li>Gevelaanzichten van de bestaande en nieuwe situatie.</li><li>De afgesproken tekeningen als PDF, met plattegronden of doorsneden als die bij de opdracht horen.</li></ul></div>
                         <div><h3>Niet inbegrepen</h3><ul class="exclude-list"><li>Vergunningsaanvraag en gemeentecontact.</li><li>Constructieberekening.</li><li>Aanvullende tekenaanpassingen buiten de opdracht.</li><li>Leges en archiefkosten.</li></ul></div>
-                        <p class="price-footnote">Wilt u ook hulp met de aanvraag? Bekijk onze <a href="dakkapel.html">dakkapelvergunningbegeleiding</a>.</p>
+                        <div class="price-permit-note">
+                            <h3 id="permit-drawing-title">Tekening nodig voor uw vergunningsaanvraag?</h3>
+                            <p>Geef bij uw aanvraag aan waarvoor u de tekening nodig heeft. We stemmen de tekeningen af op het doel en zetten in de offerte welke stukken we maken. Wilt u ook hulp bij het indienen? <a href="dakkapel.html">Vergunningbegeleiding</a> is een aparte dienst.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -878,7 +886,7 @@
                 <div class="dormer-faq-list">
                     <details>
                         <summary>Wat kost een bouwtekening voor een dakkapel?</summary>
-                        <p>De prijs hangt af van uw plan en de tekeningen die u nodig heeft. U krijgt vooraf een vrijblijvende offerte waarin staat wat we tekenen en wat het kost.</p>
+                        <p>De vanafprijs is €250 inclusief btw. De uiteindelijke prijs hangt af van uw plan en de benodigde tekeningen. U krijgt eerst een vrijblijvende offerte.</p>
                     </details>
                     <details>
                         <summary>Kan ik aanvragen zonder bestaande tekeningen?</summary>
