@@ -542,9 +542,7 @@
         .uitbouw-step-sheet svg { display: block; width: 100%; height: auto; }
         .process-visual--uitbouw { display: grid; place-items: center; padding: clamp(24px, 6vw, 60px); background: #dfd6c3; }
         .uitbouw-step-sheet ul { padding-left: 1.2em; margin: 15px 0 0; }
-        .dormer-reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; }
         .drawing-figure figcaption span { display: block; margin-top: 3px; }
-        @media (max-width: 700px) { .dormer-reviews-grid { grid-template-columns: minmax(0, 1fr); } .dormer-reviews .dormer-review { min-height: 0; } }
         </style>
     <script type="application/ld+json">
     {
@@ -630,7 +628,61 @@
 </figure></div></li>
           </ol></div>
         </div></section>
-<section class="dormer-reviews" aria-labelledby="uitbouw-reviews-title"><div class="page-shell"><p class="eyebrow">Klantervaringen</p><h2 id="uitbouw-reviews-title">Wat klanten zeggen over ons tekenwerk</h2><div class="dormer-reviews-grid"><figure class="dormer-review"><p class="dormer-review-kind">Uitbouw · Google-reviewfragment</p><div class="dormer-review-stars" aria-label="5 van de 5 sterren">★★★★★</div><blockquote><p>“Fijn geholpen met de bouwtekeningen voor onze uitbouw. De communicatie was duidelijk en we kregen snel antwoord op onze vragen.”</p></blockquote><figcaption>Eren G.</figcaption></figure><figure class="dormer-review"><p class="dormer-review-kind">Aanbouw · Google-reviewfragment</p><div class="dormer-review-stars" aria-label="5 van de 5 sterren">★★★★★</div><blockquote><p>“Onze schetsen zijn netjes uitgewerkt tot professionele tekeningen die er overzichtelijk en verzorgd uitzien.”</p></blockquote><figcaption>Merno R.</figcaption></figure></div><a class="dormer-reviews-source" href="https://www.google.com/maps/place/Technisch+Bouwadvies/@51.7696007,5.8580223,16.32z/data=!4m8!3m7!1s0x47c70f775769c3a5:0x1956c077fa87201f!8m2!3d51.7690666!4d5.8597112!9m1!1b1!16s%2Fg%2F11ntdwt9gy?entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Bekijk alle reviews op Google</a></div></section>
+<section class="dormer-reviews" aria-labelledby="dormer-reviews-title">
+            <div class="page-shell">
+                <p class="eyebrow">Klantervaringen</p>
+                <h2 id="dormer-reviews-title">Wat klanten zeggen over ons tekenwerk</h2>
+                <p class="section-copy">Een selectie van Google-reviews over aanbouw, uitbouw en ander bouwkundig teken- en advieswerk.</p>
+                <div class="dormer-reviews-grid" id="dormer-review-cards">
+                    <figure class="dormer-review">
+                        <p class="dormer-review-kind">Uitbouw · bouwtekeningen</p>
+                        <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                        <blockquote><p>“Fijn geholpen met de bouwtekeningen voor onze uitbouw. De communicatie was duidelijk en we kregen snel antwoord op onze vragen.”</p></blockquote>
+                        <figcaption>Eren G. <span>· Google-review, fragment</span></figcaption>
+                    </figure>
+                    <figure class="dormer-review">
+                        <p class="dormer-review-kind">Aanbouw · schets naar bouwtekening</p>
+                        <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                        <blockquote><p>“Onze schetsen zijn netjes uitgewerkt tot professionele tekeningen die er overzichtelijk en verzorgd uitzien.”</p></blockquote>
+                        <figcaption>Merno R. <span>· Google-review, fragment</span></figcaption>
+                    </figure>
+                    <figure class="dormer-review">
+                        <p class="dormer-review-kind">Verbouwing · tekeningen en constructie</p>
+                        <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                        <blockquote><p>“Ze hebben meegedacht over de verbouwing, de tekeningen en de constructie.”</p></blockquote>
+                        <figcaption>H D. <span>· Google-review, fragment</span></figcaption>
+                    </figure>
+                </div>
+                <div class="dormer-review-tools" data-dormer-review-tools hidden>
+                    <button class="dormer-review-button" type="button" aria-controls="dormer-review-cards" data-dormer-review-toggle>Automatisch wisselen pauzeren</button>
+                    <button class="dormer-review-button" type="button" aria-controls="dormer-review-cards" data-dormer-review-next>Volgende review</button>
+                    <span class="dormer-review-status" role="status" data-dormer-review-status></span>
+                </div>
+                <a class="dormer-reviews-source" href="https://www.google.com/maps/place/Technisch+Bouwadvies/@51.7696007,5.8580223,16.32z/data=!4m8!3m7!1s0x47c70f775769c3a5:0x1956c077fa87201f!8m2!3d51.7690666!4d5.8597112!9m1!1b1!16s%2Fg%2F11ntdwt9gy?entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Bekijk alle reviews op Google</a>
+            </div>
+        </section>
+
+        <template id="dormer-review-extra">
+                    <figure class="dormer-review">
+                        <p class="dormer-review-kind">Bouwtekeningen · vergunningbegeleiding</p>
+                        <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                        <blockquote><p>“De bouwtekeningen en vergunningbegeleiding waren duidelijk en professioneel geregeld.”</p></blockquote>
+                        <figcaption>Buse Ç. <span>· Google-review, fragment</span></figcaption>
+                    </figure>
+                    <figure class="dormer-review">
+                        <p class="dormer-review-kind">Inmeten · bouwtekening</p>
+                        <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                        <blockquote><p>“Professionaliteit staat hier hoog in het vaandel, wat terug te zien is aan de geleverde bouwtekening.”</p></blockquote>
+                        <figcaption>Han V. <span>· Google-review, fragment</span></figcaption>
+                    </figure>
+                    <figure class="dormer-review">
+                        <p class="dormer-review-kind">Bouwkundig advies</p>
+                        <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                        <blockquote><p>“Er werd goed meegedacht, alles werd duidelijk uitgelegd en er was veel aandacht voor onze wensen.”</p></blockquote>
+                        <figcaption>Aygul I. <span>· Google-review, fragment</span></figcaption>
+                    </figure>
+        </template>
+
         <section class="form-section" id="aanvraag" aria-labelledby="form-title">
             <div class="page-shell">
                 <div class="form-panel">
@@ -972,6 +1024,98 @@
             if ('ResizeObserver' in window) new ResizeObserver(measure).observe(section);
             configureMotion();
             measure();
+        })();
+    </script>
+<script>
+        (() => {
+            const section = document.querySelector('.dormer-reviews');
+            const grid = document.getElementById('dormer-review-cards');
+            const extra = document.getElementById('dormer-review-extra');
+            if (!section || !grid || !extra) return;
+
+            const controls = section.querySelector('[data-dormer-review-tools]');
+            const toggle = section.querySelector('[data-dormer-review-toggle]');
+            const next = section.querySelector('[data-dormer-review-next]');
+            const status = section.querySelector('[data-dormer-review-status]');
+            const originals = [...grid.children].map(card => card.cloneNode(true));
+            const reviews = [...originals, ...extra.content.children];
+            if (reviews.length <= originals.length) return;
+
+            const motion = matchMedia('(prefers-reduced-motion: reduce)');
+            let paused = motion.matches || !('IntersectionObserver' in window);
+            let visible = false;
+            let hovered = false;
+            let focused = false;
+            let timer;
+            let source = originals.length;
+            let slot = 0;
+            const canAutoplay = 'IntersectionObserver' in window;
+
+            let transitioning = false;
+
+            function render(manual) {
+                if (transitioning) return;
+                const current = grid.children[slot];
+                const card = reviews[source].cloneNode(true);
+
+                function replaceContent() {
+                    current.replaceChildren(...card.children);
+                    current.classList.remove('is-review-leaving');
+                    if (!motion.matches) current.classList.add('is-review-new');
+                    source = (source + 1) % reviews.length;
+                    slot = (slot + 1) % originals.length;
+                    transitioning = false;
+                    if (manual) {
+                        const author = current.querySelector('figcaption').firstChild.textContent.trim();
+                        status.textContent = 'Nieuwe review van ' + author;
+                    }
+                }
+
+                current.classList.remove('is-review-new');
+                if (motion.matches) {
+                    replaceContent();
+                } else {
+                    transitioning = true;
+                    current.classList.add('is-review-leaving');
+                    setTimeout(replaceContent, 160);
+                }
+            }
+
+            function schedule() {
+                clearTimeout(timer);
+                if (paused || !visible || hovered || focused || document.hidden) return;
+                timer = setTimeout(() => {
+                    render(false);
+                    schedule();
+                }, 8000);
+            }
+
+            function updateToggle() {
+                toggle.textContent = paused ? 'Automatisch wisselen starten' : 'Automatisch wisselen pauzeren';
+            }
+
+            controls.hidden = false;
+            toggle.hidden = !canAutoplay;
+            updateToggle();
+            toggle.addEventListener('click', () => {
+                paused = !paused;
+                updateToggle();
+                schedule();
+            });
+            next.addEventListener('click', () => { render(true); schedule(); });
+            section.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
+            section.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovered = false; schedule(); } });
+            section.addEventListener('focusin', () => { focused = true; schedule(); });
+            section.addEventListener('focusout', event => { focused = section.contains(event.relatedTarget); schedule(); });
+            document.addEventListener('visibilitychange', schedule);
+            motion.addEventListener?.('change', () => { if (motion.matches) { paused = true; updateToggle(); schedule(); } });
+            if (canAutoplay) {
+                const observer = new IntersectionObserver(([entry]) => {
+                    visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+                    schedule();
+                }, { threshold: .35 });
+                observer.observe(grid);
+            }
         })();
     </script>
 </body>
