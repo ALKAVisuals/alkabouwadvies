@@ -165,15 +165,15 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 ### 1C. Aanbouw / Uitbouw
 
-**Status:** stappen 1 t/m 4 afgerond. De tekenpagina en [advertentietekst](aanbouw-uitbouw-advertentie-concept.md) gebruiken dezelfde bevestigde vanafprijs voor bouwkundig tekenwerk. Geen algemene levertijd vastgesteld.  
+**Status:** stappen 1 t/m 5 afgerond. De tekenpagina en [advertentietekst](aanbouw-uitbouw-advertentie-concept.md) gebruiken dezelfde bevestigde vanafprijs voor bouwkundig tekenwerk. Geen algemene levertijd vastgesteld.  
 **Nu:** de actieve tekenadvertentie verwijst naar de algemene bouwtekeningenpagina. De aparte vergunningadvertentie gebruikt `/aanbouw-uitbouw.html`.  
-**Volgende actie:** positie en vertoningsaandeel bekijken (stap 5), zonder direct hoger te bieden. Publiceer niet los. Laat de bestaande vergunningpagina en actieve advertenties ongewijzigd.
+**Volgende actie:** Google-aanbevelingen beoordelen (stap 6), niets automatisch toepassen. Publiceer niet los. Laat de bestaande vergunningpagina en actieve advertenties ongewijzigd.
 
 1. [x] Actieve zoekwoorden en zichtbare zoekopdrachten beoordeeld; kandidaten nog niet aangemerkt als bewezen conversiewinnaars.
 2. [x] Kwaliteitsscore en onderdelen uitgelezen; aparte tekenpagina eerst, daarna advertentietekst testen.
 3. [x] Advertentieconcept, prijs, landingspagina en offerteknop in de testversie afgestemd.
 4. [x] Zoekopdrachten beoordeeld; één exacte doe-het-zelfuitsluiting toegevoegd en gecontroleerd.
-5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
+5. [x] Positie en vertoningsaandeel beoordeeld; biedingen en budget behouden.
 6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
 8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
@@ -201,6 +201,16 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 - `[uitbouw tekenen zelf]`: door Karam handmatig toegevoegd en daarna uitgelezen als **actieve exacte uitsluiting**, alleen in **Bouwtekeningen → Aanbouw / Uitbouw**. In de nulmeting: 1 klik, €1,74, geen geregistreerde conversie.
 - `aanbouw tekenen online` blijft staan: 3 klikken, €5,94; kan ook iemand zijn die online een tekenbureau zoekt. Geen brede uitsluiting op fundering, kosten of detail.
 - Geen overige campagne-, advertentie-, budget- of biedwijzigingen.
+
+#### Stap 5: zichtbaarheid en positie (8 december 2026)
+
+| Periode | Vertoningen | Klikken | Kosten | Vertoningsaandeel | Gemist door rang | Tussen topadvertenties als getoond | Eerste topadvertentie als getoond |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 9 sep t/m 7 dec 2026 | 776 | 55 | €113,54 | 31,5% | 52,0% | 81,7% | 20,8% |
+| 8 nov t/m 7 dec 2026 | 347 | 25 | €53,97 | 31,5% | 53,7% | 82,9% | 17,5% |
+
+- Budgetverlies is alleen gerapporteerd voor de gehele campagne Bouwtekeningen: 19,5% over de laatste 30 dagen; geen groepscijfer voor Aanbouw / Uitbouw. Gemist door advertentierang bewijst niet dat het bod of de pagina op zichzelf de oorzaak is.
+- Besluit: niet meer betalen voor een hogere positie zolang de eigen tekenpagina nog niet live is en echte offerteaanvragen onvoldoende betrouwbaar zijn gemeten. Bij uitrol opnieuw meten met aantallen en kosten per echte offerteaanvraag. Geen Google Ads-wijzigingen.
 
 ## 2. Vergunningbegeleiding
 
