@@ -90,8 +90,8 @@ test('the source ALKA step easing and interruptible navigation drive the TBA rai
 
 test('the workflow connects contractor input to the technical drawing without a new requirement', async () => {
     const html = await page();
-    assert.match(html, /Stuur gerust een schetsontwerp, archieftekening of foto mee/);
-    assert.match(html, /Informatie van uw aannemer[\s\S]*?Bijvoorbeeld maten of een voorstel/);
+    assert.match(html, /Stuur gerust een schetsontwerp, archieftekening, foto of een voorstel/);
+    assert.match(html, /Informatie van uw aannemer[\s\S]*?Bijvoorbeeld een voorstel voor de dakkapel/);
     assert.match(html, /technische bouwtekening van de bestaande en de nieuwe situatie[\s\S]*?stemmen we die eerst met u af/);
     assert.match(html, /Technische bouwtekening<\/p>[\s\S]*?Bestaande en nieuwe situatie · PDF/);
 });
@@ -105,4 +105,16 @@ test('the example shows a new dormer rather than widening an existing one', asyn
     assert.match(after, /toegevoegde dakkapel[\s\S]*?M129 116V72/);
     assert.match(html, /d="M209 46h57v13h-57z/);
     assert.doesNotMatch(html, /d="M54 46h37v13H54z/);
+});
+
+test('the three ad-landing steps keep the promise and offer clear without dimensions', async () => {
+    const html = await page();
+    const flow = html.match(/id="steps-title">Van uw plan naar een dakkapeltekening[\s\S]*?<\/section>/)?.[0];
+    assert.ok(flow);
+    assert.match(flow, /vrijblijvende offerte voor uw dakkapeltekening/);
+    assert.match(flow, /welke tekeningen u krijgt, wat het kost/);
+    assert.match(flow, /bestaande en de nieuwe situatie[\s\S]*?tekeningen als PDF/);
+    const copy = [...flow.matchAll(/<article class="step-card[^"]* process-copy">([\s\S]*?)<\/article>/g)];
+    assert.equal(copy.length,3);
+    for (const card of copy) assert.doesNotMatch(card[1],/\bmaten\b|\bafmetingen\b|\d+(?:[.,]\d+)?\s*(?:mm|cm|m)\b/);
 });
