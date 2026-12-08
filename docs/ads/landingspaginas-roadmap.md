@@ -30,6 +30,14 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 - **Betaalde herkomst apart verifiëren:** in Google Ads staat automatisch taggen aan; de bestaande actie **GA4 - Offerteformulier verzonden** importeert GA4-event `generate_lead` (geverifieerd 8 december 2026). Controleer bij publicatie dat doorverwijzingen klik-ID’s behouden. Een rechtstreekse test hoeft niet in Google Ads als betaalde conversie te verschijnen; vergelijk de eerste echte, daarvoor in aanmerking komende Ads-aanvraag afzonderlijk op conversieactie.
 - **Rapportage:** Bouwtekeningen gebruikt accountstandaarddoelen; formulier (website), contactkliks en paginabezoeken tellen mee voor de campagnedoelen. Ook de oudere websiteactie **offerte aanvraag 12659** staat primair. Neem het totaal **Conversies** dus niet als aantal offertes en tel beide offerteacties niet zonder controle bij elkaar op. Bekijk de gemeten formulieren per actie en houd het aantal werkelijke aanvragen apart. Geen conversiedoelen wijzigen als onderdeel van deze releasecontrole.
 
+### Gezamenlijke eindcontrole — 8 december 2026
+
+- Samenvoeging van testbranch `934bacd8` met `main` `5d7ef561` lokaal nagebootst: geen conflicten, 34 pagina’s gebouwd en 89 tests geslaagd. De bestaande vergunningpagina’s, Netlify-instellingen en aparte trackingbranch blijven buiten scope.
+- In Chromium op 1280, 390 en 320 px: alle drie juiste aanbodkop en vanafprijs; headerofferteknop opent het eigen formulier en footerbestemmingen werken. Het Netlify-formulierschema, bron en dienst kloppen voor alle drie; Dakkapel en Aanbouw / Uitbouw zijn vooraf geselecteerd. Geen echte verzending; geen originele klanttekeningen in de release.
+- Alle drie advertentieconcepten gecontroleerd: prijs, dienstgrens, bestemmingen en tekengrenzen. De actieve advertenties wijzen alle drie nog naar de bestaande algemene tekenpagina. Alleen Algemeen houdt die permanente bestemming; de twee specifieke bestemmingen worden pas aangepast na live controle en apart Ads-akkoord.
+- **Besluit:** technisch gereed voor gezamenlijke publicatie; wacht op expliciet akkoord. Zie de vrijgavecontrole hierboven voor de ene gemarkeerde Netlify/GA4-test na livegang en de afzonderlijke controle van betaalde attributie.
+
+
 ## 1. Bouwtekeningen
 
 ### 1A. Algemeen
@@ -37,7 +45,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 **Status:** de bestaande URL blijft; de werkwijze is in vier scrollkaarten op de testbranch uitgewerkt, niet gepubliceerd.  
 **Nu:** [algemene bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html). De inhoud behandelt ontwerp, bouwtekeningen, aparte vergunningbegeleiding en apart afgesproken afstemming met de aannemer. Kaart 1 vergelijkt schematische plattegronden van bestaand en voorkeursontwerp, met vier alternatieven eronder en een vergroting per plattegrond. De voorbeelden illustreren alleen de ontwerpfase. Het openbare technische tekenblad is gelabeld als voorbeeld uit een ander project; originele klantdocumenten zitten niet in de repo. Bestaande offerteflow blijft behouden. Op desktop en mobiel gaan de headerknoppen voor Algemeen, Dakkapel en Aanbouw / Uitbouw naar het eigen offerteformulier. De klikroute is op 1280, 390 en 320 px getest, zonder een formulier te versturen. De drie tekenpagina’s gebruiken hetzelfde header- en footermenu. In de footer staan de algemene bouwtekeningenpagina en afzonderlijke links voor tekenwerk en vergunningen; contactgegevens en juridische links zijn behouden.  
 **Nulmeting (9 sep–7 dec 2026):** 223 klikken, €481,03, één gemeten offerteformulier en vier homepagebezoeken van 60 seconden. ‘Bouwtekening laten maken’ (zinsgroep + exact) kostte €347,07 voor 155 klikken zonder gemeten formulier; score 4/10, landingspagina-ervaring ondergemiddeld.  
-**Volgende actie:** eindcontrole van Algemeen (stap 8) en gezamenlijk de drie tekenpagina’s, advertentieconcepten en bestemmingen nalopen. Geen live wijzigingen.
+**Volgende actie:** wachten op expliciet akkoord voor één gezamenlijke publicatie van Bouwtekeningen. Geen website- of Ads-wijzigingen live.
 
 1. [x] Zoekwoorden en 35 zichtbare zoekopdrachten beoordeeld (71 van 223 klikken). Het ene gemeten formulier kwam via het trefwoord ‘bouwtekening voor vergunning’ als zinsgroep; de exacte zoekopdracht is niet zichtbaar.
 2. [x] Kwaliteitsscore en drie onderdelen gecontroleerd: de algemene hoofdterm heeft een ondergemiddelde landingspagina-ervaring; advertentierelevantie en verwachte CTR zijn gemiddeld.
@@ -46,7 +54,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 5. [x] Positie en vertoningsaandeel gecontroleerd. Biedingen en budget behouden.
 6. [x] Vijf campagneaanbevelingen beoordeeld; niets toegepast.
 7. [x] Veilinginzichten en publieke concurrentiepositie vergeleken. Toeschrijving aan Algemeen volgt uit de aangeleverde context en de vergelijking met de eigen cijfers; de groepsnaam staat niet in de CSV.
-8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
+8. [x] Eindcontrole als concept geslaagd: bestaande URL behouden, openingsblok en advertentietekst sluiten aan; footer en offerteknop getest.
 ### Algemeen — zichtbaarheid en aanbevelingen
 
 | Periode | Vertoningen | Klikken | Kosten | Vertoningsaandeel | Gemist door rang | Topblok bij vertoning | Eerste advertentie bij vertoning |
@@ -77,7 +85,7 @@ SK heeft de grootste overlap en het hoogste vertoningsaandeel in de export; Crew
 
 **Status:** stappen 1–8 afgerond voor Dakkapel als testconcept. Uitgevoerd op de testbranch; de nieuwe pagina is niet gepubliceerd. De twee exacte doe-het-zelfuitsluitingen zijn de enige afgesproken advertentiewijzigingen die al actief zijn.
 **Nu:** de actieve advertentie verwijst naar de algemene bouwtekeningenpagina.  
-**Volgende actie:** wachten op de gezamenlijke website-uitrol voor Bouwtekeningen en akkoord; Dakkapel niet los publiceren. Voor 1C resteert de eindcontrole; 1A is inmiddels gestart.
+**Volgende actie:** wachten op de gezamenlijke website-uitrol voor Bouwtekeningen en akkoord; Dakkapel niet los publiceren. Algemeen en Aanbouw / Uitbouw zijn nu ook als concept eindgecontroleerd.
 
 1. [x] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
 2. [x] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
@@ -198,9 +206,9 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 ### 1C. Aanbouw / Uitbouw
 
-**Status:** stappen 1 t/m 7 afgerond. De tekenpagina en [advertentietekst](aanbouw-uitbouw-advertentie-concept.md) gebruiken dezelfde bevestigde vanafprijs voor bouwkundig tekenwerk. Geen algemene levertijd vastgesteld.  
+**Status:** stappen 1 t/m 8 afgerond als concept. De tekenpagina en [advertentietekst](aanbouw-uitbouw-advertentie-concept.md) gebruiken dezelfde bevestigde vanafprijs voor bouwkundig tekenwerk. Geen algemene levertijd vastgesteld.  
 **Nu:** de actieve tekenadvertentie verwijst naar de algemene bouwtekeningenpagina. De aparte vergunningadvertentie gebruikt `/aanbouw-uitbouw.html`.  
-**Volgende actie:** eindbeoordeling van de testpagina, advertentie en links (stap 8). Publiceer niet los. Laat de bestaande vergunningpagina en actieve advertenties ongewijzigd.
+**Volgende actie:** wachten op expliciet akkoord voor één gezamenlijke publicatie van Bouwtekeningen. Geen website- of Ads-wijzigingen live.
 
 1. [x] Actieve zoekwoorden en zichtbare zoekopdrachten beoordeeld; kandidaten nog niet aangemerkt als bewezen conversiewinnaars.
 2. [x] Kwaliteitsscore en onderdelen uitgelezen; aparte tekenpagina eerst, daarna advertentietekst testen.
@@ -209,7 +217,7 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 5. [x] Positie en vertoningsaandeel beoordeeld; biedingen en budget behouden.
 6. [x] Google-aanbevelingen en sitelinks beoordeeld; niets toegepast.
 7. [x] Openbare concurrentenvergelijking en werkelijke veilingoverlap voor Aanbouw / Uitbouw vastgelegd.
-8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
+8. [x] Eindcontrole als concept geslaagd: prijs en inhoud kloppen met advertentie; eigen offerteformulier, bron, projecttype en dienstenveld geverifieerd zonder versturen.
 
 #### Nulmeting 1C: 9 september t/m 7 december 2026
 
