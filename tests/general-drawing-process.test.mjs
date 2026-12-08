@@ -116,7 +116,7 @@ test('all drawing landing pages use the same local review controls and genuine i
     }
 });
 
-test('the three landing pages use their approved project excerpts without mislabeling the separate example', async () => {
+test('the three landing pages use their approved project excerpts without mixing examples', async () => {
     const read = name => readFile(new URL('../_site/bouwtekening-' + name + '.html', import.meta.url), 'utf8');
     const [general, dormer, extension] = await Promise.all(['laten-maken','dakkapel','aanbouw-uitbouw'].map(read));
     assert.equal((general.match(/<img[^>]+src="[^"]*complete-tekening-presentatie/g) ?? []).length, 1);
@@ -130,7 +130,13 @@ test('the three landing pages use their approved project excerpts without mislab
         assert.ok(image.length < 105000);
         assert.doesNotMatch(image.toString('ascii'), /EXIF|XMP /);
     }
-    assert.match(extension, /complete-tekening-presentatie-768\.webp[\s\S]*Afzonderlijk voorbeeld, niet van de uitbouw hierboven/);
+    const comparison = extension.match(/<div class="dormer-comparison">([\s\S]*?)<\/div>/)?.[1];
+    const intake = extension.match(/<li id="werkwijze-aanvraag"([\s\S]*?)<li id="werkwijze-offerte"/)?.[1];
+    const delivery = extension.match(/<li id="werkwijze-uitwerking"([\s\S]*?)<\/ol>/)?.[1];
+    assert.match(comparison, /keuken-bestaande-plattegrond\.webp[\s\S]*keuken-voorkeursontwerp\.webp/);
+    assert.match(intake, /keuken-bestaande-plattegrond\.webp/);
+    assert.match(delivery, /keuken-voorkeursontwerp\.webp[\s\S]*geen definitief tekenpakket/);
+    assert.doesNotMatch(extension, /complete-tekening-presentatie|Schematisch tekenvoorbeeld/);
     assert.doesNotMatch(extension, /uitbouw-blad-titel/);
 });
 

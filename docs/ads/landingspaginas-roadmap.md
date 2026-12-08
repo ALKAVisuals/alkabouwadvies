@@ -387,3 +387,7 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 **Dakkapel · reviewovergang.** Alleen de inhoud van één vaste kaart vervaagt en komt subtiel van onder terug. De andere kaarten, de volgorde, het automatische interval en de bediening blijven zoals ze waren. Bij minder beweging wordt de inhoud zonder overgang gewisseld.
 
 **Dakkapel · prijs en vergunningstekening (reviewconcept).** De testpagina gebruikt dezelfde vanafprijs als de actieve dakkapeladvertentie: €250 incl. btw. De offerte bepaalt de stukken en totaalprijs; de pagina claimt geen specifiek vast startpakket. Bevestig vóór livegang welk type opdracht echt tegen die vanafprijs geleverd kan worden; zonder bevestiging de prijsclaims niet uitrollen. Onder het pakket staat nu: tekenwerk voor een vergunningsaanvraag is mogelijk, begeleiding of indiening is een aparte dienst. Geen Ads-, tracking- of live wijziging.
+
+### Beeldcorrectie 1C (8 december 2026)
+
+Het praktijkvoorbeeld op Aanbouw & Uitbouw gebruikt dezelfde openbare, geanonimiseerde uitsneden als Algemeen: de archiefplattegrond en het uitbouwvoorstel met open woonkeuken. De vergelijking en stappen 1 en 3 horen bij dezelfde woning. Het voorstel is als ontwerpfase gelabeld, niet als definitief tekenpakket. Er zijn geen klantbestanden toegevoegd.
