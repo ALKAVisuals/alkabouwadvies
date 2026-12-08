@@ -233,6 +233,8 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 - Voorlopige export van 1 t/m 7 december 2026: 21 andere domeinen. Hoogste overlap: SK Tekenwerk 44,19%, De Online Constructeur 34,88%, De Prefabriek 25,58%, CREW-A 20,93%, Bouwtekeningmaken.nl 16,28%. De CSV vermeldt geen advertentiegroep en de eigen rij (28,86% vertoningsaandeel) komt niet exact overeen met de gekoppelde cijfers voor deze groep over dezelfde week. Gebruik dit daarom als voorlopige aanwijzing, niet als geverifieerde nulmeting voor 1C. Gevraagde vervolgstap: screenshot met groepsfilter en 90-daagse datumselectie zichtbaar.
 
+- Tweede veilingexport (Onbeperkt): 16 andere domeinen. Hoogste overlap: SK Tekenwerk 39,07% (vertoningsaandeel 45,91%; hoger dan TBA bij gelijktijdige weergave 55,08%), CREW-A 25,17%, De Online Constructeur 24,34%, Prefabmaat 17,72%, De Prefabriek 15,56%. Eigen rij: 31,44% vertoningsaandeel, 80,13% bovenaan en 20,20% absolute top. Deze cijfers liggen dicht bij die van Aanbouw / Uitbouw in de koppeling, maar de CSV vermeldt zelf geen campagne- of groepsfilter. Datumlabel niet vervangen door de datum van de 90-daagse nulmeting. SK is de meest logische benchmark door zijn hoge overlap in beide exports; geen bodverhoging op basis hiervan.
+
 ## 2. Vergunningbegeleiding
 
 ### 2A. Algemeen
