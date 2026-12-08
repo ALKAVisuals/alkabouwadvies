@@ -25,6 +25,21 @@
 - **Vervolg na akkoord en uitrol:** verifieer de drie canonieke URL’s in Google Search Console en meet ze opnieuw op het openbare domein. Controleer mobiel op grootste-zichtbare-element-laadtijd en beeldgewicht. Houd het tekenwerk en de vergunningservice gescheiden: scherp de titel van de bestaande Aanbouw/Uitbouw-vergunningpagina aan in de tweede uitrol. Breid Lighthouse daarna per belangrijk paginatype uit en prioriteer organische vertoningen, klikken en echte aanvragen boven alleen een hoge testscore.
 
 
+### Gezamenlijke correctie gepubliceerd · 8 december 2026
+
+- De drie bouwtekeningpagina’s zijn samen hersteld op `main` via commit `b33bffc8bdf7b39f0f12c44ed108c1efa785e5ed`; Netlify-publicatie om 16:28 CET. Build met 95 geslaagde tests. Publieke HTML, reviews-script, snelnavigatie, formulierdienstveld en sitemap gecontroleerd. De productiecheck verstuurde geen nieuw formulier; ontvangst van het gecorrigeerde veld in Netlify en werkelijke Ads-attributie zijn nog niet afzonderlijk bevestigd.
+- Search Console-nulmeting: Algemeen geïndexeerd op de eigen URL, laatst bezocht 19 november. Dakkapel en Aanbouw/Uitbouw waren aanvankelijk onbekend bij Google; de sitemap was voor het laatst gelezen op 4 december. Google bevestigde op 8 december rond 16:29 CET dat beide nieuwe URL’s bereikbaar en indexeerbaar zijn. Beide verzoeken kwamen in de prioriteitswachtrij. Een verzoek is geen bevestiging van indexering.
+- Geen wijzigingen in Google Ads, vergunningpagina’s, trackingconfiguratie of klantdocumenten. De vergunninguitrol blijft afzonderlijk.
+
+
+### Herstel van de afgesproken voorbeeldbeelden
+
+- Algemeen gebruikt in de ontwerpkaart de afgesproken archiefplattegrond, het echte voorkeursontwerp en vier onderzochte varianten. De bestaande vergroting blijft werken.
+- Dakkapel toont uitsneden uit de afgesproken eerste projectversie: bestaande dakkapel en het bredere ontwerp, met gelijke uitsnede, zichtbare grondlijn en burenzijde.
+- Aanbouw/Uitbouw gebruikt bij oplevering weer het eerder openbare technische tekenblad als duidelijk gelabeld afzonderlijk voorbeeld, niet als document bij de schematische plattegrond erboven.
+- Alleen plaatsingsbestanden zonder namen, adressen, titelblokken en afbeeldingsmetadata. De bron-PDF’s en privépreviews blijven buiten de publieke bestanden. Geen wijziging aan URL’s, SEO-metadata, formulieren, Ads, tracking of vergunningpagina’s.
+
+
 ## Keuze
 
 Maak één pagina per duidelijke klantvraag, niet per advertentie of zoekwoordvariant. Houd bouwkundig tekenwerk en hulp bij vergunningen herkenbaar gescheiden. Voor de eerste dakkapeltest is een eigen tekenpagina de voorkeursroute: de algemene pagina bedient meerdere actieve groepen en de bestaande dakkapelpagina heeft al verkeer voor vergunningbegeleiding.

@@ -16,7 +16,7 @@ test('the drawing landing page uses its own URL and keeps the original Netlify l
 test('existing and new elevations precede the workflow and quote form', async () => {
     const html = await page();
     for (const id of ['example-title', 'steps-title', 'form-title']) assert.match(html, new RegExp(`id="${id}"`));
-    assert.match(html, /id="example-title"[\s\S]*?id="bestaand-svg-title"[\s\S]*?id="nieuw-svg-title"[\s\S]*?id="steps-title"[\s\S]*?id="form-title"/);
+    assert.match(html, /id="example-title"[\s\S]*?id="gevel-bestaand"[\s\S]*?id="gevel-ontwerp"[\s\S]*?id="steps-title"[\s\S]*?id="form-title"/);
     assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1);
     assert.doesNotMatch(html, /Wietse|Kruisstraat/);
 });
@@ -96,15 +96,13 @@ test('the workflow connects contractor input to the technical drawing without a 
     assert.match(html, /Technische bouwtekening<\/p>[\s\S]*?Hetzelfde gevelaanzicht op dezelfde schaal/);
 });
 
-test('the example shows a new dormer rather than widening an existing one', async () => {
+test('the true project example compares the original dormer with the first widening proposal', async () => {
     const html = await page();
-    const before = html.match(/<title id="bestaand-svg-title"[\s\S]*?<\/svg>/)?.[0];
-    const after = html.match(/<title id="nieuw-svg-title"[\s\S]*?<\/svg>/)?.[0];
-    assert.match(before, /schuin dak zonder dakkapel/);
-    assert.doesNotMatch(before, /M168 116V72/);
-    assert.match(after, /toegevoegde dakkapel[\s\S]*?M129 116V72/);
-    assert.match(html, /d="M41 49V30h68v19z/);
-    assert.doesNotMatch(html, /d="M54 46h37v13H54z/);
+    const before = html.match(/<img id="gevel-bestaand"[^>]+>/)?.[0];
+    const after = html.match(/<img id="gevel-ontwerp"[^>]+>/)?.[0];
+    assert.match(before, /dakkapel-gevel-bestaand\.webp.*width="458" height="373".*bestaande dakkapel.*grondlijn/);
+    assert.match(after, /dakkapel-gevel-ontwerp\.webp.*width="458" height="373".*eerste ontwerp.*bredere dakkapel/);
+    assert.match(html, /eerste voorstel om de bestaande dakkapel te verbreden/);
 });
 
 test('the three ad-landing steps keep the promise and offer clear without dimensions', async () => {
@@ -125,7 +123,7 @@ test('quote and output each show a labeled document without prices or client dat
     const pair = html.match(/<div class="process-drawing-pair">([\s\S]*?)<\/div>/)?.[1];
     assert.ok(pair);
     assert.match(pair, /<figcaption>Bestaand<\/figcaption>[\s\S]*?<figcaption>Nieuw<\/figcaption>/);
-    assert.equal((pair.match(/M41 49V30h68v19z/g) || []).length, 1);
+    assert.match(pair, /dakkapel-gevel-bestaand\.webp[\s\S]*dakkapel-gevel-ontwerp\.webp/);
 });
 
 test('the full ad landing page offers the drawing preview and answers cost and scope questions', async () => {

@@ -12,12 +12,12 @@ test('general drawing landing page offers four accessible process cards before t
         assert.match(flow, new RegExp('id="werkwijze-' + id + '" class="process-step"'));
     }
     assert.equal((flow.match(/data-process-step>/g) ?? []).length, 4);
-    assert.equal((flow.match(/<svg /g) ?? []).length, 6);
+    assert.equal((flow.match(/<img [^>]+projectvoorbeelden\/keuken-/g) ?? []).length, 6);
     assert.equal((flow.match(/aria-haspopup="dialog"/g) ?? []).length, 6);
     assert.match(flow, /Bestaande situatie/);
     assert.match(flow, /Voorkeursontwerp/);
     assert.match(html, /<dialog class="tba-plan-dialog" aria-labelledby="tba-plan-dialog-title"/);
-    assert.match(flow, /Schematische weergave van beide indelingen/);
+    assert.match(flow, /Uitsneden uit een echt ontwerptraject/);
     assert.match(flow, /<strong>Plattegronden<\/strong>[\s\S]*<strong>Gevelaanzichten<\/strong>[\s\S]*<strong>Doorsnede<\/strong>/);
     assert.doesNotMatch(flow, /complete-tekening-presentatie/);
     assert.match(flow, /Vergunningbegeleiding is een aparte dienst/);
@@ -116,17 +116,22 @@ test('all drawing landing pages use the same local review controls and genuine i
     }
 });
 
-test('drawing examples are unique and distinguish diagrams from client drawings', async () => {
+test('the three landing pages use their approved project excerpts without mislabeling the separate example', async () => {
     const read = name => readFile(new URL('../_site/bouwtekening-' + name + '.html', import.meta.url), 'utf8');
     const [general, dormer, extension] = await Promise.all(['laten-maken','dakkapel','aanbouw-uitbouw'].map(read));
     assert.equal((general.match(/<img[^>]+src="[^"]*complete-tekening-presentatie/g) ?? []).length, 1);
-    assert.match(general, /geen originele projecttekeningen/);
-    const views = [...dormer.matchAll(/<svg viewBox="([^"]+)"[^>]*aria-labelledby="(?:bestaand|nieuw)-svg-title[\s\S]*?<\/svg>/g)];
-    assert.equal(views.length, 2);
-    assert.equal(views[0][1], views[1][1]);
-    for (const [view] of views) assert.match(view, /M28 245h424[\s\S]*url\(#buren-/);
-    assert.doesNotMatch(extension, /complete-tekening-presentatie/);
-    assert.match(extension, /Achtergevel en dwarsdoorsnede van het schematische voorbeeld hierboven/);
+    const assets = ['keuken-bestaande-plattegrond','keuken-voorkeursontwerp','keuken-variant-1','keuken-variant-2','keuken-variant-3','keuken-variant-4','dakkapel-gevel-bestaand','dakkapel-gevel-ontwerp'];
+    for (const asset of assets) {
+        const assetName = `images/website-2026/projectvoorbeelden/${asset}.webp`;
+        assert.ok((asset.startsWith('keuken-') ? general : dormer).includes(assetName));
+        const image = await readFile(new URL('../_site/' + assetName, import.meta.url));
+        assert.equal(image.toString('ascii', 0, 4), 'RIFF');
+        assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+        assert.ok(image.length < 105000);
+        assert.doesNotMatch(image.toString('ascii'), /EXIF|XMP /);
+    }
+    assert.match(extension, /complete-tekening-presentatie-768\.webp[\s\S]*Afzonderlijk voorbeeld, niet van de uitbouw hierboven/);
+    assert.doesNotMatch(extension, /uitbouw-blad-titel/);
 });
 
 test('the general drawing page links from the project text to both dedicated drawing pages', async () => {
