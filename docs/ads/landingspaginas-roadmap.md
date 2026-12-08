@@ -30,16 +30,27 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 **Status:** de bestaande URL blijft; de werkwijze is in vier scrollkaarten op de testbranch uitgewerkt, niet gepubliceerd.  
 **Nu:** [algemene bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html). De inhoud behandelt ontwerp, bouwtekeningen, aparte vergunningbegeleiding en apart afgesproken afstemming met de aannemer. Kaart 1 vergelijkt schematische plattegronden van bestaand en voorkeursontwerp, met vier alternatieven eronder en een vergroting per plattegrond. De voorbeelden illustreren alleen de ontwerpfase. Het openbare technische tekenblad is gelabeld als voorbeeld uit een ander project; originele klantdocumenten zitten niet in de repo. Bestaande offerteflow blijft behouden. Op desktop en mobiel gaan de headerknoppen voor Algemeen, Dakkapel en Aanbouw / Uitbouw naar het eigen offerteformulier. De klikroute is op 1280, 390 en 320 px getest, zonder een formulier te versturen. De drie tekenpagina’s gebruiken hetzelfde header- en footermenu. In de footer staan de algemene bouwtekeningenpagina en afzonderlijke links voor tekenwerk en vergunningen; contactgegevens en juridische links zijn behouden.  
 **Nulmeting (9 sep–7 dec 2026):** 223 klikken, €481,03, één gemeten offerteformulier en vier homepagebezoeken van 60 seconden. ‘Bouwtekening laten maken’ (zinsgroep + exact) kostte €347,07 voor 155 klikken zonder gemeten formulier; score 4/10, landingspagina-ervaring ondergemiddeld.  
-**Volgende actie:** positie en Google-aanbevelingen nalopen, daarna concurrenten en eindcontrole. Nog geen advertentieaanpassingen of publicatie. De live formuliertest volgt na gezamenlijke publicatie.
+**Volgende actie:** Veilinginzichten voor de advertentiegroep Algemeen exporteren (bij voorkeur 9 september t/m 7 december 2026), daarna concurrenten en eindcontrole. Geen live wijzigingen.
 
 1. [x] Zoekwoorden en 35 zichtbare zoekopdrachten beoordeeld (71 van 223 klikken). Het ene gemeten formulier kwam via het trefwoord ‘bouwtekening voor vergunning’ als zinsgroep; de exacte zoekopdracht is niet zichtbaar.
 2. [x] Kwaliteitsscore en drie onderdelen gecontroleerd: de algemene hoofdterm heeft een ondergemiddelde landingspagina-ervaring; advertentierelevantie en verwachte CTR zijn gemiddeld.
 3. [x] Advertentie en landingspagina afgestemd als concept; zie [Algemeen advertentieconcept](algemeen-advertentie-concept.md). De URL blijft behouden en in Google Ads is niets gewijzigd.
 4. [x] Uitsluitingen beoordeeld: drie optionele exacte zoekopdrachten naar andere bureaus (€8,16 voor vier historische klikken). Geen brede uitsluitingen en niets toegevoegd aan Google Ads.
-5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
-6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
+5. [x] Positie en vertoningsaandeel gecontroleerd. Biedingen en budget behouden.
+6. [x] Vijf campagneaanbevelingen beoordeeld; niets toegepast.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
 8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
+### Algemeen — zichtbaarheid en aanbevelingen
+
+| Periode | Vertoningen | Klikken | Kosten | Vertoningsaandeel | Gemist door rang | Topblok bij vertoning | Eerste advertentie bij vertoning |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 9 sep–7 dec 2026 | 3.192 | 223 | €481,03 | 22,8% | 53,9% | 76,1% | 10,3% |
+| 8 nov–7 dec 2026 | 1.474 | 100 | €215,29 | 23,5% | 55,6% | 77,5% | 8,8% |
+
+Het budgetverlies van **19,5%** in 30 dagen geldt voor de héle campagne Bouwtekeningen, niet specifiek voor Algemeen. Advertentierang is de grotere gemeten beperking; het rapport schrijft die niet aan één afzonderlijke factor toe. De groep had één gemeten offerteformulier op 90 dagen. Advies: eerst advertentie en pagina beter laten aansluiten en echte offerteaanvragen meten; geen hoger bod, hoger budget of streefpositie invoeren.
+
+Google geeft op campagneniveau vijf aanbevelingen: sitelinks, zoekpartners, Display-uitbreiding, Google-leadformulier en doel-CPA. Geen afzonderlijke aanbeveling voor Algemeen of actieve automatische aanbevelingen gevonden in de gekoppelde gegevens. Alleen **sitelinks** inhoudelijk meenemen na de gezamenlijke website-uitrol en apart akkoord: de huidige campagnebrede ‘Dakkapel’ en ‘Aanbouw & Uitbouw’ gaan naar vergunningpagina’s. Geef die een duidelijke vergunningnaam als ze blijven, en voeg losse tekenlinks alleen toe waar relevant. Zoekpartners, Display, Google-formulier en doel-CPA nu niet overnemen. Het eigen offerteformulier blijft de primaire route.
+
 
 ### 1B. Dakkapel
 
