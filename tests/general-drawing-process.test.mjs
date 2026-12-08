@@ -89,3 +89,14 @@ test('general drawing FAQ answers six questions immediately before the quote for
     assert.match(faq, /constructieberekening bij de bouwtekeningen[\s\S]*?Nee/);
     assert.doesNotMatch(faq, /(?:vijf|5) werkdagen/i);
 });
+
+test('general drawing quote sends the same Netlify service field as the specialized drawing forms', async () => {
+    const read = file => readFile(new URL('../_site/' + file, import.meta.url), 'utf8');
+    const pages = await Promise.all(['bouwtekening-laten-maken.html', 'bouwtekening-dakkapel.html', 'bouwtekening-aanbouw-uitbouw.html'].map(read));
+    for (const html of pages) {
+        const form = html.match(/<form\b[^>]*name="offerteaanvraag"[\s\S]*?<\/form>/)?.[0];
+        assert.ok(form);
+        assert.match(form, /name="diensten" value="bouwtekening"/);
+        assert.doesNotMatch(form, /name="diensten\[\]"/);
+    }
+});
