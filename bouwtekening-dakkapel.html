@@ -394,12 +394,37 @@
         @media (max-width: 420px) {
             .intake-montage__stage { aspect-ratio: 1.45; }
         }
-        .process-quote-sheet { padding: clamp(15px, 2.5vw, 29px); border: 1px solid var(--line); background: var(--white); }
-        .process-quote-sheet strong { margin-bottom: 5px; color: var(--ink); font-size: clamp(1rem, 2vw, 1.35rem); }
-        .process-quote-sheet span:not(.eyebrow) { display: flex; align-items: center; gap: 9px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-        .process-quote-sheet i { width: 7px; height: 7px; background: var(--gold); }
-        .process-board .process-output-label { color: var(--muted); font-size: .875rem; }
-        .process-visual--drawing svg { width: 100%; height: auto; color: var(--ink); }
+        .process-visual--quote, .process-visual--drawing {
+            background-color: #ede8dc;
+            background-image: linear-gradient(90deg, #82745612 1px, transparent 1px), linear-gradient(#82745612 1px, transparent 1px);
+            background-size: 15px 15px;
+        }
+        .process-sheet {
+            width: min(100%, 410px); min-width: 0; gap: 12px; padding: clamp(13px, 1.8vw, 23px);
+            border: 1px solid #d5ccba; border-top: 3px solid var(--gold); background: var(--white);
+            box-shadow: 0 14px 28px #322b1f1b;
+        }
+        .process-sheet__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 10px; }
+        .process-sheet__meta .eyebrow { font-size: .68rem; }
+        .process-sheet__tag {
+            padding: 3px 6px; border: 1px solid #ded5c3; color: var(--gold-dark);
+            background: var(--paper); font-size: .66rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase;
+        }
+        .process-quote-sheet strong { color: var(--ink); font-size: clamp(1.02rem, 1.8vw, 1.38rem); line-height: 1.18; }
+        .process-quote-sheet dl { display: grid; margin: 0; }
+        .process-quote-sheet dl > div { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); }
+        .process-quote-sheet dt { color: var(--ink); font-size: .8rem; font-weight: 730; }
+        .process-quote-sheet dd { margin: 0; color: var(--muted); font-size: .77rem; line-height: 1.38; }
+        .process-board .process-output-label { color: var(--muted); font-size: .8rem; }
+        .process-drawing-pair {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+        }
+        .process-drawing-pair figure {
+            display: flex; flex-direction: column; justify-content: end; gap: 5px; min-width: 0;
+            margin: 0; padding: 7px; border: 1px solid var(--line); background: var(--paper);
+        }
+        .process-drawing-pair svg { display: block; width: 100%; height: auto; color: var(--ink); }
+        .process-drawing-pair figcaption { font-size: .72rem; color: var(--ink); font-weight: 720; }
         .process-example-link { justify-self: start; color: var(--gold-dark); font-size: .875rem; font-weight: 700; text-underline-offset: 3px; }
         .dormer-process { overflow: clip; }
         .dormer-process.is-measuring .process-step { position: static !important; }
@@ -660,12 +685,14 @@
                             <p>U ontvangt een vrijblijvende offerte voor uw dakkapeltekening. U ziet vooraf welke tekeningen u krijgt, wat het kost en welke diensten niet zijn inbegrepen.</p>
                         </article>
                         <div class="process-visual process-visual--quote" aria-hidden="true">
-                            <div class="process-board process-quote-sheet">
-                                <span class="eyebrow">Uw project</span>
+                            <div class="process-board process-sheet process-quote-sheet">
+                                <div class="process-sheet__meta"><span class="eyebrow">Technisch Bouwadvies</span><span class="process-sheet__tag">Voorbeeld</span></div>
                                 <strong>Offerte dakkapeltekening</strong>
-                                <span><i></i> Tekenwerk</span>
-                                <span><i></i> Afgesproken inhoud</span>
-                                <span><i></i> Prijs vooraf</span>
+                                <dl>
+                                    <div><dt>Tekenwerk</dt><dd>Bestaande en nieuwe situatie</dd></div>
+                                    <div><dt>Oplevering</dt><dd>Afgesproken tekeningen als PDF</dd></div>
+                                    <div><dt>Prijs vooraf</dt><dd>Met een overzicht van wat is inbegrepen</dd></div>
+                                </dl>
                             </div>
                         </div>
                     </li>
@@ -676,13 +703,27 @@
                             <p>Na uw akkoord maken we de technische bouwtekening van de bestaande en de nieuwe situatie. Ontbreekt er informatie? Dan stemmen we die eerst met u af. U ontvangt de afgesproken tekeningen als PDF.</p>
                         </article>
                         <div class="process-visual process-visual--drawing">
-                            <div class="process-board">
-                                <p class="eyebrow">Technische bouwtekening</p>
-                                <p class="process-output-label">Bestaande en nieuwe situatie · PDF</p>
-                                <svg viewBox="0 0 310 117" width="310" height="117" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                                    <path d="M12 101h120m46 0h120M25 67l24-39h47l24 39zm166 0l24-39h47l24 39zM32 67v34m80-34v34m86-34v34m80-34v34M53 101V79h21v22m28-9H83V80h19zm36-30h34m-9-8 9 8-9 8m58 31V79h21v22m28-9h-19V80h19z" />
-                                    <path d="M209 46h57v13h-57zm19 0v13m19-13v13" stroke="#997637" stroke-width="2.1"/>
-                                </svg>
+                            <div class="process-board process-sheet">
+                                <div class="process-sheet__meta"><p class="eyebrow">Technische bouwtekening</p><span class="process-sheet__tag" aria-hidden="true">PDF</span></div>
+                                <p class="process-output-label">Hetzelfde gevelaanzicht op dezelfde schaal</p>
+                                <div class="process-drawing-pair">
+                                    <figure>
+                                        <svg viewBox="0 0 150 102" width="150" height="102" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                            <path d="M4 91h142M14 55l27-37h68l27 37zM21 55v36m108-36v36M65 91V68h20v23M33 66h23v15H33zm61 0h23v15H94zM44.5 66v15m61-15v15"/>
+                                            <path d="M12 57h126M17 95h116M33 73.5h23m38 0h23" stroke="#ada38e" stroke-width=".66"/>
+                                        </svg>
+                                        <figcaption>Bestaand</figcaption>
+                                    </figure>
+                                    <figure>
+                                        <svg viewBox="0 0 150 102" width="150" height="102" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                            <path d="M4 91h142M14 55l27-37h68l27 37zM21 55v36m108-36v36M65 91V68h20v23M33 66h23v15H33zm61 0h23v15H94zM44.5 66v15m61-15v15"/>
+                                            <path d="M12 57h126M17 95h116M33 73.5h23m38 0h23" stroke="#ada38e" stroke-width=".66"/>
+                                            <path d="M41 49V30h68v19z" fill="#ece1c7" stroke="#886622" stroke-width="1.65"/>
+                                            <path d="M47 34h56v11H47zm18.7 0v11m18.7-11v11" fill="#f3f5f3" stroke="#886622"/>
+                                        </svg>
+                                        <figcaption>Nieuw</figcaption>
+                                    </figure>
+                                </div>
                                 <a class="process-example-link" href="#example-title">Bekijk het tekenvoorbeeld <span aria-hidden="true">↑</span></a>
                             </div>
                         </div>

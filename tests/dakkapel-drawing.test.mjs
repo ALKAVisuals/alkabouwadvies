@@ -93,7 +93,7 @@ test('the workflow connects contractor input to the technical drawing without a 
     assert.match(html, /Stuur gerust een schetsontwerp, archieftekening, foto of een voorstel/);
     assert.match(html, /Informatie van uw aannemer[\s\S]*?Bijvoorbeeld een voorstel voor de dakkapel/);
     assert.match(html, /technische bouwtekening van de bestaande en de nieuwe situatie[\s\S]*?stemmen we die eerst met u af/);
-    assert.match(html, /Technische bouwtekening<\/p>[\s\S]*?Bestaande en nieuwe situatie · PDF/);
+    assert.match(html, /Technische bouwtekening<\/p>[\s\S]*?Hetzelfde gevelaanzicht op dezelfde schaal/);
 });
 
 test('the example shows a new dormer rather than widening an existing one', async () => {
@@ -103,7 +103,7 @@ test('the example shows a new dormer rather than widening an existing one', asyn
     assert.match(before, /schuin dak zonder dakkapel/);
     assert.doesNotMatch(before, /M168 116V72/);
     assert.match(after, /toegevoegde dakkapel[\s\S]*?M129 116V72/);
-    assert.match(html, /d="M209 46h57v13h-57z/);
+    assert.match(html, /d="M41 49V30h68v19z/);
     assert.doesNotMatch(html, /d="M54 46h37v13H54z/);
 });
 
@@ -117,4 +117,13 @@ test('the three ad-landing steps keep the promise and offer clear without dimens
     const copy = [...flow.matchAll(/<article class="step-card[^"]* process-copy">([\s\S]*?)<\/article>/g)];
     assert.equal(copy.length,3);
     for (const card of copy) assert.doesNotMatch(card[1],/\bmaten\b|\bafmetingen\b|\d+(?:[.,]\d+)?\s*(?:mm|cm|m)\b/);
+});
+
+test('quote and output each show a labeled document without prices or client data', async () => {
+    const html = await page();
+    assert.match(html, /process-sheet process-quote-sheet[\s\S]*?Voorbeeld[\s\S]*?Tekenwerk[\s\S]*?Oplevering[\s\S]*?Prijs vooraf/);
+    const pair = html.match(/<div class="process-drawing-pair">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(pair);
+    assert.match(pair, /<figcaption>Bestaand<\/figcaption>[\s\S]*?<figcaption>Nieuw<\/figcaption>/);
+    assert.equal((pair.match(/M41 49V30h68v19z/g) || []).length, 1);
 });
