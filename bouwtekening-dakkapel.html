@@ -106,7 +106,9 @@
         @media (max-width: 700px) { .dormer-reviews-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
         .dormer-faq { padding: clamp(42px, 6vw, 78px) 0; background: var(--paper); }
         .dormer-faq h2 { margin: 0 0 19px; }
-        .dormer-faq-list { max-width: 760px; border-top: 1px solid var(--line); }
+        .dormer-faq-list { max-width: 760px; }
+        .dormer-faq-group + .dormer-faq-group { margin-top: 26px; }
+        .dormer-faq-group h3 { margin: 0 0 4px; padding: 0 0 9px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 1.06rem; }
         .dormer-faq-list details { border-bottom: 1px solid var(--line); }
         .dormer-faq-list summary { padding: 14px 0; cursor: pointer; color: var(--ink); font-weight: 700; }
         .dormer-faq-list p { max-width: 67ch; margin: 0 0 16px; color: var(--muted); line-height: 1.65; }
@@ -884,26 +886,67 @@
                 <p class="eyebrow">Goed om te weten</p>
                 <h2 id="dormer-faq-title">Veelgestelde vragen over uw dakkapeltekening</h2>
                 <div class="dormer-faq-list">
-                    <details>
-                        <summary>Wat kost een bouwtekening voor een dakkapel?</summary>
-                        <p>De vanafprijs is €250 inclusief btw. De uiteindelijke prijs hangt af van uw plan en de benodigde tekeningen. U krijgt eerst een vrijblijvende offerte.</p>
-                    </details>
-                    <details>
-                        <summary>Kan ik aanvragen zonder bestaande tekeningen?</summary>
-                        <p>Ja. Beschrijf kort wat u wilt plaatsen of veranderen. Een schets, archieftekening, foto of informatie van uw aannemer kunt u meesturen, maar dat hoeft niet.</p>
-                    </details>
-                    <details>
-                        <summary>Is vergunningbegeleiding inbegrepen?</summary>
-                        <p>Nee. Deze aanvraag gaat over het tekenwerk. Wilt u ook hulp met de vergunning? Bekijk dan onze <a href="dakkapel.html">dakkapelvergunningbegeleiding</a>.</p>
-                    </details>
-                    <details>
-                        <summary>Kan ik alleen de bestaande situatie laten tekenen?</summary>
-                        <p>Ja. Heeft u zelf al een plan voor de nieuwe dakkapel of laat u dat door uw aannemer uitwerken? Dan kunnen wij ook alleen de bestaande situatie tekenen. Geef in uw aanvraag aan welke tekeningen u al heeft en wat er nog ontbreekt.</p>
-                    </details>
-                    <details>
-                        <summary>Hoe lang duurt het voordat ik mijn dakkapeltekening ontvang?</summary>
-                        <p>Onze gebruikelijke levertijd is 5 werkdagen. Heeft u een specifieke deadline? Geef die dan door bij uw aanvraag.</p>
-                    </details>
+                    <section class="dormer-faq-group" aria-labelledby="dormer-faq-group-1">
+                        <h3 id="dormer-faq-group-1">Prijs en levertijd</h3>
+                        <details>
+                            <summary>Wat kost een bouwtekening voor een dakkapel?</summary>
+                            <p>Een bouwtekening voor een dakkapel kost vanaf <strong>€250 inclusief btw</strong>. De uiteindelijke prijs hangt af van uw plan, de tekeningen die u al heeft en wat er nog uitgewerkt moet worden. In uw vrijblijvende offerte staat vooraf welke tekeningen wij maken en wat die kosten.</p>
+                        </details>
+                        <details>
+                            <summary>Hoe lang duurt het voordat ik mijn dakkapeltekening ontvang?</summary>
+                            <p>Onze gebruikelijke levertijd is <strong>5 werkdagen</strong>. Heeft u een afspraak met uw aannemer of een deadline bij de gemeente? Geef die dan door bij uw aanvraag. Deze levertijd gaat over het tekenwerk, niet over de behandeling van een vergunning.</p>
+                        </details>
+                    </section>
+                    <section class="dormer-faq-group" aria-labelledby="dormer-faq-group-2">
+                        <h3 id="dormer-faq-group-2">Wat u al heeft</h3>
+                        <details>
+                            <summary>Kan ik een aanvraag doen zonder oude bouwtekeningen?</summary>
+                            <p>Ja. Een korte omschrijving van uw plan is genoeg om te beginnen. Heeft u foto’s, een schets of een archieftekening? Dan kunt u die meesturen. We laten het weten als er meer informatie nodig is om uw plan goed uit te tekenen.</p>
+                        </details>
+                        <details>
+                            <summary>Ik heb zelf al een schets gemaakt. Moet alles opnieuw getekend worden?</summary>
+                            <p>Niet per se. Stuur uw schets mee. Die helpt ons om uw wensen te begrijpen. We kijken wat we kunnen gebruiken en geven in de offerte aan welke bouwkundige tekeningen we nog uitwerken.</p>
+                        </details>
+                        <details>
+                            <summary>Mijn aannemer heeft al een tekening gemaakt. Kunnen jullie die gebruiken?</summary>
+                            <p>Ja, als de tekening bruikbaar is voor het doel waarvoor u die nodig heeft. Stuur de versie van uw aannemer mee en vertel waarvoor de tekening bedoeld is. Dan kunnen we beoordelen of aanvullend tekenwerk nodig is.</p>
+                        </details>
+                        <details>
+                            <summary>Mijn leverancier geeft pas een tekening na akkoord. Kan ik toch al beginnen?</summary>
+                            <p>Ja. Stuur het voorstel van de leverancier, een foto van uw woning of een korte omschrijving van uw plan. We geven aan wat we daarmee al kunnen uitwerken en welke informatie we nog van u of uw leverancier nodig hebben.</p>
+                        </details>
+                        <details>
+                            <summary>Kan ik alleen de bestaande situatie laten tekenen?</summary>
+                            <p>Ja. Heeft u bijvoorbeeld al een bruikbare tekening van de nieuwe dakkapel, maar ontbreekt een tekening van uw woning zoals die nu is? Dan kunnen wij alleen de bestaande situatie uitwerken.</p>
+                        </details>
+                    </section>
+                    <section class="dormer-faq-group" aria-labelledby="dormer-faq-group-3">
+                        <h3 id="dormer-faq-group-3">Tekeningen en vergunning</h3>
+                        <details>
+                            <summary>Welke tekeningen heb ik nodig voor mijn dakkapelvergunning?</summary>
+                            <p>Dat hangt af van uw plan en de aanvraag. Denk aan gevelaanzichten waarop de bestaande en de nieuwe situatie te zien zijn, en zo nodig een plattegrond of doorsnede. Heeft de gemeente al aangegeven wat u moet aanleveren? Stuur dat verzoek mee. In de offerte staat welke stukken wij voor u maken.</p>
+                        </details>
+                        <details>
+                            <summary>De gemeente vraagt om extra tekeningen. Kunnen jullie alleen die maken?</summary>
+                            <p>Ja, als uw bestaande tekeningen een bruikbaar uitgangspunt zijn. Stuur het verzoek van de gemeente en de tekeningen die u al heeft. Dan kunnen we gericht offreren wat nog ontbreekt, zonder automatisch het hele pakket opnieuw te tekenen.</p>
+                        </details>
+                        <details>
+                            <summary>De offerte van mijn aannemer wijkt af van de vergunningstekening. Wat nu?</summary>
+                            <p>Stuur beide versies mee en geef aan welke uitvoering u voor ogen heeft. Zo kunnen we vaststellen welke verschillen in het tekenwerk moeten worden verwerkt. Is de vergunning al verleend? Laat dan vóór uitvoering beoordelen of de wijziging gevolgen heeft voor uw vergunning.</p>
+                        </details>
+                        <details>
+                            <summary>Mijn buren hebben dezelfde dakkapel. Mag ik die dan ook plaatsen?</summary>
+                            <p>Niet automatisch. De dakkapel bij de buren kan een handig voorbeeld zijn, maar geeft geen uitsluitsel over uw eigen plan. Begin met de Vergunningcheck in het Omgevingsloket. Komt u er niet uit? Dan kunnen wij uw situatie bekijken als onderdeel van onze vergunningbegeleiding.</p>
+                        </details>
+                        <details>
+                            <summary>Is een constructieberekening bij het tekenwerk inbegrepen?</summary>
+                            <p>Nee. Een constructieberekening staat los van de bouwtekening. Als er voor uw plan een berekening nodig is, kunnen we die apart meenemen in de offerte.</p>
+                        </details>
+                        <details>
+                            <summary>Kunnen jullie ook de vergunningsaanvraag indienen?</summary>
+                            <p>Ja. Wij kunnen uw vergunningsaanvraag voorbereiden en indienen. Dit is een extra dienst en zit niet standaard bij het tekenwerk. Wilt u hier gebruik van maken? Geef dat aan bij uw aanvraag, dan nemen we de <a href="dakkapel.html">vergunningbegeleiding</a> apart op in uw offerte.</p>
+                        </details>
+                    </section>
                 </div>
             </div>
         </section>

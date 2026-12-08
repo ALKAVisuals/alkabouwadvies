@@ -134,8 +134,14 @@ test('the full ad landing page offers the drawing preview and answers cost and s
     assert.match(html, /class="hero-example-link" href="#example-title"/);
     assert.match(html, /id="price-title"[\s\S]*?id="example-title"[\s\S]*?id="steps-title"[\s\S]*?id="aanvraag"[\s\S]*?id="dormer-faq-title"/);
     assert.match(html, /Wat kost een bouwtekening voor een dakkapel\?/);
-    assert.match(html, /Kan ik aanvragen zonder bestaande tekeningen\?/);
-    assert.match(html, /Is vergunningbegeleiding inbegrepen\?/);
+    const faq = html.slice(html.indexOf('id="dormer-faq-title"'), html.indexOf('</main>'));
+    assert.equal((faq.match(/<summary>/g) ?? []).length, 13);
+    for (const title of ['Prijs en levertijd', 'Wat u al heeft', 'Tekeningen en vergunning']) {
+        assert.match(faq, new RegExp('<h3[^>]+>' + title + '</h3>'));
+    }
+    assert.match(faq, /Kan ik een aanvraag doen zonder oude bouwtekeningen\?/);
+    assert.match(faq, /<strong>5 werkdagen<\/strong>/);
+    assert.match(faq, /Kunnen jullie ook de vergunningsaanvraag indienen\?<\/summary>\s*<p>Ja\.[^<]+Dit is een extra dienst[^<]+<a href="dakkapel.html">vergunningbegeleiding<\/a>/);
 });
 
 test('the review section displays genuine excerpts with project context and a public source', async () => {
