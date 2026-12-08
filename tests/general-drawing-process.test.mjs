@@ -76,3 +76,16 @@ test('drawing page intros keep the price, delivery conditions and quote action s
     assert.doesNotMatch(extension, /5 werkdagen/);
     assert.match(extension, /Constructieberekening en vergunningaanvraag zijn aparte diensten/);
 });
+
+test('general drawing FAQ answers six questions immediately before the quote form without a fixed delivery promise', async () => {
+    const html = await readFile(new URL('../_site/bouwtekening-laten-maken.html', import.meta.url), 'utf8');
+    const faq = html.match(/<section class="drawing-faq"[^>]*>[\s\S]*?<\/section>\s*<section class="form-section" id="aanvraag"/)?.[0];
+    assert.ok(faq);
+    assert.equal((faq.match(/<details>/g) ?? []).length, 6);
+    assert.equal((faq.match(/<summary>/g) ?? []).length, 6);
+    assert.match(faq, /vanaf €250/);
+    assert.match(faq, /niet automatisch een werktekening/);
+    assert.match(faq, /vergunningaanvraag indienen[\s\S]*?Ja, als aparte dienst/);
+    assert.match(faq, /constructieberekening bij de bouwtekeningen[\s\S]*?Nee/);
+    assert.doesNotMatch(faq, /(?:vijf|5) werkdagen/i);
+});

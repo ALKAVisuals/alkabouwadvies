@@ -54,7 +54,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 5. [x] Positie en vertoningsaandeel gecontroleerd. Biedingen en budget behouden.
 6. [x] Vijf campagneaanbevelingen beoordeeld; niets toegepast.
 7. [x] Veilinginzichten en publieke concurrentiepositie vergeleken. Toeschrijving aan Algemeen volgt uit de aangeleverde context en de vergelijking met de eigen cijfers; de groepsnaam staat niet in de CSV.
-8. [x] Eindcontrole als concept geslaagd: bestaande URL behouden, openingsblok en advertentietekst sluiten aan; footer en offerteknop getest.
+8. [x] Eindcontrole als concept geslaagd: bestaande URL behouden, openingsblok en advertentietekst sluiten aan; footer en offerteknop getest. Aanvullend zes eigen veelgestelde vragen geplaatst vóór het offerteformulier: vanafprijs, aanlevering, aannemer, vergunningaanvraag, constructieberekening en planning. Geen vaste levertijd voor Algemeen. Build opnieuw gevalideerd met 90 tests.
 ### Algemeen — zichtbaarheid en aanbevelingen
 
 | Periode | Vertoningen | Klikken | Kosten | Vertoningsaandeel | Gemist door rang | Topblok bij vertoning | Eerste advertentie bij vertoning |
