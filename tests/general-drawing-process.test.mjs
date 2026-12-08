@@ -18,7 +18,8 @@ test('general drawing landing page offers four accessible process cards before t
     assert.match(flow, /Voorkeursontwerp/);
     assert.match(html, /<dialog class="tba-plan-dialog" aria-labelledby="tba-plan-dialog-title"/);
     assert.match(flow, /Schematische weergave van beide indelingen/);
-    assert.match(flow, /Voorbeeldtekenblad uit een ander project/);
+    assert.match(flow, /<strong>Plattegronden<\/strong>[\s\S]*<strong>Gevelaanzichten<\/strong>[\s\S]*<strong>Doorsnede<\/strong>/);
+    assert.doesNotMatch(flow, /complete-tekening-presentatie/);
     assert.match(flow, /Vergunningbegeleiding is een aparte dienst/);
     assert.match(flow, /Afstemming met uw aannemer spreken we apart af/);
     assert.match(flow, /href="#aanvraag">Vraag een offerte aan voor uw bouwtekening/);
@@ -88,4 +89,55 @@ test('general drawing FAQ answers six questions immediately before the quote for
     assert.match(faq, /vergunningaanvraag indienen[\s\S]*?Ja, als aparte dienst/);
     assert.match(faq, /constructieberekening bij de bouwtekeningen[\s\S]*?Nee/);
     assert.doesNotMatch(faq, /(?:vijf|5) werkdagen/i);
+});
+
+test('general drawing quote sends the same Netlify service field as the specialized drawing forms', async () => {
+    const read = file => readFile(new URL('../_site/' + file, import.meta.url), 'utf8');
+    const pages = await Promise.all(['bouwtekening-laten-maken.html', 'bouwtekening-dakkapel.html', 'bouwtekening-aanbouw-uitbouw.html'].map(read));
+    for (const html of pages) {
+        const form = html.match(/<form\b[^>]*name="offerteaanvraag"[\s\S]*?<\/form>/)?.[0];
+        assert.ok(form);
+        assert.match(form, /name="diensten" value="bouwtekening"/);
+        assert.doesNotMatch(form, /name="diensten\[\]"/);
+    }
+});
+
+test('all drawing landing pages use the same local review controls and genuine initial excerpts', async () => {
+    const source = JSON.parse(await readFile(new URL('../aanbouw-uitbouw-reviews.json', import.meta.url), 'utf8'));
+    for (const file of ['bouwtekening-laten-maken.html', 'bouwtekening-dakkapel.html', 'bouwtekening-aanbouw-uitbouw.html']) {
+        const html = await readFile(new URL('../_site/' + file, import.meta.url), 'utf8');
+        assert.match(html, /src="drawing-reviews\.js" defer/);
+        const block = html.match(/<div class="dormer-reviews-grid"[\s\S]*?<\/div>/)?.[0];
+        assert.ok(block);
+        const cards = [...block.matchAll(/<blockquote><p>“([^”]+)”<\/p><\/blockquote>\s*<figcaption>([^<]+)</g)];
+        assert.equal(cards.length, 3);
+        assert.equal(new Set(cards.map(card => card[2].trim())).size, 3);
+        for (const [, quote, name] of cards) assert.ok(source.find(item => item.name === name.trim())?.text.includes(quote));
+    }
+});
+
+test('drawing examples are unique and distinguish diagrams from client drawings', async () => {
+    const read = name => readFile(new URL('../_site/bouwtekening-' + name + '.html', import.meta.url), 'utf8');
+    const [general, dormer, extension] = await Promise.all(['laten-maken','dakkapel','aanbouw-uitbouw'].map(read));
+    assert.equal((general.match(/<img[^>]+src="[^"]*complete-tekening-presentatie/g) ?? []).length, 1);
+    assert.match(general, /geen originele projecttekeningen/);
+    const views = [...dormer.matchAll(/<svg viewBox="([^"]+)"[^>]*aria-labelledby="(?:bestaand|nieuw)-svg-title[\s\S]*?<\/svg>/g)];
+    assert.equal(views.length, 2);
+    assert.equal(views[0][1], views[1][1]);
+    for (const [view] of views) assert.match(view, /M28 245h424[\s\S]*url\(#buren-/);
+    assert.doesNotMatch(extension, /complete-tekening-presentatie/);
+    assert.match(extension, /Achtergevel en dwarsdoorsnede van het schematische voorbeeld hierboven/);
+});
+
+test('the general drawing page links from the project text to both dedicated drawing pages', async () => {
+    const html = await readFile(new URL('../_site/bouwtekening-laten-maken.html', import.meta.url), 'utf8');
+    const copy = html.match(/<p class="project-drawing-links">[\s\S]*?<\/p>/)?.[0];
+    assert.ok(copy);
+    assert.match(copy, /href="\/bouwtekening-dakkapel\.html">bouwtekening voor een dakkapel<\/a>/);
+    assert.match(copy, /href="\/bouwtekening-aanbouw-uitbouw\.html">bouwtekening voor een aanbouw of uitbouw<\/a>/);
+});
+
+test('the mobile quick-navigation group has a named landmark instead of a label on a generic div', async () => {
+    const script = await readFile(new URL('../_site/site-header.js', import.meta.url), 'utf8');
+    assert.match(script, /actions\.setAttribute\('role', 'navigation'\);\s*actions\.setAttribute\('aria-label', 'Snelle paginanavigatie'\);/);
 });

@@ -2,6 +2,29 @@
 
 **Status op 7 december 2026: plan, geen publicatie.** Werk op een aparte branch. Voor deze roadmap zijn twee merges naar `main` gepland, elk na aparte beoordeling en expliciet akkoord. Deze roadmap legt de volgorde vast; er is nog geen nieuwe pagina gebouwd.
 
+## Hercontrole na livegang · 8 december 2026
+
+- De drie gepubliceerde pagina’s zijn visueel en functioneel herbekeken. Alle 25 opgevraagde afbeeldingsvarianten laadden. Het verschil met de privépreviews is inhoudelijk: Algemeen en Aanbouw/Uitbouw combineren schematische vergelijkingen met een generiek tekenblad; Dakkapel toont een vereenvoudigd gevelvoorbeeld. De echte klanttekeningen zijn niet geplaatst. Voor een volgende publicatie eerst per pagina de juiste bron, uitsnede en publiceerbare versie kiezen. Geen privébestanden in de repo of online.
+- Reproduceerbaar: Algemeen had geen automatische reviewwissel; Dakkapel en Aanbouw/Uitbouw konden op mobiel een kaart boven het zicht van de gebruiker wijzigen. Op alle drie stuurde de offerteknop in de header via de link **zonder .html** naar de contactpagina, in plaats van naar het eigen formulier.
+- Conceptcorrecties: één reviewmechanisme met drie startkaarten op desktop en één zichtbare review tegelijk op mobiel, pauze/handmatige wissel en respect voor minder beweging; navigatie ondersteunt de URL met en zonder .html; dubbele tekenbladweergave bij stap 2 op Algemeen verwijderd; Netlify-dienstveld gecorrigeerd.
+- Geen nieuwe live uitrol, Ads-wijziging of nieuwe inzending in Netlify. De eerdere toestemming voor de losse correctie is niet gebruikt. Eerst beeldkeuze in een afgeschermde preview afstemmen en daarna één gezamenlijke correctie ter goedkeuring voorleggen. GA4/Google Ads-attributie is afzonderlijk nog niet aangetoond.
+
+### Beeldvoorstel voor de gezamenlijke preview
+
+- **Algemeen:** één openbaar technisch tekenblad, in de opening. Stap 1 houdt de schematische vergelijking en varianten; stap 2 laat zien wat de klant ontvangt, zonder het openingsbeeld te herhalen.
+- **Dakkapel:** schematische bestaande gevel zonder dakkapel en dezelfde gevel met dakkapel. Zelfde schaal, uitsnede, grondlijn en neutrale arcering aan de burenzijde. De werkelijke klantvergelijking is een privé-referentie, geen openbare illustratie.
+- **Aanbouw/Uitbouw:** de vergelijking van de begane grond en het voorbeeldblad bij oplevering tonen één doorlopend fictief voorbeeld. Het blad toont een achtergevel en dwarsdoorsnede met uitbreiding in goud en vervangt het generieke tekenblad van een ander project. Geen constructieberekening of werktekening.
+- Testbranch bevat alleen schematische of al openbare beelden. Privé-referenties zijn alleen opgenomen in het afzonderlijke vergelijkingsbestand voor de eigenaar, niet in de website, repo of online preview. Geen akkoord gevraagd of gegeven voor een nieuwe productie-uitrol.
+
+
+### SEO-nulmeting en vervolg · 8 december 2026
+
+- De **33 live sitemap-URL’s** gaven HTTP 200. Elk document had één unieke titel en metabeschrijving, een viewport en een canonical die met de sitemap overeenkomt. Geen noindex gevonden. Dit is een technische controle, geen bewijs van Googles indexering.
+- **Testbranch:** twee beschrijvende links in de hoofdtekst van Algemeen naar de gespecialiseerde tekenpagina’s. De mobiele snelnavigatie heeft een semantische rol gekregen na een Lighthouse-toegankelijkheidsmelding. Geen wijziging aan tracking, Ads, budgetten, canonicals of vergunningpagina’s.
+- **Mobiele Lighthouse-meting:** SEO 100/100 op de drie tekenpagina’s in de lokale testbuild. Lighthouse meet geautomatiseerde controles, niet inhoudskwaliteit, zoekposities, indexering of conversies. De meting op het openbare domein kon vanuit de testbrowser niet worden voltooid; de scores zijn dus geen productiemeting.
+- **Vervolg na akkoord en uitrol:** verifieer de drie canonieke URL’s in Google Search Console en meet ze opnieuw op het openbare domein. Controleer mobiel op grootste-zichtbare-element-laadtijd en beeldgewicht. Houd het tekenwerk en de vergunningservice gescheiden: scherp de titel van de bestaande Aanbouw/Uitbouw-vergunningpagina aan in de tweede uitrol. Breid Lighthouse daarna per belangrijk paginatype uit en prioriteer organische vertoningen, klikken en echte aanvragen boven alleen een hoge testscore.
+
+
 ## Keuze
 
 Maak één pagina per duidelijke klantvraag, niet per advertentie of zoekwoordvariant. Houd bouwkundig tekenwerk en hulp bij vergunningen herkenbaar gescheiden. Voor de eerste dakkapeltest is een eigen tekenpagina de voorkeursroute: de algemene pagina bedient meerdere actieve groepen en de bestaande dakkapelpagina heeft al verkeer voor vergunningbegeleiding.
@@ -30,12 +53,19 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 - **Betaalde herkomst apart verifiëren:** in Google Ads staat automatisch taggen aan; de bestaande actie **GA4 - Offerteformulier verzonden** importeert GA4-event `generate_lead` (geverifieerd 8 december 2026). Controleer bij publicatie dat doorverwijzingen klik-ID’s behouden. Een rechtstreekse test hoeft niet in Google Ads als betaalde conversie te verschijnen; vergelijk de eerste echte, daarvoor in aanmerking komende Ads-aanvraag afzonderlijk op conversieactie.
 - **Rapportage:** Bouwtekeningen gebruikt accountstandaarddoelen; formulier (website), contactkliks en paginabezoeken tellen mee voor de campagnedoelen. Ook de oudere websiteactie **offerte aanvraag 12659** staat primair. Neem het totaal **Conversies** dus niet als aantal offertes en tel beide offerteacties niet zonder controle bij elkaar op. Bekijk de gemeten formulieren per actie en houd het aantal werkelijke aanvragen apart. Geen conversiedoelen wijzigen als onderdeel van deze releasecontrole.
 
+### Publicatie en gemarkeerde aanvraag — 8 december 2026
+
+- De drie tekenpagina’s staan samen live sinds 16:02 Nederlandse tijd (GitHub `f39bd118`; Netlify-productiedeploy `6b181bfa115276913b00d0a1`). De drie productie-URL’s zijn opgehaald en gecontroleerd. De vergunningpagina’s, Google Ads en de aparte trackingbranch zijn niet gewijzigd.
+- Eén gemarkeerde test op Algemeen om 16:04 Nederlandse tijd. Ontvangst in Netlify bevestigd: bron `bouwtekening-landingspagina`, projecttype `overig`; dienstveld bleef leeg. De lead is herkenbaar aan de bron, maar het dienstveld moet gevuld worden. De test is geen echte aanvraag en ging niet via een advertentie.
+- De testbranch gebruikt nu `diensten=bouwtekening` op Algemeen, hetzelfde veld als Dakkapel en Aanbouw / Uitbouw. De lokale build met deze correctie slaagt (91 tests). De correctie staat **niet** live. Een losse productiepush vergt apart akkoord.
+- Het GA4-metingsevent van deze aanvraag is niet onafhankelijk bevestigd: de tag laadde na toestemming, maar Tag Assistant maakte geen stabiele verbinding en de gekoppelde realtime-rapporten waren niet toegankelijk. Geen tweede live test gedaan. Geen conclusie over betaalde attributie; huidige advertenties ongewijzigd laten.
+
 ### Gezamenlijke eindcontrole — 8 december 2026
 
 - Samenvoeging van testbranch `934bacd8` met `main` `5d7ef561` lokaal nagebootst: geen conflicten, 34 pagina’s gebouwd en 89 tests geslaagd. De bestaande vergunningpagina’s, Netlify-instellingen en aparte trackingbranch blijven buiten scope.
 - In Chromium op 1280, 390 en 320 px: alle drie juiste aanbodkop en vanafprijs; headerofferteknop opent het eigen formulier en footerbestemmingen werken. Het Netlify-formulierschema, bron en dienst kloppen voor alle drie; Dakkapel en Aanbouw / Uitbouw zijn vooraf geselecteerd. Geen echte verzending; geen originele klanttekeningen in de release.
 - Alle drie advertentieconcepten gecontroleerd: prijs, dienstgrens, bestemmingen en tekengrenzen. De actieve advertenties wijzen alle drie nog naar de bestaande algemene tekenpagina. Alleen Algemeen houdt die permanente bestemming; de twee specifieke bestemmingen worden pas aangepast na live controle en apart Ads-akkoord.
-- **Besluit:** technisch gereed voor gezamenlijke publicatie; wacht op expliciet akkoord. Zie de vrijgavecontrole hierboven voor de ene gemarkeerde Netlify/GA4-test na livegang en de afzonderlijke controle van betaalde attributie.
+- **Besluit vóór livegang:** technisch gereed voor gezamenlijke publicatie; akkoord is daarna gegeven. Zie de vrijgavecontrole hierboven voor de ene gemarkeerde Netlify/GA4-test na livegang en de afzonderlijke controle van betaalde attributie.
 
 
 ## 1. Bouwtekeningen
@@ -45,7 +75,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 **Status:** de bestaande URL blijft; de werkwijze is in vier scrollkaarten op de testbranch uitgewerkt, niet gepubliceerd.  
 **Nu:** [algemene bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html). De inhoud behandelt ontwerp, bouwtekeningen, aparte vergunningbegeleiding en apart afgesproken afstemming met de aannemer. Kaart 1 vergelijkt schematische plattegronden van bestaand en voorkeursontwerp, met vier alternatieven eronder en een vergroting per plattegrond. De voorbeelden illustreren alleen de ontwerpfase. Het openbare technische tekenblad is gelabeld als voorbeeld uit een ander project; originele klantdocumenten zitten niet in de repo. Bestaande offerteflow blijft behouden. Op desktop en mobiel gaan de headerknoppen voor Algemeen, Dakkapel en Aanbouw / Uitbouw naar het eigen offerteformulier. De klikroute is op 1280, 390 en 320 px getest, zonder een formulier te versturen. De drie tekenpagina’s gebruiken hetzelfde header- en footermenu. In de footer staan de algemene bouwtekeningenpagina en afzonderlijke links voor tekenwerk en vergunningen; contactgegevens en juridische links zijn behouden.  
 **Nulmeting (9 sep–7 dec 2026):** 223 klikken, €481,03, één gemeten offerteformulier en vier homepagebezoeken van 60 seconden. ‘Bouwtekening laten maken’ (zinsgroep + exact) kostte €347,07 voor 155 klikken zonder gemeten formulier; score 4/10, landingspagina-ervaring ondergemiddeld.  
-**Volgende actie:** wachten op expliciet akkoord voor één gezamenlijke publicatie van Bouwtekeningen. Geen website- of Ads-wijzigingen live.
+**Volgende actie:** controle na gezamenlijke publicatie afronden. De advertentiewijzigingen wachten op apart akkoord.
 
 1. [x] Zoekwoorden en 35 zichtbare zoekopdrachten beoordeeld (71 van 223 klikken). Het ene gemeten formulier kwam via het trefwoord ‘bouwtekening voor vergunning’ als zinsgroep; de exacte zoekopdracht is niet zichtbaar.
 2. [x] Kwaliteitsscore en drie onderdelen gecontroleerd: de algemene hoofdterm heeft een ondergemiddelde landingspagina-ervaring; advertentierelevantie en verwachte CTR zijn gemiddeld.
@@ -85,7 +115,7 @@ SK heeft de grootste overlap en het hoogste vertoningsaandeel in de export; Crew
 
 **Status:** stappen 1–8 afgerond voor Dakkapel als testconcept. Uitgevoerd op de testbranch; de nieuwe pagina is niet gepubliceerd. De twee exacte doe-het-zelfuitsluitingen zijn de enige afgesproken advertentiewijzigingen die al actief zijn.
 **Nu:** de actieve advertentie verwijst naar de algemene bouwtekeningenpagina.  
-**Volgende actie:** wachten op de gezamenlijke website-uitrol voor Bouwtekeningen en akkoord; Dakkapel niet los publiceren. Algemeen en Aanbouw / Uitbouw zijn nu ook als concept eindgecontroleerd.
+**Volgende actie:** controle na gezamenlijke publicatie afronden. Wacht op apart akkoord voor de wijziging van de Google Ads-bestemming.
 
 1. [x] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
 2. [x] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
@@ -208,7 +238,7 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 **Status:** stappen 1 t/m 8 afgerond als concept. De tekenpagina en [advertentietekst](aanbouw-uitbouw-advertentie-concept.md) gebruiken dezelfde bevestigde vanafprijs voor bouwkundig tekenwerk. Geen algemene levertijd vastgesteld.  
 **Nu:** de actieve tekenadvertentie verwijst naar de algemene bouwtekeningenpagina. De aparte vergunningadvertentie gebruikt `/aanbouw-uitbouw.html`.  
-**Volgende actie:** wachten op expliciet akkoord voor één gezamenlijke publicatie van Bouwtekeningen. Geen website- of Ads-wijzigingen live.
+**Volgende actie:** controle na gezamenlijke publicatie afronden. De advertentiewijzigingen wachten op apart akkoord.
 
 1. [x] Actieve zoekwoorden en zichtbare zoekopdrachten beoordeeld; kandidaten nog niet aangemerkt als bewezen conversiewinnaars.
 2. [x] Kwaliteitsscore en onderdelen uitgelezen; aparte tekenpagina eerst, daarna advertentietekst testen.

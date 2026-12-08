@@ -104,6 +104,10 @@
         .dormer-review figcaption span { color: var(--muted); font-weight: 500; }
         .dormer-reviews-source { color: var(--gold-dark); font-size: .86rem; font-weight: 700; text-underline-offset: 3px; }
         @media (max-width: 700px) { .dormer-reviews-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+        @media (max-width: 700px) {
+            .dormer-reviews-grid.is-rotating > .dormer-review:not(:first-child) { display: none; }
+            .dormer-reviews-grid.is-rotating { margin-top: 16px; }
+        }
         .dormer-faq { padding: clamp(42px, 6vw, 78px) 0; background: var(--paper); }
         .dormer-faq h2 { margin: 0 0 19px; }
         .dormer-faq-list { max-width: 760px; }
@@ -618,20 +622,24 @@
                     <div>
                         <p class="eyebrow">Voorbeeld dakkapeltekening</p>
                         <h2 id="example-title">Bestaande en nieuwe situatie</h2>
-                        <p class="section-copy">Hetzelfde gevelaanzicht, op dezelfde schaal. Zo ziet u meteen wat er aan het dak verandert.</p>
+                        <p class="section-copy">Hetzelfde gevelaanzicht, op dezelfde schaal en met dezelfde uitsnede. De grondlijn en de naastliggende gevel blijven in beeld.</p>
                     </div>
                 </header>
                 <div class="dormer-comparison">
                     <figure class="drawing-figure">
     <svg viewBox="0 0 480 284" width="480" height="284" role="img" aria-labelledby="bestaand-svg-title bestaand-svg-desc" xmlns="http://www.w3.org/2000/svg">
         <title id="bestaand-svg-title">Bestaande situatie: gevelaanzicht</title>
-        <desc id="bestaand-svg-desc">De voorbeeldgevel met een schuin dak zonder dakkapel. Schematisch voorbeeld, geen werktekening.</desc>
+        <desc id="bestaand-svg-desc">De voorbeeldgevel met een schuin dak zonder dakkapel. De grondlijn en een gearceerd deel van de naastliggende woning zijn in beeld. Schematisch voorbeeld, geen werktekening.</desc>
         <defs>
+            <pattern id="buren-bestaand" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v7" stroke="#cbc4b4" stroke-width=".85"/></pattern>
             <pattern id="roof-bestaand" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h12M6 0v8" fill="none" stroke="#cbc4b4" stroke-width=".55"/></pattern>
             <pattern id="brick-bestaand" width="18" height="9" patternUnits="userSpaceOnUse"><path d="M0 0h18M0 4.5h18M4.5 0v4.5M13.5 4.5v4.5" fill="none" stroke="#d4cec3" stroke-width=".55"/></pattern>
         </defs>
         <g stroke="#262724" stroke-linejoin="round" fill="none">
-            <path d="M32 245h416" stroke-width="1.25"/>
+            <path d="M28 245h424v15H28z" fill="#eee7d6" stroke="none"/>
+            <path d="M402 241v-99l-20-35h70v134z" fill="url(#buren-bestaand)" stroke="#aca394" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M28 245h424" stroke-width="1.25"/>
+            <path d="M413 259h39" stroke="#c1b6a2" stroke-width=".6"/>
             <path d="M78 241v-99h324v99z" fill="url(#brick-bestaand)" stroke-width="1.7"/>
             <path d="M68 142l55-94h235l54 94z" fill="url(#roof-bestaand)" stroke-width="1.7"/>
             <path d="M68 144h344M121 48h239" stroke-width="2.4"/>
@@ -647,13 +655,17 @@
                     <figure class="drawing-figure">
     <svg viewBox="0 0 480 284" width="480" height="284" role="img" aria-labelledby="nieuw-svg-title nieuw-svg-desc" xmlns="http://www.w3.org/2000/svg">
         <title id="nieuw-svg-title">Nieuwe situatie: gevelaanzicht</title>
-        <desc id="nieuw-svg-desc">Dezelfde gevel met een toegevoegde dakkapel. Schematisch voorbeeld, geen werktekening.</desc>
+        <desc id="nieuw-svg-desc">Dezelfde gevel met een toegevoegde dakkapel. De grondlijn en een gearceerd deel van de naastliggende woning zijn in beeld. Schematisch voorbeeld, geen werktekening.</desc>
         <defs>
+            <pattern id="buren-nieuw" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v7" stroke="#cbc4b4" stroke-width=".85"/></pattern>
             <pattern id="roof-nieuw" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h12M6 0v8" fill="none" stroke="#cbc4b4" stroke-width=".55"/></pattern>
             <pattern id="brick-nieuw" width="18" height="9" patternUnits="userSpaceOnUse"><path d="M0 0h18M0 4.5h18M4.5 0v4.5M13.5 4.5v4.5" fill="none" stroke="#d4cec3" stroke-width=".55"/></pattern>
         </defs>
         <g stroke="#262724" stroke-linejoin="round" fill="none">
-            <path d="M32 245h416" stroke-width="1.25"/>
+            <path d="M28 245h424v15H28z" fill="#eee7d6" stroke="none"/>
+            <path d="M402 241v-99l-20-35h70v134z" fill="url(#buren-nieuw)" stroke="#aca394" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M28 245h424" stroke-width="1.25"/>
+            <path d="M413 259h39" stroke="#c1b6a2" stroke-width=".6"/>
             <path d="M78 241v-99h324v99z" fill="url(#brick-nieuw)" stroke-width="1.7"/>
             <path d="M68 142l55-94h235l54 94z" fill="url(#roof-nieuw)" stroke-width="1.7"/>
             <path d="M68 144h344M121 48h239" stroke-width="2.4"/>
@@ -1266,97 +1278,6 @@
             measure();
         })();
     </script>
-    <script>
-        (() => {
-            const section = document.querySelector('.dormer-reviews');
-            const grid = document.getElementById('dormer-review-cards');
-            const extra = document.getElementById('dormer-review-extra');
-            if (!section || !grid || !extra) return;
-
-            const controls = section.querySelector('[data-dormer-review-tools]');
-            const toggle = section.querySelector('[data-dormer-review-toggle]');
-            const next = section.querySelector('[data-dormer-review-next]');
-            const status = section.querySelector('[data-dormer-review-status]');
-            const originals = [...grid.children].map(card => card.cloneNode(true));
-            const reviews = [...originals, ...extra.content.children];
-            if (reviews.length <= originals.length) return;
-
-            const motion = matchMedia('(prefers-reduced-motion: reduce)');
-            let paused = motion.matches || !('IntersectionObserver' in window);
-            let visible = false;
-            let hovered = false;
-            let focused = false;
-            let timer;
-            let source = originals.length;
-            let slot = 0;
-            const canAutoplay = 'IntersectionObserver' in window;
-
-            let transitioning = false;
-
-            function render(manual) {
-                if (transitioning) return;
-                const current = grid.children[slot];
-                const card = reviews[source].cloneNode(true);
-
-                function replaceContent() {
-                    current.replaceChildren(...card.children);
-                    current.classList.remove('is-review-leaving');
-                    if (!motion.matches) current.classList.add('is-review-new');
-                    source = (source + 1) % reviews.length;
-                    slot = (slot + 1) % originals.length;
-                    transitioning = false;
-                    if (manual) {
-                        const author = current.querySelector('figcaption').firstChild.textContent.trim();
-                        status.textContent = 'Nieuwe review van ' + author;
-                    }
-                }
-
-                current.classList.remove('is-review-new');
-                if (motion.matches) {
-                    replaceContent();
-                } else {
-                    transitioning = true;
-                    current.classList.add('is-review-leaving');
-                    setTimeout(replaceContent, 160);
-                }
-            }
-
-            function schedule() {
-                clearTimeout(timer);
-                if (paused || !visible || hovered || focused || document.hidden) return;
-                timer = setTimeout(() => {
-                    render(false);
-                    schedule();
-                }, 8000);
-            }
-
-            function updateToggle() {
-                toggle.textContent = paused ? 'Automatisch wisselen starten' : 'Automatisch wisselen pauzeren';
-            }
-
-            controls.hidden = false;
-            toggle.hidden = !canAutoplay;
-            updateToggle();
-            toggle.addEventListener('click', () => {
-                paused = !paused;
-                updateToggle();
-                schedule();
-            });
-            next.addEventListener('click', () => { render(true); schedule(); });
-            section.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
-            section.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovered = false; schedule(); } });
-            section.addEventListener('focusin', () => { focused = true; schedule(); });
-            section.addEventListener('focusout', event => { focused = section.contains(event.relatedTarget); schedule(); });
-            document.addEventListener('visibilitychange', schedule);
-            motion.addEventListener?.('change', () => { if (motion.matches) { paused = true; updateToggle(); schedule(); } });
-            if (canAutoplay) {
-                const observer = new IntersectionObserver(([entry]) => {
-                    visible = entry.isIntersecting && entry.intersectionRatio >= .35;
-                    schedule();
-                }, { threshold: .35 });
-                observer.observe(grid);
-            }
-        })();
-    </script>
+        <script src="drawing-reviews.js" defer></script>
 </body>
 </html>

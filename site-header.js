@@ -124,9 +124,14 @@
     const hideThreshold = 140;
     const directionThreshold = 8;
 
+    function navigationFilename(pathname) {
+        const name = pathname.replace(/\/+$/, '').split('/').pop() || 'index.html';
+        if (['bouwtekening-laten-maken', 'bouwtekening-dakkapel', 'bouwtekening-aanbouw-uitbouw'].includes(name)) return name + '.html';
+        return name;
+    }
+
     function currentFilename() {
-        const pathname = window.location.pathname.replace(/\/+$/, '');
-        return pathname.split('/').pop() || 'index.html';
+        return navigationFilename(window.location.pathname);
     }
 
     function localHref(href) {
@@ -476,7 +481,7 @@
 
         header.querySelectorAll('a[href]').forEach((link) => {
             const linkUrl = new URL(link.href, window.location.href);
-            const linkFilename = linkUrl.pathname.replace(/\/+$/, '').split('/').pop() || 'index.html';
+            const linkFilename = navigationFilename(linkUrl.pathname);
             if (linkFilename === filename && !linkUrl.hash) {
                 link.setAttribute('aria-current', 'page');
             }
@@ -710,6 +715,7 @@
 
         const actions = document.createElement('div');
         actions.className = 'tba-floating-actions';
+        actions.setAttribute('role', 'navigation');
         actions.setAttribute('aria-label', 'Snelle paginanavigatie');
         actions.innerHTML = `
             <button class="tba-floating-top" type="button" aria-label="Terug naar boven">
