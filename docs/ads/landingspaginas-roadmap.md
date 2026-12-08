@@ -44,7 +44,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 
 **Status:** stappen 1–8 afgerond voor Dakkapel als testconcept. Uitgevoerd op de testbranch; de nieuwe pagina is niet gepubliceerd. De twee exacte doe-het-zelfuitsluitingen zijn de enige afgesproken advertentiewijzigingen die al actief zijn.
 **Nu:** de actieve advertentie verwijst naar de algemene bouwtekeningenpagina.  
-**Volgende actie:** wachten op de gezamenlijke website-uitrol voor Bouwtekeningen en akkoord; Dakkapel niet los publiceren. Werk aan 1A en 1C ligt voorlopig stil op verzoek van Karam.
+**Volgende actie:** wachten op de gezamenlijke website-uitrol voor Bouwtekeningen en akkoord; Dakkapel niet los publiceren. Voor 1C is het onderzoek hervat; 1A blijft voorlopig liggen.
 
 1. [x] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
 2. [x] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
@@ -165,18 +165,26 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 ### 1C. Aanbouw / Uitbouw
 
-**Status:** volgt na de eerste beoordeling van Dakkapel.  
-**Nu:** de algemene bouwtekeningenpagina.  
-**Volgende actie:** beoordeel of de bestaande [Aanbouw / Uitbouw-pagina](https://technischbouwadvies.nl/aanbouw-uitbouw.html) tekenwerk duidelijk kan aanbieden zonder de vergunningroute te verstoren. Zo niet, maak één aparte tekenpagina voor beide termen samen.
+**Status:** stappen 1 en 2 afgerond; diagnose en keuze voor een aparte tekenpagina vastgelegd.  
+**Nu:** de actieve tekenadvertentie verwijst naar de algemene bouwtekeningenpagina. De aparte vergunningadvertentie gebruikt `/aanbouw-uitbouw.html`.  
+**Volgende actie:** één nieuwe tekenpagina voor zowel aanbouw als uitbouw uitwerken. De bestaande vergunningpagina niet ombouwen of als bestemming voor de tekenadvertentie gebruiken.
 
-1. [ ] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
-2. [ ] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
+1. [x] Actieve zoekwoorden en zichtbare zoekopdrachten beoordeeld; kandidaten nog niet aangemerkt als bewezen conversiewinnaars.
+2. [x] Kwaliteitsscore en onderdelen uitgelezen; aparte tekenpagina eerst, daarna advertentietekst testen.
 3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
 4. [ ] Irrelevante zoekopdrachten en eventuele uitsluitingen beoordelen; alleen gericht aanpassen.
 5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
 6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
 8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
+
+#### Nulmeting 1C: 9 september t/m 7 december 2026
+
+- Actieve advertentiegroep **Bouwtekeningen → Aanbouw / Uitbouw**: 776 vertoningen, 55 klikken, €113,54, geen door Google geregistreerde conversies. Dat bewijst niet dat er geen echte aanvragen zijn geweest. Zes verschillende actieve zoekwoorden in tien combinaties met zoektype; zoekopdrachtenrapport bevat 22 van de 55 klikken.
+- **Bouwtekening aanbouw:** 25 klikken en €50,17 over de twee zoektypen. **Bouwtekening uitbouw:** 24 klikken en €51,84. Beide scoren **3/10**; advertentierelevantie bovengemiddeld, verwachte CTR en landingspagina-ervaring onder gemiddeld. Samen 49 klikken en €102,01. **Kosten bouwtekening aanbouw:** 6 klikken en €11,53, 4/10; landingspagina-ervaring onder gemiddeld.
+- Eerste kandidaten om later op exact uitsluiten te beoordelen: `[aanbouw tekenen online]` en `[uitbouw tekenen zelf]`: samen 4 klikken, €7,68. Niet gewijzigd. Termen met `fundering`, `kosten` of `detail` niet breed blokkeren; bedoeling is niet eenduidig.
+- De actieve advertentie noemt tekenwerk voor aanbouw en uitbouw, vanaf €250 inclusief btw, maar landt op `/bouwtekening-laten-maken.html`. Het bestaande `/aanbouw-uitbouw.html` hoort bij de actieve groep Vergunningbegeleiding en positioneert zich als begeleiding van idee tot vergunning. Besluit: één nieuwe, afzonderlijke pagina voor tekenwerk voor beide zoekwoorden. Geen prijs- of levertijdbelofte van Dakkapel overnemen zonder bevestiging van de scope en levertijd voor aanbouw en uitbouw.
+- Geen wijzigingen in Google Ads, aan Dakkapel, aan de live site of aan `main`.
 
 ## 2. Vergunningbegeleiding
 
