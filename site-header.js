@@ -715,6 +715,7 @@
 
         const actions = document.createElement('div');
         actions.className = 'tba-floating-actions';
+        actions.setAttribute('role', 'navigation');
         actions.setAttribute('aria-label', 'Snelle paginanavigatie');
         actions.innerHTML = `
             <button class="tba-floating-top" type="button" aria-label="Terug naar boven">

@@ -128,3 +128,16 @@ test('drawing examples are unique and distinguish diagrams from client drawings'
     assert.doesNotMatch(extension, /complete-tekening-presentatie/);
     assert.match(extension, /Achtergevel en dwarsdoorsnede van het schematische voorbeeld hierboven/);
 });
+
+test('the general drawing page links from the project text to both dedicated drawing pages', async () => {
+    const html = await readFile(new URL('../_site/bouwtekening-laten-maken.html', import.meta.url), 'utf8');
+    const copy = html.match(/<p class="project-drawing-links">[\s\S]*?<\/p>/)?.[0];
+    assert.ok(copy);
+    assert.match(copy, /href="\/bouwtekening-dakkapel\.html">bouwtekening voor een dakkapel<\/a>/);
+    assert.match(copy, /href="\/bouwtekening-aanbouw-uitbouw\.html">bouwtekening voor een aanbouw of uitbouw<\/a>/);
+});
+
+test('the mobile quick-navigation group has a named landmark instead of a label on a generic div', async () => {
+    const script = await readFile(new URL('../_site/site-header.js', import.meta.url), 'utf8');
+    assert.match(script, /actions\.setAttribute\('role', 'navigation'\);\s*actions\.setAttribute\('aria-label', 'Snelle paginanavigatie'\);/);
+});

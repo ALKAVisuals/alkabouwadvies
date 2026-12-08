@@ -17,6 +17,14 @@
 - Testbranch bevat alleen schematische of al openbare beelden. Privé-referenties zijn alleen opgenomen in het afzonderlijke vergelijkingsbestand voor de eigenaar, niet in de website, repo of online preview. Geen akkoord gevraagd of gegeven voor een nieuwe productie-uitrol.
 
 
+### SEO-nulmeting en vervolg · 8 december 2026
+
+- De **33 live sitemap-URL’s** gaven HTTP 200. Elk document had één unieke titel en metabeschrijving, een viewport en een canonical die met de sitemap overeenkomt. Geen noindex gevonden. Dit is een technische controle, geen bewijs van Googles indexering.
+- **Testbranch:** twee beschrijvende links in de hoofdtekst van Algemeen naar de gespecialiseerde tekenpagina’s. De mobiele snelnavigatie heeft een semantische rol gekregen na een Lighthouse-toegankelijkheidsmelding. Geen wijziging aan tracking, Ads, budgetten, canonicals of vergunningpagina’s.
+- **Mobiele Lighthouse-meting:** SEO 100/100 op de drie tekenpagina’s in de lokale testbuild. Lighthouse meet geautomatiseerde controles, niet inhoudskwaliteit, zoekposities, indexering of conversies. De meting op het openbare domein kon vanuit de testbrowser niet worden voltooid; de scores zijn dus geen productiemeting.
+- **Vervolg na akkoord en uitrol:** verifieer de drie canonieke URL’s in Google Search Console en meet ze opnieuw op het openbare domein. Controleer mobiel op grootste-zichtbare-element-laadtijd en beeldgewicht. Houd het tekenwerk en de vergunningservice gescheiden: scherp de titel van de bestaande Aanbouw/Uitbouw-vergunningpagina aan in de tweede uitrol. Breid Lighthouse daarna per belangrijk paginatype uit en prioriteer organische vertoningen, klikken en echte aanvragen boven alleen een hoge testscore.
+
+
 ## Keuze
 
 Maak één pagina per duidelijke klantvraag, niet per advertentie of zoekwoordvariant. Houd bouwkundig tekenwerk en hulp bij vergunningen herkenbaar gescheiden. Voor de eerste dakkapeltest is een eigen tekenpagina de voorkeursroute: de algemene pagina bedient meerdere actieve groepen en de bestaande dakkapelpagina heeft al verkeer voor vergunningbegeleiding.
