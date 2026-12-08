@@ -194,6 +194,8 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 - Stap 3 van de werkwijze toont het al gebruikte openbare technische tekenblad van de algemene bouwtekeningenpagina, expliciet als afzonderlijk voorbeeld. In Outlook is echte uitbouw-intake gevonden (oude en nieuwe plattegrond, plus een apart geannoteerd plan), maar er is geen aangetoonde koppeling met dat tekenblad. De originele klantbijlagen zijn niet in de site of repo opgenomen.
 
+- Reviews: zes openbare Google-reviewfragmenten uit de bestaande, gecontroleerde selectie. Drie kaarten bij het openen, waarvan twee specifiek over aanbouw en uitbouw. Aanvullende reviews zijn eerlijk gelabeld als tekenwerk of advies. Automatisch wisselen per kaart, met pauze en handmatige bediening.
+
 ## 2. Vergunningbegeleiding
 
 ### 2A. Algemeen
