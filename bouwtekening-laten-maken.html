@@ -144,10 +144,10 @@
         .drawing-complete .drawing-label span { color: var(--gold-light); }
 
         .steps-section { padding: 68px 0; }
-        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
-        .step-card { padding: 22px; border: 1px solid var(--line); }
+
+
         .step-number { display: block; margin-bottom: 18px; color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .14em; }
-        .step-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+
 
         .klantervaringen { padding: 72px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fbfaf7; }
         .ervaringen-inner {
@@ -277,10 +277,10 @@
             .price-details, .form-grid, .upload-grid { grid-template-columns: 1fr; }
             .price-details { gap: 18px; padding: 24px 20px; }
             .price-summary { padding: 25px 20px; }
-            .steps-grid { grid-template-columns: 1fr; gap: 10px; }
-            .step-card { display: grid; grid-template-columns: 42px 1fr; gap: 0 12px; align-items: start; padding: 18px; }
+
+
             .step-number { grid-row: 1 / 3; margin: 2px 0 0; }
-            .step-card h3 { margin-bottom: 4px; }
+
             .klantervaringen { padding: 52px 0; }
             .ervaringen-inner { width: min(100% - 32px, 1200px); padding: 1.5rem 1rem; }
             .ervaringen-header { margin-bottom: 2.25rem; }
@@ -330,6 +330,99 @@
             html { scroll-behavior: auto; }
             .project-card img, .mobile-sticky-cta, .ervaring-card, .ervaring-volgende, .ervaring-dot { transition: none; }
         }
+        .tba-general-process-layout { position: relative; margin-top: 28px; }
+        .process-rail { display: none; }
+        .process-steps { display: grid; gap: clamp(24px, 5vw, 58px); margin: 0; padding: 0; list-style: none; }
+        .process-step { display: grid; gap: clamp(10px, 1.8vw, 22px); min-width: 0; scroll-margin-top: 96px; }
+        .process-step .process-copy, .process-visual { min-width: 0; min-height: 0; border: 1px solid var(--line); }
+        .process-step .process-copy { display: block; padding: clamp(22px, 3.4vw, 46px); background: var(--white); }
+        .process-copy h3 { margin: 0 0 13px; font-size: clamp(1.45rem, 3vw, 2.45rem); line-height: 1.12; }
+        .process-copy .step-number { display: inline-block; margin: 0 0 18px; padding: 6px 10px; border: 1px solid var(--line); color: var(--gold-dark); text-transform: uppercase; }
+        .process-copy p { margin: 0; font-size: .99rem; }
+        .process-visual { display: grid; place-items: center; padding: clamp(18px, 3vw, 38px); background: var(--paper); }
+
+
+        .tba-general-process { overflow: clip; }
+        .tba-general-process.is-measuring .process-step { position: static !important; }
+        @media (min-width: 1024px) {
+            .process-step { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .process-steps { padding-bottom: 45px; }
+            .process-step:nth-child(even) .process-copy { grid-column: 2; grid-row: 1; }
+            .process-step:nth-child(even) .process-visual { grid-column: 1; grid-row: 1; }
+            .process-step .process-copy, .process-visual { min-height: clamp(270px, 32vw, 395px); }
+        }
+        @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+            .process-step { position: sticky; top: var(--process-top); }
+            .process-steps {
+                grid-auto-rows: 1fr;
+                isolation: isolate;
+                gap: clamp(48px, 8vh, 96px);
+                padding-bottom: clamp(32px, 6vh, 80px);
+            }
+            .process-step:nth-child(1) { z-index: 1; }
+            .process-step:nth-child(2) { z-index: 2; }
+            .process-step:nth-child(3) { z-index: 3; }
+            .process-step:nth-child(4) { z-index: 4; }
+            .process-step:not(:first-child) > * { box-shadow: 0 -12px 32px rgb(21 21 21 / 7%); }
+        }
+        @media (min-width: 1152px) {
+            .tba-general-process-layout { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: clamp(15px, 2vw, 29px); }
+            .process-rail { display: block; z-index: 5; }
+            .process-rail ol { display: grid; justify-items: center; gap: 12px; position: sticky; top: clamp(118px, 16vh, 154px); margin: 0; padding: 0; list-style: none; }
+            .process-rail ol::before, .process-rail ol::after {
+                content: ""; position: absolute; z-index: -1; top: 20px; bottom: 20px; width: 1px;
+            }
+            .process-rail ol::before { background: var(--line); }
+            .process-rail ol::after { background: var(--gold); transform-origin: top; transform: scaleY(var(--process-progress, 0)); }
+            @media (prefers-reduced-motion: no-preference) {
+                .process-rail ol::after { transition: transform 500ms cubic-bezier(.22, 1, .36, 1); }
+            }
+            .process-rail a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--gold-dark); font-size: .76rem; font-weight: 750; text-decoration: none; }
+            .process-rail a[aria-current="step"] { border-color: var(--gold); background: var(--gold-light); color: var(--ink); }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .tba-general-process.has-motion .process-step > * {
+                transition: opacity 700ms ease, transform 900ms cubic-bezier(.22, 1, .36, 1), clip-path 1000ms cubic-bezier(.22, 1, .36, 1);
+            }
+            .tba-general-process.has-motion .process-visual { clip-path: inset(0); transition-delay: 85ms; }
+            .tba-general-process.has-motion .process-step.enters-without-transition > * { transition: none; }
+            .tba-general-process.has-motion .process-step:not(.has-entered):not(:focus-within) > * { opacity: 0; }
+            .tba-general-process.has-motion .process-step:not(.has-entered):not(:focus-within) > .process-copy { transform: translateX(-2.75rem); }
+            .tba-general-process.has-motion .process-step:not(.has-entered):not(:focus-within) > .process-visual {
+                transform: translateX(2.75rem);
+                clip-path: inset(0 100% 0 0);
+            }
+            .tba-general-process.has-motion .process-step:nth-child(even):not(.has-entered):not(:focus-within) > .process-copy { transform: translateX(2.75rem); }
+            .tba-general-process.has-motion .process-step:nth-child(even):not(.has-entered):not(:focus-within) > .process-visual {
+                transform: translateX(-2.75rem);
+                clip-path: inset(0 0 0 100%);
+            }
+            @media (max-width: 1023px) {
+                .tba-general-process.has-motion .process-step:nth-child(n):not(.has-entered):not(:focus-within) > * { transform: translateY(1.5rem); }
+                .tba-general-process.has-motion .process-step:nth-child(n):not(.has-entered):not(:focus-within) > .process-visual { clip-path: inset(12% 0 0 0); }
+            }
+        }
+        .tba-general-process { background: #f4f1ea; --process-top: clamp(110px, 16vh, 154px); }
+        .tba-general-process .process-copy p { color: var(--muted); line-height: 1.6; }
+        .tba-general-process .process-copy .tba-process-note { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .89rem; }
+        .tba-general-process .process-visual { background-color: #22201b; background-image: linear-gradient(90deg,#d4b76a13 1px,transparent 1px),linear-gradient(#d4b76a13 1px,transparent 1px); background-size: 15px 15px; }
+        .tba-process-board { width: min(100%, 425px); min-width: 0; margin: 0; padding: clamp(13px, 2.2vw, 25px); border: 1px solid #d5ccba; border-top: 3px solid var(--gold); background: #fffaf0; box-shadow: 0 14px 28px #100d0b60; }
+        .tba-process-visual-label { display: block; margin-bottom: 12px; color: var(--gold-dark); font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+        .tba-process-board figcaption { margin-top: 11px; color: #5b5448; font-size: .78rem; line-height: 1.45; }
+        .tba-process-board img { width: 100%; height: auto; }
+        .tba-variant-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+        .tba-variant-grid li { min-width: 0; border: 1px solid #bcb098; padding: 4px; background: #f2ecdc; text-align: center; font-size: .71rem; line-height: 1.3; color: #423b2f; }
+        .tba-variant-grid .tba-variant-preferred { border-color: #95762b; background: #f0dfb0; }
+        .tba-variant-grid svg { display: block; width: 100%; max-height: 48px; }
+        .tba-variant-grid small { display: block; font-size: .63rem; font-weight: 800; }
+        .tba-process-check { list-style: none; padding: 0; margin: 0; }
+        .tba-process-check li { display: flex; align-items: start; gap: 10px; padding: 9px 0; border-top: 1px solid #cfc5b2; }
+        .tba-process-check li > span { flex: 0 0 22px; color: var(--gold-dark); font-weight: 800; font-size: .73rem; }
+        .tba-process-check strong,.tba-process-check small { display: block; line-height: 1.35; }
+        .tba-process-check strong { font-size: .91rem; }
+        .tba-process-check small { color: #5b5448; }
+        .tba-process-cta { margin-top: 14px; }
+
     </style>
     <script type="application/ld+json">
     {
@@ -470,15 +563,33 @@
             </div>
         </section>
 
-        <section class="steps-section" aria-labelledby="steps-title">
+        <section class="steps-section tba-general-process" aria-labelledby="steps-title" data-general-process>
             <div class="page-shell">
-                <p class="eyebrow">Eenvoudig geregeld</p>
-                <h2 id="steps-title">Zo werkt het</h2>
-                <div class="steps-grid">
-                    <article class="step-card"><span class="step-number">01</span><h3>Aanvraag</h3><p>Vertel ons kort uw bouwplannen.</p></article>
-                    <article class="step-card"><span class="step-number">02</span><h3>Offerte</h3><p>Ontvang een vrijblijvende prijsopgave.</p></article>
-                    <article class="step-card"><span class="step-number">03</span><h3>Uitwerking</h3><p>Na akkoord werken wij uw bouwtekening uit.</p></article>
+                <p class="eyebrow">Van ontwerp tot afstemming</p>
+                <h2 id="steps-title">Zo werken we aan uw bouwplan</h2>
+                <p class="section-copy">U kiest wat u nodig heeft: alleen bouwtekeningen, of ook hulp bij de vergunningaanvraag en afstemming met de aannemer.</p>
+                <div class="tba-general-process-layout">
+                    <nav class="process-rail" aria-label="Stappen van onze werkwijze"><ol><li><a href="#werkwijze-ontwerp" aria-label="Stap 1: Van woonwens naar ontwerp" aria-current="step">01</a></li><li><a href="#werkwijze-tekenwerk" aria-label="Stap 2: Uw bouwtekeningen uitwerken">02</a></li><li><a href="#werkwijze-vergunning" aria-label="Stap 3: De vergunningaanvraag regelen">03</a></li><li><a href="#werkwijze-aannemer" aria-label="Stap 4: Afstemmen met uw aannemer">04</a></li></ol></nav>
+                    <ol class="process-steps" aria-label="Werkwijze bouwtekeningen">
+                        <li id="werkwijze-ontwerp" class="process-step" aria-labelledby="algemene-stap-1" data-process-step>
+                            <article class="process-copy"><span class="step-number">Stap 01</span><h3 id="algemene-stap-1">Van woonwens naar ontwerp</h3><p>Wilt u een ruimere keuken of een andere indeling? Vertel wat u wilt veranderen. Een schets, foto, archieftekening of informatie van uw aannemer mag u meesturen. Heeft u al een plan? Dan kunnen we direct kijken welk tekenwerk nodig is.</p><p class="tba-process-note">Bij een keukenverbouwing vergeleken we vijf indelingen. De opdrachtgever wilde verder kijken naar een open keuken met een uitbouw onder het doorlopende dak.</p></article>
+                            <div class="process-visual"><figure class="tba-process-board" id="algemene-variantvisual"><span class="tba-process-visual-label">Uit de praktijk · vijf ontwerpvarianten</span><ul class="tba-variant-grid"><li><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M5 18h7v13H5z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span>Garage deels</span></li><li><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M4 13h8v27H4z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span>Garage</span></li><li class="tba-variant-preferred"><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M49 22h15v18H49z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span>Uitbouw</span><small>Voorkeur</small></li><li><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M23 40h16v8H23z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span>Portiek</span></li><li><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M49 22h15v18H49zM23 40h16v8H23z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span>Portiek + uitbouw</span></li></ul><figcaption>Schematische weergave van de opties, geen originele projecttekeningen.</figcaption></figure></div>
+                        </li>
+                        <li id="werkwijze-tekenwerk" class="process-step" aria-labelledby="algemene-stap-2" data-process-step>
+                            <article class="process-copy"><span class="step-number">Stap 02</span><h3 id="algemene-stap-2">Uw bouwtekeningen uitwerken</h3><p>U ontvangt eerst een offerte met de prijs en de tekeningen die we voor u maken. Na akkoord werken we uw plan uit in plattegronden, gevelaanzichten en een doorsnede, zoals afgesproken in de offerte.</p><p class="tba-process-note">Bouwtekeningen vanaf €250 incl. btw. Een constructieberekening is een aparte dienst.</p></article>
+                            <div class="process-visual"><figure class="tba-process-board"><span class="tba-process-visual-label">Wat u ontvangt</span><img src="images/website-2026/technische-tekeningen/complete-tekening-presentatie-768.webp" width="768" height="432" alt="Voorbeeldtekenblad met plattegronden en een doorsnede" loading="lazy" decoding="async"><figcaption>Voorbeeldtekenblad uit een ander project, geen volledige werktekening.</figcaption></figure></div>
+                        </li>
+                        <li id="werkwijze-vergunning" class="process-step" aria-labelledby="algemene-stap-3" data-process-step>
+                            <article class="process-copy"><span class="step-number">Stap 03</span><h3 id="algemene-stap-3">De vergunningaanvraag regelen</h3><p>Heeft u ook hulp nodig bij uw aanvraag? Als dit in de offerte is afgesproken, bereiden we de aanvraag voor, dienen we die in en stemmen we vragen van de gemeente met u af.</p><p class="tba-process-note">Vergunningbegeleiding is een aparte dienst en zit niet in de vanafprijs voor bouwtekeningen.</p></article>
+                            <div class="process-visual"><figure class="tba-process-board"><span class="tba-process-visual-label">Vergunningbegeleiding</span><ol class="tba-process-check"><li><span aria-hidden="true">01</span><div><strong>Stukken verzamelen</strong><small>We stemmen af wat voor uw aanvraag nodig is.</small></div></li><li><span aria-hidden="true">02</span><div><strong>Aanvraag indienen</strong><small>Via het Omgevingsloket, als dat is afgesproken.</small></div></li><li><span aria-hidden="true">03</span><div><strong>Vragen opvolgen</strong><small>We bespreken eventuele vragen van de gemeente.</small></div></li></ol><figcaption>Voorbeeld van onze werkwijze bij vergunningbegeleiding.</figcaption></figure></div>
+                        </li>
+                        <li id="werkwijze-aannemer" class="process-step" aria-labelledby="algemene-stap-4" data-process-step>
+                            <article class="process-copy"><span class="step-number">Stap 04</span><h3 id="algemene-stap-4">Afstemmen met uw aannemer</h3><p>Als dit is afgesproken, lichten we de tekeningen toe en bespreken we uitvoeringsvragen met uw aannemer. Zo is vóór de start duidelijk wat er op de tekening staat en waar nog een keuze nodig is.</p><p class="tba-process-note">Afstemming met uw aannemer spreken we apart af.</p></article>
+                            <div class="process-visual"><figure class="tba-process-board"><span class="tba-process-visual-label">Van tekening naar uitvoering</span><ol class="tba-process-check"><li><span aria-hidden="true">01</span><div><strong>Tekeningen toelichten</strong><small>De bestaande en nieuwe situatie naast elkaar.</small></div></li><li><span aria-hidden="true">02</span><div><strong>Vragen bespreken</strong><small>Welke punten heeft de aannemer nog nodig?</small></div></li><li><span aria-hidden="true">03</span><div><strong>Afspraken vastleggen</strong><small>Duidelijk welke keuzes nog openstaan.</small></div></li></ol><figcaption>Voorbeeld van afstemming met uw aannemer.</figcaption></figure></div>
+                        </li>
+                    </ol>
                 </div>
+                <div class="tba-process-cta"><a class="gold-button" href="#aanvraag">Vraag een offerte aan voor uw bouwtekening</a></div>
             </div>
         </section>
 
@@ -835,6 +946,163 @@
                 if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
                 renderMobileReview(activeIndex + (deltaX < 0 ? 1 : -1), true);
             }, { passive: true });
+        })();
+    </script>
+<script>
+        (() => {
+            const section = document.querySelector('[data-general-process]');
+            if (!section) return;
+            const steps = [...section.querySelectorAll('[data-process-step]')];
+            const links = [...section.querySelectorAll('.process-rail a')];
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let destinations = [];
+            let tops = [];
+            let frame = 0;
+            let active = -1;
+            let navigationFrame = 0;
+            let stacks = false;
+            let observer;
+            let lastScroll = scrollY;
+
+            function reveal(step, instant = false) {
+                if (step.classList.contains('has-entered')) return;
+                if (instant) step.classList.add('enters-without-transition');
+                step.classList.add('has-entered');
+                observer?.unobserve(step);
+            }
+
+            function sync() {
+                frame = 0;
+                const jumped = Math.abs(scrollY - lastScroll) > innerHeight / 2;
+                lastScroll = scrollY;
+                let index = 0;
+                for (let i = 1; i < tops.length; i++) {
+                    if (stacks ? scrollY + 1 >= destinations[i] : scrollY + innerHeight * .42 >= tops[i]) index = i;
+                }
+                if (jumped && observer) {
+                    steps.filter(step => step.getBoundingClientRect().top < innerHeight && step.getBoundingClientRect().bottom > 0)
+                        .forEach(step => reveal(step, true));
+                }
+                if (active === index) return;
+                active = index;
+                section.style.setProperty('--process-progress', index / Math.max(steps.length - 1, 1));
+                links.forEach((link, i) => {
+                    if (i === index) link.setAttribute('aria-current', 'step');
+                    else link.removeAttribute('aria-current');
+                });
+            }
+
+            function measure() {
+                stacks = getComputedStyle(steps[0]).position === 'sticky';
+                const anchors = steps.map((step) => parseFloat(getComputedStyle(step).top) || 96);
+                section.classList.add('is-measuring');
+                tops = steps.map((step) => scrollY + step.getBoundingClientRect().top);
+                section.classList.remove('is-measuring');
+                destinations = tops.map((top, index) => Math.max(0, top - anchors[index]));
+                sync();
+            }
+
+            // Adapted from the ALKA Visuals ServicesProcess component.
+            function stopNavigation() {
+              if (!navigationFrame) return;
+              window.cancelAnimationFrame(navigationFrame);
+              navigationFrame = 0;
+              delete section.dataset.processNavigating;
+            }
+
+            function animateToStep(targetTop) {
+              stopNavigation();
+              if (reduced.matches) {
+                window.scrollTo({ top: targetTop, behavior: "instant" });
+                return;
+              }
+
+              const startTop = window.scrollY;
+              const distance = targetTop - startTop;
+              if (Math.abs(distance) < 2) return;
+              const duration = Math.min(1800, Math.max(700, Math.abs(distance) * 0.55));
+              const startedAt = performance.now();
+              section.dataset.processNavigating = "true";
+
+              const tick = (now) => {
+                const progress = Math.min(1, (now - startedAt) / duration);
+                const eased = progress < 0.5
+                  ? 4 * progress * progress * progress
+                  : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+                window.scrollTo({ top: startTop + distance * eased, behavior: "instant" });
+
+                if (progress < 1) {
+                  navigationFrame = window.requestAnimationFrame(tick);
+                } else {
+                  navigationFrame = 0;
+                  delete section.dataset.processNavigating;
+                }
+              };
+
+              navigationFrame = window.requestAnimationFrame(tick);
+            }
+
+            window.addEventListener("wheel", stopNavigation, { passive: true });
+            window.addEventListener("touchstart", stopNavigation, { passive: true });
+            window.addEventListener("keydown", event => {
+                if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) stopNavigation();
+            });
+
+            links.forEach((link, index) => link.addEventListener('click', (event) => {
+                if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+                if (destinations[index] === undefined) measure();
+                if (destinations[index] === undefined) return;
+                event.preventDefault();
+                animateToStep(destinations[index]);
+            }));
+            window.addEventListener('scroll', () => {
+                if (!frame) frame = requestAnimationFrame(sync);
+            }, { passive: true });
+            window.addEventListener('resize', measure, { passive: true });
+            function goToLinkedStep() {
+                const index = steps.findIndex(step => '#' + step.id === location.hash);
+                if (index < 0) return;
+                stopNavigation();
+                measure();
+                if (observer) reveal(steps[index], true);
+                window.scrollTo({ top: destinations[index], behavior: 'instant' });
+                sync();
+            }
+
+            function configureMotion() {
+                observer?.disconnect();
+                observer = undefined;
+                const animate = !reduced.matches && 'IntersectionObserver' in window;
+                section.classList.toggle('has-motion', animate);
+                if (!animate) return;
+                observer = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting) reveal(entry.target);
+                    }
+                }, { rootMargin: '0px 0px -12% 0px', threshold: .14 });
+                steps.filter(step => !step.classList.contains('has-entered')).forEach(step => observer.observe(step));
+            }
+
+            section.addEventListener('focusin', (event) => {
+                const step = event.target.closest('[data-process-step]');
+                if (!step) return;
+                const index = steps.indexOf(step);
+                if (observer) reveal(step, true);
+                if (stacks && index !== active) window.scrollTo({ top: destinations[index], behavior: 'instant' });
+            });
+            window.addEventListener('hashchange', goToLinkedStep);
+            window.addEventListener('load', () => {
+                measure();
+                requestAnimationFrame(goToLinkedStep);
+            }, { once: true });
+            reduced.addEventListener?.('change', () => {
+                stopNavigation();
+                configureMotion();
+                measure();
+            });
+            if ('ResizeObserver' in window) new ResizeObserver(measure).observe(section);
+            configureMotion();
+            measure();
         })();
     </script>
 </body>

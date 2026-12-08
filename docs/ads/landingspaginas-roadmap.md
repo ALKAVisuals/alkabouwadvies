@@ -27,12 +27,13 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 
 ### 1A. Algemeen
 
-**Status:** huidige pagina behouden; beoordeling per onderdeel volgt.  
-**Nu:** [algemene bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html).  
-**Volgende actie:** analyseer algemene tekenopdrachten en de vergunninggerichte tekenvraag afzonderlijk. Houd de algemene bestemming aan tot de cijfers een andere route onderbouwen.
+**Status:** de bestaande URL blijft; de werkwijze is in vier scrollkaarten op de testbranch uitgewerkt, niet gepubliceerd.  
+**Nu:** [algemene bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html). De inhoud behandelt ontwerp, bouwtekeningen, aparte vergunningbegeleiding en apart afgesproken afstemming met de aannemer. De vijf schematische varianten illustreren alleen de ontwerpfase. Het openbare technische tekenblad is gelabeld als voorbeeld uit een ander project; originele klantdocumenten zitten niet in de repo. Bestaande offerteflow blijft behouden.  
+**Nulmeting (9 sep–7 dec 2026):** 223 klikken, €481,03, één gemeten offerteformulier en vier homepagebezoeken van 60 seconden. ‘Bouwtekening laten maken’ (zinsgroep + exact) kostte €347,07 voor 155 klikken zonder gemeten formulier; score 4/10, landingspagina-ervaring ondergemiddeld.  
+**Volgende actie:** rond zoektermen en de aansluiting tussen kop, vanafprijs en advertentie af. Behoud de URL, het budget en de bestaande campagne-instellingen. De live formuliertest volgt pas na de gezamenlijke publicatie.
 
 1. [ ] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
-2. [ ] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
+2. [x] Kwaliteitsscore en drie onderdelen gecontroleerd: de algemene hoofdterm heeft een ondergemiddelde landingspagina-ervaring; advertentierelevantie en verwachte CTR zijn gemiddeld.
 3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
 4. [ ] Irrelevante zoekopdrachten en eventuele uitsluitingen beoordelen; alleen gericht aanpassen.
 5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
@@ -44,7 +45,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 
 **Status:** stappen 1–8 afgerond voor Dakkapel als testconcept. Uitgevoerd op de testbranch; de nieuwe pagina is niet gepubliceerd. De twee exacte doe-het-zelfuitsluitingen zijn de enige afgesproken advertentiewijzigingen die al actief zijn.
 **Nu:** de actieve advertentie verwijst naar de algemene bouwtekeningenpagina.  
-**Volgende actie:** wachten op de gezamenlijke website-uitrol voor Bouwtekeningen en akkoord; Dakkapel niet los publiceren. Voor 1C is het onderzoek hervat; 1A blijft voorlopig liggen.
+**Volgende actie:** wachten op de gezamenlijke website-uitrol voor Bouwtekeningen en akkoord; Dakkapel niet los publiceren. Voor 1C resteert de eindcontrole; 1A is inmiddels gestart.
 
 1. [x] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
 2. [x] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
