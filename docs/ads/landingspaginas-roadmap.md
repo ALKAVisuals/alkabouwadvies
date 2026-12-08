@@ -52,7 +52,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 4. [x] Irrelevante zoekopdrachten beoordeeld; twee exacte uitsluitingen toegevoegd en gecontroleerd.
 5. [x] Positie en vertoningsaandeel gecontroleerd. Biedingen en budget behouden.
 6. [x] Google-aanbevelingen voor Bouwtekeningen beoordeeld voor Dakkapel; niets toegepast.
-7. [x] Openbare concurrentenvergelijking afgerond. Werkelijke veilingoverlap nog te verifiëren in Google Ads.
+7. [x] Openbare concurrenten en werkelijke veilingoverlap voor Dakkapel gecontroleerd.
 8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
 #### Bouwbrief: dakkapeltekeningen
@@ -130,8 +130,31 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 | [AK Bouwadvies](https://akbouwadvies.nl/diensten/bouwkundig-tekenwerk/dakkapel-tekening) | Vanaf circa €300 voor standaardwerk; meestal binnen 5 werkdagen; compleet tekenpakket aangeboden | Vijf werkdagen is nuttig, maar niet uniek |
 | [Tekenburo Vreeker](https://www.tekenburovreeker.nl/bouwtekening-dakkapel) | Vanaf €450 incl. btw voor tekenwerk; ook het vergunningstraject als afzonderlijke mogelijkheid | Prijzen niet rechtstreeks vergelijken zonder pakketinhoud |
 
-- Dit zijn bevestigde **aanbieders van vergelijkbaar werk**, geen bevestigde adverteerders in dezelfde veilingen. Openbare pagina’s zeggen niets over hun klikprijzen, budget of aanvragen. Voor werkelijk overlap: [Veilinginzichten](https://support.google.com/google-ads/answer/2579754?hl=nl) van de advertentiegroep **bouwtekening / dakkapel**, 9 september t/m 7 december 2026. Beschikbaarheid hangt af van Google's minimumactiviteit. Het rapport was niet beschikbaar via de gebruikte koppeling.
+- Dit zijn **aanbieders van vergelijkbaar werk**. Openbare pagina’s zeggen niets over hun klikprijzen, budget of aanvragen. De daadwerkelijke overlap is daarna apart vastgesteld in het Google Ads-rapport hieronder.
 - Besluit voor TBA: bied aan dat klanten bestaande stukken, schets of aannemerstekening meesturen en dat vooraf duidelijk is welk tekenwerk nog nodig is. Gebruik **vanaf €250 incl. btw** en **gebruikelijk 5 werkdagen** als ondersteunende beloften, geen prijs- of snelheidsclaim, geen garantie op goedkeuring. Laat het tekenvoorbeeld op de pagina als bewijs van werk, niet als lokmiddel. Geen biedingen op concurrentnamen, geen Google Ads- of websitewijziging.
+
+#### Aanvulling stap 7: daadwerkelijke veilingoverlap
+
+Bron: screenshot uit Google Ads, gefilterd op **Bouwtekeningen | Search | NL → bouwtekening / dakkapel**, periode **23 juli t/m 8 december 2026**. Dit is een andere periode dan de 90-daagse nulmeting. TBA: 33,78% vertoningsaandeel, 75,15% bovenaan voor gerealiseerde vertoningen en 30,69% absoluut bovenaan.
+
+| Domein | Vertoningsaandeel | Overlap | Hoger dan TBA als beide verschijnen |
+| --- | ---: | ---: | ---: |
+| sktekenwerk.nl | 43,83% | 33,96% | 57,04% |
+| beneluxdakkapellen.nl | 14,19% | 19,72% | 34,32% |
+| bouwtekenburonh.nl | 21,44% | 17,62% | 50,33% |
+| bouwtekeningexpert.nl | 16,28% | 12,49% | 28,04% |
+| ruiterdakkapellen.nl | <10% | 11,20% | 32,29% |
+| bewustbouwadvies.nl | 12,22% | 10,97% | 92,55% |
+| wiltek.nl | 11,59% | 10,50% | 65,56% |
+| crew-a.nl | <10% | 8,40% | 65,28% |
+| constructiefgoed.nl | <10% | 7,82% | 31,34% |
+| bouwtekeningmaken.nl | <10% | 7,47% | 17,19% |
+| tekenburovreeker.nl | <10% | 4,20% | 33,33% |
+| teken-direct.nl | 10,64% | 3,97% | 67,65% |
+| wb4u.nl | <10% | 2,45% | 52,38% |
+| bouwplanvergunning.nl | <10% | 2,45% | 33,33% |
+
+SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoonde vertoningsaandeel in deze tabel. Bouwtekenburo NH en Bouwtekeningexpert zijn overige directe aanbieders van [dakkapeltekenwerk](https://bouwtekenburonh.nl/bouwtekening-dakkapel/) en [dakkapeltekeningen](https://www.bouwtekeningexpert.nl/bouwtekening-dakkapel). Benelux is in de veiling vaak zichtbaar, maar niet hetzelfde type aanbieder als een tekenbureau. Bewust staat vaak hoger wanneer beide verschijnen, maar verschijnt minder vaak tegelijk. [Definities van Google](https://support.google.com/google-ads/answer/2579754?hl=nl). Conclusie ongewijzigd: geen biedingen verhogen of op concurrentnamen gaan adverteren.
 
 ### 1C. Aanbouw / Uitbouw
 
