@@ -115,3 +115,16 @@ test('all drawing landing pages use the same local review controls and genuine i
         for (const [, quote, name] of cards) assert.ok(source.find(item => item.name === name.trim())?.text.includes(quote));
     }
 });
+
+test('drawing examples are unique and distinguish diagrams from client drawings', async () => {
+    const read = name => readFile(new URL('../_site/bouwtekening-' + name + '.html', import.meta.url), 'utf8');
+    const [general, dormer, extension] = await Promise.all(['laten-maken','dakkapel','aanbouw-uitbouw'].map(read));
+    assert.equal((general.match(/<img[^>]+src="[^"]*complete-tekening-presentatie/g) ?? []).length, 1);
+    assert.match(general, /geen originele projecttekeningen/);
+    const views = [...dormer.matchAll(/<svg viewBox="([^"]+)"[^>]*aria-labelledby="(?:bestaand|nieuw)-svg-title[\s\S]*?<\/svg>/g)];
+    assert.equal(views.length, 2);
+    assert.equal(views[0][1], views[1][1]);
+    for (const [view] of views) assert.match(view, /M28 245h424[\s\S]*url\(#buren-/);
+    assert.doesNotMatch(extension, /complete-tekening-presentatie/);
+    assert.match(extension, /Achtergevel en dwarsdoorsnede van het schematische voorbeeld hierboven/);
+});

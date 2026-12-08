@@ -9,6 +9,14 @@
 - Conceptcorrecties: één reviewmechanisme met drie startkaarten op desktop en één zichtbare review tegelijk op mobiel, pauze/handmatige wissel en respect voor minder beweging; navigatie ondersteunt de URL met en zonder .html; dubbele tekenbladweergave bij stap 2 op Algemeen verwijderd; Netlify-dienstveld gecorrigeerd.
 - Geen nieuwe live uitrol, Ads-wijziging of nieuwe inzending in Netlify. De eerdere toestemming voor de losse correctie is niet gebruikt. Eerst beeldkeuze in een afgeschermde preview afstemmen en daarna één gezamenlijke correctie ter goedkeuring voorleggen. GA4/Google Ads-attributie is afzonderlijk nog niet aangetoond.
 
+### Beeldvoorstel voor de gezamenlijke preview
+
+- **Algemeen:** één openbaar technisch tekenblad, in de opening. Stap 1 houdt de schematische vergelijking en varianten; stap 2 laat zien wat de klant ontvangt, zonder het openingsbeeld te herhalen.
+- **Dakkapel:** schematische bestaande gevel zonder dakkapel en dezelfde gevel met dakkapel. Zelfde schaal, uitsnede, grondlijn en neutrale arcering aan de burenzijde. De werkelijke klantvergelijking is een privé-referentie, geen openbare illustratie.
+- **Aanbouw/Uitbouw:** de vergelijking van de begane grond en het voorbeeldblad bij oplevering tonen één doorlopend fictief voorbeeld. Het blad toont een achtergevel en dwarsdoorsnede met uitbreiding in goud en vervangt het generieke tekenblad van een ander project. Geen constructieberekening of werktekening.
+- Testbranch bevat alleen schematische of al openbare beelden. Privé-referenties zijn alleen opgenomen in het afzonderlijke vergelijkingsbestand voor de eigenaar, niet in de website, repo of online preview. Geen akkoord gevraagd of gegeven voor een nieuwe productie-uitrol.
+
+
 ## Keuze
 
 Maak één pagina per duidelijke klantvraag, niet per advertentie of zoekwoordvariant. Houd bouwkundig tekenwerk en hulp bij vergunningen herkenbaar gescheiden. Voor de eerste dakkapeltest is een eigen tekenpagina de voorkeursroute: de algemene pagina bedient meerdere actieve groepen en de bestaande dakkapelpagina heeft al verkeer voor vergunningbegeleiding.

@@ -540,7 +540,7 @@
         }
     .uitbouw-step-sheet { margin: 0; width: min(100%, 410px); padding: clamp(18px, 4vw, 37px); color: var(--ink); background: #f7f3e8; border: 1px solid #d5c7a6; box-shadow: 0 16px 35px rgba(0,0,0,.13); }
         .uitbouw-step-sheet--technisch { width: min(100%, 560px); padding: clamp(10px, 2vw, 20px); }
-        .uitbouw-step-sheet--technisch img { display: block; width: 100%; height: auto; }
+        .uitbouw-step-sheet--technisch svg { display: block; width: 100%; height: auto; }
         .uitbouw-sheet-note { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; }
         .uitbouw-step-sheet figcaption { margin-top: 12px; font-size: .88rem; font-weight: 700; }
         .uitbouw-step-sheet svg { display: block; width: 100%; height: auto; }
@@ -628,8 +628,36 @@
             <li id="werkwijze-uitwerking" class="process-step" aria-labelledby="process-title-3" data-process-step>
 <article class="step-card process-copy"><span class="step-number">Stap 03</span><h3 id="process-title-3">Uitwerking en oplevering</h3><p>We werken uw aanbouw of uitbouw uit en leveren de afgesproken tekeningen als PDF. Heeft u ook hulp nodig bij het indienen? Dat is een aparte dienst.</p></article>
 <div class="process-visual process-visual--uitbouw"><figure class="uitbouw-step-sheet uitbouw-step-sheet--technisch">
-<img src="images/website-2026/technische-tekeningen/complete-tekening-presentatie-768.webp" srcset="images/website-2026/technische-tekeningen/complete-tekening-presentatie-400.webp 400w, images/website-2026/technische-tekeningen/complete-tekening-presentatie-768.webp 768w, images/website-2026/technische-tekeningen/complete-tekening-presentatie-1200.webp 1200w" sizes="(max-width: 700px) 85vw, 45vw" width="1200" height="675" alt="Voorbeeld van een technisch tekenblad met plattegronden en een doorsnede" loading="lazy" decoding="async">
-<figcaption>Voorbeeld van een technisch tekenblad <span class="uitbouw-sheet-note">Afzonderlijk voorbeeld, niet van de uitbouw hierboven.</span></figcaption>
+<svg viewBox="0 0 640 382" width="640" height="382" role="img" aria-labelledby="uitbouw-blad-titel uitbouw-blad-beschrijving" xmlns="http://www.w3.org/2000/svg">
+  <title id="uitbouw-blad-titel">Voorbeeldblad bij de uitbouw hierboven</title>
+  <desc id="uitbouw-blad-beschrijving">Achtergevel met een brede glazen pui en een dwarsdoorsnede van de uitbouw. De toegevoegde delen zijn in goud gemarkeerd.</desc>
+  <rect x="11" y="12" width="618" height="356" rx="4" fill="#faf8f3" stroke="#cdc3ac"/>
+  <g fill="#282822" font-family="Inter, Arial, sans-serif">
+    <text x="39" y="50" font-size="21" font-weight="700">Uitbouw aan de achterzijde</text>
+    <text x="39" y="72" font-size="13" fill="#665943">SCHEMATISCH TEKENBLAD</text>
+    <text x="39" y="119" font-size="16" font-weight="700">01 · Achtergevel</text>
+    <text x="338" y="119" font-size="16" font-weight="700">02 · Dwarsdoorsnede</text>
+    <path d="M39 92h562m-281 16v194m-281 15h562" stroke="#cdc3ac"/>
+    <text x="39" y="343" font-size="13">Goud geeft de toegevoegde uitbouw aan</text>
+  </g>
+  <g transform="translate(40 134)" fill="none" stroke="#282822" stroke-linejoin="round" stroke-width="2">
+    <path d="M16 65l111-59 111 59v91H16z" fill="#f3f0e9"/>
+    <path d="M30 69h195M103 32h48m-48 5h48"/>
+    <path d="M78 77h41v28H78zm57 0h41v28h-41z" fill="#dae5e7"/>
+    <path d="M16 156v-41h222v41z" fill="#e9d8b0" stroke="#98713e"/>
+    <path d="M14 114h226m-202 8h178v34H38z" stroke="#98713e" fill="#dbe8e9"/>
+    <path d="M82 122v34m45-34v34m45-34v34" stroke="#98713e"/>
+    <path d="M3 158h251" stroke="#777063"/>
+  </g>
+  <g transform="translate(338 134)" fill="none" stroke="#282822" stroke-linejoin="round" stroke-width="2">
+    <path d="M11 68 78 7l77 61v87H11z" fill="#f3f0e9"/>
+    <path d="M16 71h135m-140 32h144M23 148h120"/>
+    <path d="M155 156v-41h88v41z" fill="#e9d8b0" stroke="#98713e"/>
+    <path d="M154 114h91m-90 32h82m0-23v24m-82-23v21" stroke="#98713e"/>
+    <path d="M4 158h250" stroke="#777063"/>
+  </g>
+</svg>
+<figcaption>Achtergevel en dwarsdoorsnede van het schematische voorbeeld hierboven.<span class="uitbouw-sheet-note">Illustratie, geen werktekening of constructieberekening.</span></figcaption>
 </figure></div></li>
           </ol></div>
         </div></section>
