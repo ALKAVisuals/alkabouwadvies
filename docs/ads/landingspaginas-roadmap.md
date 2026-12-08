@@ -23,6 +23,13 @@ Er zijn twee hoofdonderdelen met elk dezelfde drie advertentiegroepen: **Algemee
 
 Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staan. Pas eventuele bestemmingslinks in Google Ads daarna en na afzonderlijk akkoord aan. Evaluatie na livegang blijft in elke relevante checklist open tot er voldoende gegevens zijn; die evaluatie is geen voorwaarde om een nog niet gepubliceerde release in preview goed te keuren.
 
+### Vrijgavecontrole offerteformulier — release 1
+
+- **Vóór publicatie:** controleer de drie formulierbronnen en velden in de build, zonder versturen. De tekeningpagina’s roepen `tbaTrackLead('offerteaanvraag')` pas na een succesvolle formulierrespons aan. De preview verzendt het echte GA4-event niet: daarvoor zijn het productiedomein en toestemming **Analyse + conversiemeting** vereist. Dit is geen reden om de aparte trackingbranch mee te publiceren.
+- **Na akkoord en website-livegang, vóór advertentiewijzigingen:** gebruik één duidelijk gemarkeerde, rechtstreekse testaanvraag (zonder op een betaalde advertentie te klikken). Controleer de ontvangst in Netlify: juiste formuliernaam, paginabron, projecttype en dienst. Controleer in Tag Assistant of GA4 DebugView dat bij geschikte toestemming één `generate_lead` met `form_type=offerteaanvraag` binnenkomt. Controleer de afwijzing en toestemmingsgevallen zonder extra echte aanvragen. Tel de test niet mee als klantaanvraag.
+- **Betaalde herkomst apart verifiëren:** in Google Ads staat automatisch taggen aan; de bestaande actie **GA4 - Offerteformulier verzonden** importeert GA4-event `generate_lead` (geverifieerd 8 december 2026). Controleer bij publicatie dat doorverwijzingen klik-ID’s behouden. Een rechtstreekse test hoeft niet in Google Ads als betaalde conversie te verschijnen; vergelijk de eerste echte, daarvoor in aanmerking komende Ads-aanvraag afzonderlijk op conversieactie.
+- **Rapportage:** Bouwtekeningen gebruikt accountstandaarddoelen; formulier (website), contactkliks en paginabezoeken tellen mee voor de campagnedoelen. Ook de oudere websiteactie **offerte aanvraag 12659** staat primair. Neem het totaal **Conversies** dus niet als aantal offertes en tel beide offerteacties niet zonder controle bij elkaar op. Bekijk de gemeten formulieren per actie en houd het aantal werkelijke aanvragen apart. Geen conversiedoelen wijzigen als onderdeel van deze releasecontrole.
+
 ## 1. Bouwtekeningen
 
 ### 1A. Algemeen
