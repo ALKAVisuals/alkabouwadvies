@@ -116,6 +116,11 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 - **Doel-CPA (gewenste kosten per conversie):** niet instellen zolang onvoldoende echte offerteaanvragen betrouwbaar gemeten worden.
 - Geen wijziging aan aanbevelingen, accountinstellingen, advertenties, budget of biedingen. Volgende stap: concurrenten vergelijken en vastleggen wat voor Dakkapel bruikbaar is.
 
+#### Netlify-offerteformulier: controle 8 december 2026
+
+- In het live Netlify-project `bouwadvies` is het bestaande formulier `offerteaanvraag` actief. Het formulier voor de nieuwe dakkapelpagina hergebruikt dit. Eén verborgen veld heette op de testbranch `diensten[]`, terwijl het geregistreerde Netlify-veld `diensten` heet. De dakkapelpagina gebruikt nu `diensten=bouwtekening`; alle verzonden velden zijn statisch naast de geregistreerde velden gelegd.
+- Geen publicatie, Netlify-instellingen of testaanvraag. Controle na livegang: één gemarkeerde aanvraag, ontvangst met bron en dienst in Netlify controleren, en afzonderlijk nagaan of de websiteconversie bij geschikte toestemming wordt geregistreerd. De bestaande Ads-actie `GA4 - Offerteformulier verzonden` is niet hetzelfde als `Leadformulier - Verzenden` voor Googles eigen advertentieformulier. Geen actief Google-leadformulier op campagne of account aangetroffen; niets ingeschakeld of gekoppeld.
+
 ### 1C. Aanbouw / Uitbouw
 
 **Status:** volgt na de eerste beoordeling van Dakkapel.  
