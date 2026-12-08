@@ -12,8 +12,12 @@ test('general drawing landing page offers four accessible process cards before t
         assert.match(flow, new RegExp('id="werkwijze-' + id + '" class="process-step"'));
     }
     assert.equal((flow.match(/data-process-step>/g) ?? []).length, 4);
-    assert.equal((flow.match(/<svg /g) ?? []).length, 5);
-    assert.match(flow, /Schematische weergave van de opties/);
+    assert.equal((flow.match(/<svg /g) ?? []).length, 6);
+    assert.equal((flow.match(/aria-haspopup="dialog"/g) ?? []).length, 6);
+    assert.match(flow, /Bestaande situatie/);
+    assert.match(flow, /Voorkeursontwerp/);
+    assert.match(html, /<dialog class="tba-plan-dialog" aria-labelledby="tba-plan-dialog-title"/);
+    assert.match(flow, /Schematische weergave van beide indelingen/);
     assert.match(flow, /Voorbeeldtekenblad uit een ander project/);
     assert.match(flow, /Vergunningbegeleiding is een aparte dienst/);
     assert.match(flow, /Afstemming met uw aannemer spreken we apart af/);

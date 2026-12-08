@@ -410,11 +410,11 @@
         .tba-process-visual-label { display: block; margin-bottom: 12px; color: var(--gold-dark); font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
         .tba-process-board figcaption { margin-top: 11px; color: #5b5448; font-size: .78rem; line-height: 1.45; }
         .tba-process-board img { width: 100%; height: auto; }
-        .tba-variant-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-        .tba-variant-grid li { min-width: 0; border: 1px solid #bcb098; padding: 4px; background: #f2ecdc; text-align: center; font-size: .71rem; line-height: 1.3; color: #423b2f; }
-        .tba-variant-grid .tba-variant-preferred { border-color: #95762b; background: #f0dfb0; }
-        .tba-variant-grid svg { display: block; width: 100%; max-height: 48px; }
-        .tba-variant-grid small { display: block; font-size: .63rem; font-weight: 800; }
+
+
+
+
+
         .tba-process-check { list-style: none; padding: 0; margin: 0; }
         .tba-process-check li { display: flex; align-items: start; gap: 10px; padding: 9px 0; border-top: 1px solid #cfc5b2; }
         .tba-process-check li > span { flex: 0 0 22px; color: var(--gold-dark); font-weight: 800; font-size: .73rem; }
@@ -422,6 +422,32 @@
         .tba-process-check strong { font-size: .91rem; }
         .tba-process-check small { color: #5b5448; }
         .tba-process-cta { margin-top: 14px; }
+
+
+        .tba-compare-board { width: 100%; }
+        .tba-plan-pair,.tba-plan-alts { display: grid; gap: 8px; }
+        .tba-plan-pair { grid-template-columns: repeat(2, minmax(0,1fr)); }
+        .tba-plan-alts { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+        .tba-plan-pair figure,.tba-plan-alts figure { min-width: 0; margin: 0; border: 1px solid #d5ccba; background: #f7f1e4; }
+        .tba-plan-pair figure:nth-child(2) { border-color: var(--gold); }
+        .tba-plan-zoom { display: block; position: relative; width: 100%; padding: 0; border: 0; background: #faf7ef; color: inherit; cursor: zoom-in; }
+        .tba-plan-zoom svg,.tba-plan-zoom img { display: block; width: 100%; height: auto; }
+        .tba-plan-pair .tba-plan-zoom svg,.tba-plan-pair .tba-plan-zoom img { aspect-ratio: 1.39; object-fit: contain; }
+        .tba-plan-alts .tba-plan-zoom svg,.tba-plan-alts .tba-plan-zoom img { aspect-ratio: 1.55; object-fit: contain; max-height: 67px; }
+        .tba-plan-action { position: absolute; right: 4px; bottom: 4px; padding: 2px 6px; background: #fffaf0; color: #59451a; border: 1px solid #d5ccba; font-size: .64rem; font-weight: 720; }
+        .tba-plan-alts .tba-plan-action { display: none; }
+        .tba-plan-zoom:focus-visible,.tba-plan-close:focus-visible { outline: 2px solid #795b1e; outline-offset: -2px; }
+        .tba-plan-pair figcaption,.tba-plan-alts figcaption { margin: 0; border-top: 1px solid #d5ccba; padding: 6px; font-size: .72rem; color: #353026; font-weight: 700; }
+        .tba-plan-caption { margin: 8px 0; color: #5b5448; font-size: .76rem; }
+        .tba-compare-board h4 { margin: 10px 0 6px; font-size: .75rem; }
+        .tba-plan-dialog { width: min(940px,94vw); max-height: 90dvh; padding: clamp(10px,2vw,20px); border: 1px solid #b3944d; background: #fffaf0; color: var(--ink); overflow: auto; }
+        .tba-plan-dialog::backdrop { background: #140f0bba; }
+        .tba-plan-dialog-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .tba-plan-dialog-bar h2 { margin: 0; font-size: 1rem; }
+        .tba-plan-close { border: 1px solid var(--gold-dark); padding: 5px 9px; color: var(--ink); background: #ead9aa; cursor: pointer; }
+        .tba-plan-detail svg,.tba-plan-detail img { display: block; width: 100%; height: auto; max-height: 76dvh; object-fit: contain; }
+        @media (min-width: 1024px) { #werkwijze-ontwerp { grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr); } #werkwijze-ontwerp .process-visual { padding: clamp(14px,2vw,28px); } }
+        @media (max-width: 620px) { .tba-plan-pair { grid-template-columns: 1fr; } .tba-plan-alts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
     </style>
     <script type="application/ld+json">
@@ -573,7 +599,13 @@
                     <ol class="process-steps" aria-label="Werkwijze bouwtekeningen">
                         <li id="werkwijze-ontwerp" class="process-step" aria-labelledby="algemene-stap-1" data-process-step>
                             <article class="process-copy"><span class="step-number">Stap 01</span><h3 id="algemene-stap-1">Van woonwens naar ontwerp</h3><p>Wilt u een ruimere keuken of een andere indeling? Vertel wat u wilt veranderen. Een schets, foto, archieftekening of informatie van uw aannemer mag u meesturen. Heeft u al een plan? Dan kunnen we direct kijken welk tekenwerk nodig is.</p><p class="tba-process-note">Bij een keukenverbouwing vergeleken we vijf indelingen. De opdrachtgever wilde verder kijken naar een open keuken met een uitbouw onder het doorlopende dak.</p></article>
-                            <div class="process-visual"><figure class="tba-process-board" id="algemene-variantvisual"><span class="tba-process-visual-label">Uit de praktijk · vijf ontwerpvarianten</span><ul class="tba-variant-grid"><li><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M5 18h7v13H5z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span>Garage deels</span></li><li><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M4 13h8v27H4z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span>Garage</span></li><li class="tba-variant-preferred"><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M49 22h15v18H49z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span>Uitbouw</span><small>Voorkeur</small></li><li><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M23 40h16v8H23z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span>Portiek</span></li><li><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M49 22h15v18H49zM23 40h16v8H23z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span>Portiek + uitbouw</span></li></ul><figcaption>Schematische weergave van de opties, geen originele projecttekeningen.</figcaption></figure></div>
+                            <div class="process-visual"><div class="tba-process-board tba-compare-board" id="algemene-variantvisual">
+                                <span class="tba-process-visual-label">Begane grond · bestaand en ontwerp</span>
+                                <div class="tba-plan-pair"><figure><button class="tba-plan-zoom" type="button" aria-haspopup="dialog" aria-label="Vergroot bestaande situatie" data-plan="bestaand" data-label="Bestaande situatie"><svg viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="220" height="145" fill="#faf7ef"/><path d="M37 24h108v19h22v77H81v-13H37z" fill="#f3eddf" stroke="#26231d" stroke-width="2.2" stroke-linejoin="round"/><path d="M37 24h43v83H37zm44 78h28v18H81z" fill="#ded9ca" stroke="#26231d" stroke-width="1.5"/><path d="M82 95h26m0 7 11 11m-14-10 11 11m-14-9 10 10M52 24v-5m6 5v-5m71 101v-4m15 4v-4" fill="none" stroke="#82745d" stroke-width="1.2"/><path d="M80 24h39v42H80zm39 29v8m-39 5h23" fill="none" stroke="#26231d" stroke-width="1.5"/><path d="M86 29h25v6H92v16h-6z" fill="#d2af60"/><text x="100" y="59" text-anchor="middle" fill="#63501e" font-size="7">Keuken</text><path d="M120 102h35v9h-35zm28-18h7v18h-7" fill="#d9d0be" stroke="#9b8c70" stroke-width=".8"/><text x="58" y="72" text-anchor="middle" fill="#514839" font-size="7.5">Garage</text><text x="136" y="96" text-anchor="middle" fill="#514839" font-size="7.5">Wonen</text></svg><span class="tba-plan-action" aria-hidden="true">Vergroot</span></button><figcaption>Bestaande situatie</figcaption></figure><figure><button class="tba-plan-zoom" type="button" aria-haspopup="dialog" aria-label="Vergroot voorkeursontwerp · uitbouw" data-plan="uitbouw" data-label="Voorkeursontwerp · Uitbouw"><svg viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="220" height="145" fill="#faf7ef"/><path d="M37 24h108v19h41v77H81v-13H37z" fill="#f3eddf" stroke="#26231d" stroke-width="2.2" stroke-linejoin="round"/><path d="M37 24h43v83H37zm44 78h28v18H81z" fill="#ded9ca" stroke="#26231d" stroke-width="1.5"/><path d="M82 95h26m0 7 11 11m-14-10 11 11m-14-9 10 10M52 24v-5m6 5v-5m71 101v-4m15 4v-4" fill="none" stroke="#82745d" stroke-width="1.2"/><path d="M166 43h19v77h-19z" fill="#e5c779" fill-opacity=".72"/><path d="M166 45v72" fill="none" stroke="#9d7a26" stroke-dasharray="4 3"/><rect x="110" y="58" width="31" height="12" rx="1" fill="#d2af60" stroke="#8a6c2c"/><text x="125" y="51" text-anchor="middle" fill="#63501e" font-size="7.5">Open keuken</text><text x="176" y="82" text-anchor="middle" fill="#5c4b20" font-size="6.8" transform="rotate(-90 176 82)">Uitbouw</text><path d="M120 102h35v9h-35zm28-18h7v18h-7" fill="#d9d0be" stroke="#9b8c70" stroke-width=".8"/><text x="58" y="72" text-anchor="middle" fill="#514839" font-size="7.5">Garage</text><text x="136" y="96" text-anchor="middle" fill="#514839" font-size="7.5">Wonen</text></svg><span class="tba-plan-action" aria-hidden="true">Vergroot</span></button><figcaption>Voorkeursontwerp · Uitbouw</figcaption></figure></div>
+                                <p class="tba-plan-caption">Schematische weergave van beide indelingen, geen originele projecttekeningen.</p>
+                                <h4>Vier andere onderzochte varianten</h4>
+                                <div class="tba-plan-alts"><figure><button class="tba-plan-zoom" type="button" aria-haspopup="dialog" aria-label="Vergroot garage deels" data-plan="variant-1" data-label="Garage deels"><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M5 18h7v13H5z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span class="tba-plan-action" aria-hidden="true">Vergroot</span></button><figcaption>Garage deels</figcaption></figure><figure><button class="tba-plan-zoom" type="button" aria-haspopup="dialog" aria-label="Vergroot garage" data-plan="variant-2" data-label="Garage"><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M4 13h8v27H4z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span class="tba-plan-action" aria-hidden="true">Vergroot</span></button><figcaption>Garage</figcaption></figure><figure><button class="tba-plan-zoom" type="button" aria-haspopup="dialog" aria-label="Vergroot portiek" data-plan="variant-4" data-label="Portiek"><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M23 40h16v8H23z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span class="tba-plan-action" aria-hidden="true">Vergroot</span></button><figcaption>Portiek</figcaption></figure><figure><button class="tba-plan-zoom" type="button" aria-haspopup="dialog" aria-label="Vergroot portiek + uitbouw" data-plan="variant-5" data-label="Portiek + uitbouw"><svg viewBox="0 0 70 53" aria-hidden="true" focusable="false"><path d="M12 14h37v26H12zM12 29h14m8 0h15M37 14v15" fill="none" stroke="#998969" stroke-width="1.25"/><path d="M49 22h15v18H49zM23 40h16v8H23z" fill="#caa958" fill-opacity=".72" stroke="#986f25"/></svg><span class="tba-plan-action" aria-hidden="true">Vergroot</span></button><figcaption>Portiek + uitbouw</figcaption></figure></div>
+                            </div></div>
                         </li>
                         <li id="werkwijze-tekenwerk" class="process-step" aria-labelledby="algemene-stap-2" data-process-step>
                             <article class="process-copy"><span class="step-number">Stap 02</span><h3 id="algemene-stap-2">Uw bouwtekeningen uitwerken</h3><p>U ontvangt eerst een offerte met de prijs en de tekeningen die we voor u maken. Na akkoord werken we uw plan uit in plattegronden, gevelaanzichten en een doorsnede, zoals afgesproken in de offerte.</p><p class="tba-process-note">Bouwtekeningen vanaf €250 incl. btw. Een constructieberekening is een aparte dienst.</p></article>
@@ -1105,5 +1137,31 @@
             measure();
         })();
     </script>
+<dialog class="tba-plan-dialog" aria-labelledby="tba-plan-dialog-title">
+    <div class="tba-plan-dialog-bar"><h2 id="tba-plan-dialog-title">Plattegrond</h2><button type="button" class="tba-plan-close">Sluiten</button></div>
+    <div class="tba-plan-detail"></div>
+</dialog>
+<script>
+    (() => {
+        const dialog = document.querySelector('.tba-plan-dialog');
+        const board = document.querySelector('.tba-compare-board');
+        if (!dialog || !board || typeof dialog.showModal !== 'function') return;
+        const detail = dialog.querySelector('.tba-plan-detail');
+        const title = dialog.querySelector('h2');
+        board.querySelectorAll('.tba-plan-zoom').forEach(button => button.addEventListener('click', () => {
+            const drawing = button.querySelector('svg, img');
+            if (!drawing) return;
+            title.textContent = button.dataset.label;
+            detail.replaceChildren(drawing.cloneNode(true));
+            dialog.showModal();
+        }));
+        dialog.querySelector('.tba-plan-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target !== dialog) return;
+            const r = dialog.getBoundingClientRect();
+            if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+        });
+    })();
+</script>
 </body>
 </html>
