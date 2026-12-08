@@ -37,3 +37,23 @@ test('header quote links on both drawing pages lead to their own request section
         assert.match(html, /href="#aanvraag" class="tba-mobile-cta"/);
     }
 });
+
+test('all three drawing pages have identical headers and footers with distinct drawing and permit links', async () => {
+    const records = await Promise.all(['bouwtekening-laten-maken.html', 'bouwtekening-dakkapel.html', 'bouwtekening-aanbouw-uitbouw.html'].map(async file => {
+        const html = await readFile(new URL('../_site/' + file, import.meta.url), 'utf8');
+        return {
+            header: html.match(/<header\b[^>]*class="tba-site-header[^"]*"[\s\S]*?<\/header>/)?.[0],
+            footer: html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0],
+        };
+    }));
+    assert.ok(records[0].header && records[0].footer);
+    assert.deepEqual(records[1], records[0]);
+    assert.deepEqual(records[2], records[0]);
+    for (const [file, label] of [
+        ['bouwtekening-laten-maken.html', 'Bouwtekeningen laten maken'],
+        ['bouwtekening-dakkapel.html', 'Dakkapel tekenen'],
+        ['bouwtekening-aanbouw-uitbouw.html', 'Aanbouw &amp; uitbouw tekenen'],
+        ['dakkapel.html', 'Dakkapelvergunning'],
+        ['aanbouw-uitbouw.html', 'Aanbouwvergunning'],
+    ]) assert.ok(records[0].footer.includes(`href="${file}">${label}</a>`));
+});
