@@ -165,9 +165,9 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 ### 1C. Aanbouw / Uitbouw
 
-**Status:** stappen 1 t/m 6 afgerond. De tekenpagina en [advertentietekst](aanbouw-uitbouw-advertentie-concept.md) gebruiken dezelfde bevestigde vanafprijs voor bouwkundig tekenwerk. Geen algemene levertijd vastgesteld.  
+**Status:** stappen 1 t/m 7 afgerond. De tekenpagina en [advertentietekst](aanbouw-uitbouw-advertentie-concept.md) gebruiken dezelfde bevestigde vanafprijs voor bouwkundig tekenwerk. Geen algemene levertijd vastgesteld.  
 **Nu:** de actieve tekenadvertentie verwijst naar de algemene bouwtekeningenpagina. De aparte vergunningadvertentie gebruikt `/aanbouw-uitbouw.html`.  
-**Volgende actie:** Veilinginzichten voor de advertentiegroep Aanbouw / Uitbouw bekijken om de werkelijke overlap te bevestigen (stap 7). Publiceer niet los. Laat de bestaande vergunningpagina en actieve advertenties ongewijzigd.
+**Volgende actie:** eindbeoordeling van de testpagina, advertentie en links (stap 8). Publiceer niet los. Laat de bestaande vergunningpagina en actieve advertenties ongewijzigd.
 
 1. [x] Actieve zoekwoorden en zichtbare zoekopdrachten beoordeeld; kandidaten nog niet aangemerkt als bewezen conversiewinnaars.
 2. [x] Kwaliteitsscore en onderdelen uitgelezen; aparte tekenpagina eerst, daarna advertentietekst testen.
@@ -175,7 +175,7 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 4. [x] Zoekopdrachten beoordeeld; één exacte doe-het-zelfuitsluiting toegevoegd en gecontroleerd.
 5. [x] Positie en vertoningsaandeel beoordeeld; biedingen en budget behouden.
 6. [x] Google-aanbevelingen en sitelinks beoordeeld; niets toegepast.
-7. [ ] Openbare concurrentenvergelijking klaar; werkelijke veilingoverlap nog controleren.
+7. [x] Openbare concurrentenvergelijking en werkelijke veilingoverlap voor Aanbouw / Uitbouw vastgelegd.
 8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
 #### Nulmeting 1C: 9 september t/m 7 december 2026
@@ -233,7 +233,7 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 - Voorlopige export van 1 t/m 7 december 2026: 21 andere domeinen. Hoogste overlap: SK Tekenwerk 44,19%, De Online Constructeur 34,88%, De Prefabriek 25,58%, CREW-A 20,93%, Bouwtekeningmaken.nl 16,28%. De CSV vermeldt geen advertentiegroep en de eigen rij (28,86% vertoningsaandeel) komt niet exact overeen met de gekoppelde cijfers voor deze groep over dezelfde week. Gebruik dit daarom als voorlopige aanwijzing, niet als geverifieerde nulmeting voor 1C. Gevraagde vervolgstap: screenshot met groepsfilter en 90-daagse datumselectie zichtbaar.
 
-- Tweede veilingexport (Onbeperkt): 16 andere domeinen. Hoogste overlap: SK Tekenwerk 39,07% (vertoningsaandeel 45,91%; hoger dan TBA bij gelijktijdige weergave 55,08%), CREW-A 25,17%, De Online Constructeur 24,34%, Prefabmaat 17,72%, De Prefabriek 15,56%. Eigen rij: 31,44% vertoningsaandeel, 80,13% bovenaan en 20,20% absolute top. Deze cijfers liggen dicht bij die van Aanbouw / Uitbouw in de koppeling, maar de CSV vermeldt zelf geen campagne- of groepsfilter. Datumlabel niet vervangen door de datum van de 90-daagse nulmeting. SK is de meest logische benchmark door zijn hoge overlap in beide exports; geen bodverhoging op basis hiervan.
+- Tweede veilingexport (Onbeperkt): 16 andere domeinen. Hoogste overlap: SK Tekenwerk 39,07% (vertoningsaandeel 45,91%; hoger dan TBA bij gelijktijdige weergave 55,08%), CREW-A 25,17%, De Online Constructeur 24,34%, Prefabmaat 17,72%, De Prefabriek 15,56%. Eigen rij: 31,44% vertoningsaandeel, 80,13% bovenaan en 20,20% absolute top. De CSV vermeldt zelf geen groepsfilter. Karam bevestigde dat Aanbouw / Uitbouw geselecteerd was bij de export. Datumlabel niet vervangen door de datum van de 90-daagse nulmeting. SK is de meest logische benchmark door zijn hoge overlap in beide exports; geen bodverhoging op basis hiervan.
 
 ## 2. Vergunningbegeleiding
 
