@@ -25,3 +25,15 @@ test('general drawing landing page offers four accessible process cards before t
     assert.match(html, /id="aanvraag"/);
     assert.doesNotMatch(flow, /Ferry|Janssen|\.pdf\b|private-preview/i);
 });
+
+test('header quote links on both drawing pages lead to their own request section', async () => {
+    const source = await readFile(new URL('../_site/site-header.js', import.meta.url), 'utf8');
+    assert.match(source, /hasDrawingRequest\s*=\s*\(filename === 'bouwtekening-laten-maken.html' \|\| filename === 'bouwtekening-aanbouw-uitbouw.html'\)\s*&& document.getElementById\('aanvraag'\)/);
+    assert.match(source, /link.href = hasDrawingRequest \? '#aanvraag' : contactHref/);
+    for (const file of ['bouwtekening-laten-maken.html', 'bouwtekening-aanbouw-uitbouw.html']) {
+        const html = await readFile(new URL('../_site/' + file, import.meta.url), 'utf8');
+        assert.match(html, /id="aanvraag"/);
+        assert.match(html, /href="#aanvraag" class="tba-nav-cta"/);
+        assert.match(html, /href="#aanvraag" class="tba-mobile-cta"/);
+    }
+});

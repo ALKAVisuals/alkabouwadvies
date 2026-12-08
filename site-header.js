@@ -372,8 +372,10 @@
         if (filename === 'contact.html' || filename === 'constructieberekening.html' || filename === 'bouwtekening-dakkapel.html' || cityPages.has(filename)) return;
 
         const contactHref = window.location.pathname.includes('/blog/') ? '../contact.html' : 'contact.html';
+        const hasDrawingRequest = (filename === 'bouwtekening-laten-maken.html' || filename === 'bouwtekening-aanbouw-uitbouw.html')
+            && document.getElementById('aanvraag');
         header.querySelectorAll('.tba-nav-cta, .tba-mobile-cta').forEach((link) => {
-            link.href = contactHref;
+            link.href = hasDrawingRequest ? '#aanvraag' : contactHref;
         });
         header.querySelectorAll('.tba-mobile-secondary a').forEach((link) => {
             if (link.textContent.trim().toLowerCase() === 'contact') link.href = contactHref;
