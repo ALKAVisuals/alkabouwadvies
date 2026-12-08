@@ -192,6 +192,8 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 - Duidelijke prijs op offerte; de advertentie noemt nu €250 incl. btw, maar de precieze startscope moet nog bevestigd worden vóór dit als prijs op deze pagina wordt gezet of de advertentielink wijzigt. De vijf werkdagen voor Dakkapel gelden niet automatisch voor deze groep.
 - De gedeelde navigatie op de testbranch onderscheidt **Aanbouw & uitbouw tekenen** van **Aanbouwvergunning**. Geen wijzigingen aan de bestaande Dakkapel- en vergunningpagina's, aan productie of aan Ads. Formulierinzending en meting blijven de afgesproken controle na gezamenlijke livegang.
 
+- Stap 3 van de werkwijze toont het al gebruikte openbare technische tekenblad van de algemene bouwtekeningenpagina, expliciet als afzonderlijk voorbeeld. In Outlook is echte uitbouw-intake gevonden (oude en nieuwe plattegrond, plus een apart geannoteerd plan), maar er is geen aangetoonde koppeling met dat tekenblad. De originele klantbijlagen zijn niet in de site of repo opgenomen.
+
 ## 2. Vergunningbegeleiding
 
 ### 2A. Algemeen
