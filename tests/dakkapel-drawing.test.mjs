@@ -155,3 +155,21 @@ test('the review section displays genuine excerpts with project context and a pu
     }
     assert.match(reviews, /https:\/\/www\.google\.com\/maps\//);
 });
+
+test('additional rotating cards are distinct excerpts from the same existing review source', async () => {
+    const html = await page();
+    const source = JSON.parse(await readFile(new URL('../aanbouw-uitbouw-reviews.json', import.meta.url), 'utf8'));
+    const cards = [...html.matchAll(/<figure class="dormer-review">([\s\S]*?)<\/figure>/g)];
+    assert.equal(cards.length, 8);
+    const names = new Set();
+    for (const [_, card] of cards) {
+        const name = card.match(/<figcaption>([^<]+)/)?.[1].trim();
+        const excerpt = card.match(/<blockquote><p>“([^”]+)”/)?.[1];
+        assert.ok(!names.has(name));
+        names.add(name);
+        assert.ok(excerpt && source.find(r => r.name === name)?.text.includes(excerpt));
+    }
+    assert.match(html, /data-dormer-review-toggle/);
+    assert.match(html, /grid\.children\[slot\]\.replaceWith\(card\)/);
+    assert.match(html, /let paused = motion\.matches/);
+});

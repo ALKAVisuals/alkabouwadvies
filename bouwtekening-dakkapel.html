@@ -72,6 +72,20 @@
             display: flex; flex-direction: column; min-width: 0; gap: 7px; margin: 0; padding: clamp(17px, 2.4vw, 29px);
             border: 1px solid var(--line); border-top: 2px solid var(--gold); background: var(--paper);
         }
+        .dormer-reviews .dormer-review { min-height: 198px; }
+        @media (max-width: 360px) { .dormer-reviews .dormer-review { min-height: 225px; } }
+        .dormer-review-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 13px; }
+        .dormer-review-tools[hidden] { display: none; }
+        .dormer-review-button {
+            min-height: 44px; padding: 5px 10px; border: 1px solid var(--line); background: var(--paper);
+            color: var(--gold-dark); font: inherit; font-size: .79rem; font-weight: 720; cursor: pointer;
+        }
+        .dormer-review-button:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 3px; }
+        .dormer-review-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        @media (prefers-reduced-motion: no-preference) {
+            .dormer-review.is-review-new { animation: dormer-review-in 320ms ease-out both; }
+            @keyframes dormer-review-in { from { opacity: .35; } to { opacity: 1; } }
+        }
         .dormer-review-kind { margin: 0; color: var(--gold-dark); font-size: .73rem; font-weight: 750; }
         .dormer-review-stars { color: var(--gold-dark); letter-spacing: .12em; font-size: .88rem; }
         .dormer-review blockquote { margin: 0 0 5px; color: var(--ink); font-size: .94rem; line-height: 1.53; }
@@ -761,8 +775,8 @@
             <div class="page-shell">
                 <p class="eyebrow">Klantervaringen</p>
                 <h2 id="dormer-reviews-title">Wat klanten zeggen over ons tekenwerk</h2>
-                <p class="section-copy">Een selectie van Google-reviews over dakkapellen en het uitwerken van schetsen.</p>
-                <div class="dormer-reviews-grid">
+                <p class="section-copy">Een selectie van Google-reviews over dakkapellen en andere teken- en adviesprojecten.</p>
+                <div class="dormer-reviews-grid" id="dormer-review-cards">
                     <figure class="dormer-review">
                         <p class="dormer-review-kind">Dakkapel · tekenwerk en vergunning</p>
                         <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
@@ -782,9 +796,47 @@
                         <figcaption>Merno R. <span>· Google-review, fragment</span></figcaption>
                     </figure>
                 </div>
+                <div class="dormer-review-tools" data-dormer-review-tools hidden>
+                    <button class="dormer-review-button" type="button" aria-controls="dormer-review-cards" data-dormer-review-toggle>Automatisch wisselen pauzeren</button>
+                    <button class="dormer-review-button" type="button" aria-controls="dormer-review-cards" data-dormer-review-next>Volgende review</button>
+                    <span class="dormer-review-status" role="status" data-dormer-review-status></span>
+                </div>
                 <a class="dormer-reviews-source" href="https://www.google.com/maps/place/Technisch+Bouwadvies/@51.7696007,5.8580223,16.32z/data=!4m8!3m7!1s0x47c70f775769c3a5:0x1956c077fa87201f!8m2!3d51.7690666!4d5.8597112!9m1!1b1!16s%2Fg%2F11ntdwt9gy?entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Bekijk alle reviews op Google</a>
             </div>
         </section>
+
+        <template id="dormer-review-extra">
+            <figure class="dormer-review">
+                <p class="dormer-review-kind">Uitbouw · bouwtekeningen</p>
+                <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                <blockquote><p>“Fijn geholpen met de bouwtekeningen voor onze uitbouw.”</p></blockquote>
+                <figcaption>Eren G. <span>· Google-review, fragment</span></figcaption>
+            </figure>
+            <figure class="dormer-review">
+                <p class="dormer-review-kind">Verbouwing · tekeningen en constructie</p>
+                <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                <blockquote><p>“Ze hebben meegedacht over de verbouwing, de tekeningen en de constructie.”</p></blockquote>
+                <figcaption>H D. <span>· Google-review, fragment</span></figcaption>
+            </figure>
+            <figure class="dormer-review">
+                <p class="dormer-review-kind">Bouwtekeningen · vergunningbegeleiding</p>
+                <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                <blockquote><p>“De bouwtekeningen en vergunningbegeleiding waren duidelijk en professioneel geregeld.”</p></blockquote>
+                <figcaption>Buse Ç. <span>· Google-review, fragment</span></figcaption>
+            </figure>
+            <figure class="dormer-review">
+                <p class="dormer-review-kind">Bouwkundig advies</p>
+                <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                <blockquote><p>“Er werd goed meegedacht, alles werd duidelijk uitgelegd en er was veel aandacht voor onze wensen.”</p></blockquote>
+                <figcaption>Aygul I. <span>· Google-review, fragment</span></figcaption>
+            </figure>
+            <figure class="dormer-review">
+                <p class="dormer-review-kind">Inmeten · bouwtekening</p>
+                <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                <blockquote><p>“Professionaliteit staat hier hoog in het vaandel, wat terug te zien is aan de geleverde bouwtekening.”</p></blockquote>
+                <figcaption>Han V. <span>· Google-review, fragment</span></figcaption>
+            </figure>
+        </template>
 
         <section class="form-section" id="aanvraag" aria-labelledby="form-title">
             <div class="page-shell">
@@ -1147,6 +1199,80 @@
             if ('ResizeObserver' in window) new ResizeObserver(measure).observe(section);
             configureMotion();
             measure();
+        })();
+    </script>
+    <script>
+        (() => {
+            const section = document.querySelector('.dormer-reviews');
+            const grid = document.getElementById('dormer-review-cards');
+            const extra = document.getElementById('dormer-review-extra');
+            if (!section || !grid || !extra) return;
+
+            const controls = section.querySelector('[data-dormer-review-tools]');
+            const toggle = section.querySelector('[data-dormer-review-toggle]');
+            const next = section.querySelector('[data-dormer-review-next]');
+            const status = section.querySelector('[data-dormer-review-status]');
+            const originals = [...grid.children].map(card => card.cloneNode(true));
+            const reviews = [...originals, ...extra.content.children];
+            if (reviews.length <= originals.length) return;
+
+            const motion = matchMedia('(prefers-reduced-motion: reduce)');
+            let paused = motion.matches || !('IntersectionObserver' in window);
+            let visible = false;
+            let hovered = false;
+            let focused = false;
+            let timer;
+            let source = originals.length;
+            let slot = 0;
+            const canAutoplay = 'IntersectionObserver' in window;
+
+            function render(manual) {
+                const card = reviews[source].cloneNode(true);
+                if (!motion.matches) card.classList.add('is-review-new');
+                grid.children[slot].replaceWith(card);
+                source = (source + 1) % reviews.length;
+                slot = (slot + 1) % originals.length;
+                if (manual) {
+                    const author = card.querySelector('figcaption').firstChild.textContent.trim();
+                    status.textContent = 'Nieuwe review van ' + author;
+                }
+            }
+
+            function schedule() {
+                clearTimeout(timer);
+                if (paused || !visible || hovered || focused || document.hidden) return;
+                timer = setTimeout(() => {
+                    render(false);
+                    schedule();
+                }, 8000);
+            }
+
+            function updateToggle() {
+                toggle.textContent = paused ? 'Automatisch wisselen starten' : 'Automatisch wisselen pauzeren';
+            }
+
+            controls.hidden = false;
+            toggle.hidden = !canAutoplay;
+            updateToggle();
+            toggle.addEventListener('click', () => {
+                paused = !paused;
+                updateToggle();
+                schedule();
+            });
+            next.addEventListener('click', () => { render(true); schedule(); });
+            section.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
+            section.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovered = false; schedule(); } });
+            section.addEventListener('focusin', () => { focused = true; schedule(); });
+            section.addEventListener('focusout', event => { focused = section.contains(event.relatedTarget); schedule(); });
+            document.addEventListener('visibilitychange', schedule);
+            motion.addEventListener?.('change', () => { if (motion.matches) { paused = true; updateToggle(); schedule(); } });
+            if (canAutoplay) {
+                const observer = new IntersectionObserver(([entry]) => {
+                    visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+                    schedule();
+                }, { threshold: .35 });
+                observer.observe(grid);
+            }
         })();
     </script>
 </body>
