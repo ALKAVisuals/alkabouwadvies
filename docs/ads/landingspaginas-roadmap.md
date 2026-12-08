@@ -165,9 +165,9 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 ### 1C. Aanbouw / Uitbouw
 
-**Status:** stappen 1 en 2 afgerond; diagnose en keuze voor een aparte tekenpagina vastgelegd.  
+**Status:** stappen 1 en 2 afgerond. Voor stap 3 staat de aparte tekenpagina als testconcept klaar; prijsbelofte, levertijd en nieuwe advertentietekst zijn nog niet vastgesteld.  
 **Nu:** de actieve tekenadvertentie verwijst naar de algemene bouwtekeningenpagina. De aparte vergunningadvertentie gebruikt `/aanbouw-uitbouw.html`.  
-**Volgende actie:** één nieuwe tekenpagina voor zowel aanbouw als uitbouw uitwerken. De bestaande vergunningpagina niet ombouwen of als bestemming voor de tekenadvertentie gebruiken.
+**Volgende actie:** beoordeel de testpagina en stem de specifieke prijsbelofte af met Karam. Publiceer niet los. Laat de bestaande vergunningpagina en actieve advertenties ongewijzigd.
 
 1. [x] Actieve zoekwoorden en zichtbare zoekopdrachten beoordeeld; kandidaten nog niet aangemerkt als bewezen conversiewinnaars.
 2. [x] Kwaliteitsscore en onderdelen uitgelezen; aparte tekenpagina eerst, daarna advertentietekst testen.
@@ -185,6 +185,12 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 - Eerste kandidaten om later op exact uitsluiten te beoordelen: `[aanbouw tekenen online]` en `[uitbouw tekenen zelf]`: samen 4 klikken, €7,68. Niet gewijzigd. Termen met `fundering`, `kosten` of `detail` niet breed blokkeren; bedoeling is niet eenduidig.
 - De actieve advertentie noemt tekenwerk voor aanbouw en uitbouw, vanaf €250 inclusief btw, maar landt op `/bouwtekening-laten-maken.html`. Het bestaande `/aanbouw-uitbouw.html` hoort bij de actieve groep Vergunningbegeleiding en positioneert zich als begeleiding van idee tot vergunning. Besluit: één nieuwe, afzonderlijke pagina voor tekenwerk voor beide zoekwoorden. Geen prijs- of levertijdbelofte van Dakkapel overnemen zonder bevestiging van de scope en levertijd voor aanbouw en uitbouw.
 - Geen wijzigingen in Google Ads, aan Dakkapel, aan de live site of aan `main`.
+
+#### Testconcept tekenpagina Aanbouw & Uitbouw
+
+- Nieuwe route `/bouwtekening-aanbouw-uitbouw.html`, met eigen titel, bestaand/nieuw-tekenvoorbeeld zonder klantmateriaal, TBA-stappenkaarten, bestaande klantreviews, FAQ en de bestaande Netlify-offerteflow. Formulier stuurt `projecttype=aanbouw-uitbouw`, `diensten=bouwtekening` en een herkenbare bron mee.
+- Duidelijke prijs op offerte; de advertentie noemt nu €250 incl. btw, maar de precieze startscope moet nog bevestigd worden vóór dit als prijs op deze pagina wordt gezet of de advertentielink wijzigt. De vijf werkdagen voor Dakkapel gelden niet automatisch voor deze groep.
+- De gedeelde navigatie op de testbranch onderscheidt **Aanbouw & uitbouw tekenen** van **Aanbouwvergunning**. Geen wijzigingen aan de bestaande Dakkapel- en vergunningpagina's, aan productie of aan Ads. Formulierinzending en meting blijven de afgesproken controle na gezamenlijke livegang.
 
 ## 2. Vergunningbegeleiding
 

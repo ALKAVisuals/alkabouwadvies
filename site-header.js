@@ -38,6 +38,7 @@
     const mobileBreakpoint = window.matchMedia('(max-width: 1120px)');
     const servicePages = new Set([
         'aanbouw-uitbouw.html',
+        'bouwtekening-aanbouw-uitbouw.html',
         'bed-breakfast.html',
         'bijgebouw.html',
         'bouwkundig-advies.html',
@@ -77,7 +78,7 @@
             services: [
                 ['bouwtekening-laten-maken.html', 'Bouwtekeningen laten maken', 'Professionele tekeningen voor uw bouwplan'],
                 ['bouwtekening-dakkapel.html', 'Dakkapel tekenen', 'Bouwtekening voor uw dakkapel'],
-                ['aanbouw-uitbouw.html', 'Aanbouw & uitbouw', 'Vergroot uw woonoppervlak zorgvuldig'],
+                ['bouwtekening-aanbouw-uitbouw.html', 'Aanbouw & uitbouw tekenen', 'Bouwtekening voor uw uitbreiding'],
                 ['dakopbouw-vergunningen.html', 'Dakopbouw', 'Een complete extra verdieping'],
                 ['bijgebouw.html', 'Bijgebouw', 'Schuur, garage of tuinkamer'],
                 ['nokverhoging.html', 'Nokverhoging', 'Maximale hoogte en bruikbare ruimte'],
@@ -99,6 +100,7 @@
             services: [
                 ['omgevingsvergunning-aanvragen.html', 'Omgevingsvergunning', 'Aanvraag en gemeentecontact binnen afgesproken scope'],
                 ['dakkapel.html', 'Dakkapelvergunning', 'Hulp bij uw vergunningsaanvraag'],
+                ['aanbouw-uitbouw.html', 'Aanbouwvergunning', 'Vergunningbegeleiding voor aanbouw of uitbouw'],
                 ['kozijnen-vervangen-vergunning.html', 'Kozijnen vervangen', 'Duidelijkheid over regels en aanvraag'],
                 ['carport-vergunning.html', 'Carport', 'Snel weten wat er op uw perceel kan']
             ]
