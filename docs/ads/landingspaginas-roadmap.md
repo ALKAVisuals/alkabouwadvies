@@ -165,7 +165,7 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 ### 1C. Aanbouw / Uitbouw
 
-**Status:** stappen 1 en 2 afgerond. Voor stap 3 staat de aparte tekenpagina als testconcept klaar; prijsbelofte, levertijd en nieuwe advertentietekst zijn nog niet vastgesteld.  
+**Status:** stappen 1 en 2 afgerond. Voor stap 3 staan de tekenpagina en het [advertentieconcept met prijs op offerte](aanbouw-uitbouw-advertentie-concept.md) klaar. Keuze over €250 en eventuele algemene levertijd nog niet bevestigd.  
 **Nu:** de actieve tekenadvertentie verwijst naar de algemene bouwtekeningenpagina. De aparte vergunningadvertentie gebruikt `/aanbouw-uitbouw.html`.  
 **Volgende actie:** beoordeel de testpagina en stem de specifieke prijsbelofte af met Karam. Publiceer niet los. Laat de bestaande vergunningpagina en actieve advertenties ongewijzigd.
 
