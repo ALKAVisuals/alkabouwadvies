@@ -37,7 +37,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 **Status:** de bestaande URL blijft; de werkwijze is in vier scrollkaarten op de testbranch uitgewerkt, niet gepubliceerd.  
 **Nu:** [algemene bouwtekeningenpagina](https://technischbouwadvies.nl/bouwtekening-laten-maken.html). De inhoud behandelt ontwerp, bouwtekeningen, aparte vergunningbegeleiding en apart afgesproken afstemming met de aannemer. Kaart 1 vergelijkt schematische plattegronden van bestaand en voorkeursontwerp, met vier alternatieven eronder en een vergroting per plattegrond. De voorbeelden illustreren alleen de ontwerpfase. Het openbare technische tekenblad is gelabeld als voorbeeld uit een ander project; originele klantdocumenten zitten niet in de repo. Bestaande offerteflow blijft behouden. Op desktop en mobiel gaan de headerknoppen voor Algemeen, Dakkapel en Aanbouw / Uitbouw naar het eigen offerteformulier. De klikroute is op 1280, 390 en 320 px getest, zonder een formulier te versturen. De drie tekenpagina’s gebruiken hetzelfde header- en footermenu. In de footer staan de algemene bouwtekeningenpagina en afzonderlijke links voor tekenwerk en vergunningen; contactgegevens en juridische links zijn behouden.  
 **Nulmeting (9 sep–7 dec 2026):** 223 klikken, €481,03, één gemeten offerteformulier en vier homepagebezoeken van 60 seconden. ‘Bouwtekening laten maken’ (zinsgroep + exact) kostte €347,07 voor 155 klikken zonder gemeten formulier; score 4/10, landingspagina-ervaring ondergemiddeld.  
-**Volgende actie:** Veilinginzichten voor de advertentiegroep Algemeen exporteren (bij voorkeur 9 september t/m 7 december 2026), daarna concurrenten en eindcontrole. Geen live wijzigingen.
+**Volgende actie:** eindcontrole van Algemeen (stap 8) en gezamenlijk de drie tekenpagina’s, advertentieconcepten en bestemmingen nalopen. Geen live wijzigingen.
 
 1. [x] Zoekwoorden en 35 zichtbare zoekopdrachten beoordeeld (71 van 223 klikken). Het ene gemeten formulier kwam via het trefwoord ‘bouwtekening voor vergunning’ als zinsgroep; de exacte zoekopdracht is niet zichtbaar.
 2. [x] Kwaliteitsscore en drie onderdelen gecontroleerd: de algemene hoofdterm heeft een ondergemiddelde landingspagina-ervaring; advertentierelevantie en verwachte CTR zijn gemiddeld.
@@ -45,7 +45,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 4. [x] Uitsluitingen beoordeeld: drie optionele exacte zoekopdrachten naar andere bureaus (€8,16 voor vier historische klikken). Geen brede uitsluitingen en niets toegevoegd aan Google Ads.
 5. [x] Positie en vertoningsaandeel gecontroleerd. Biedingen en budget behouden.
 6. [x] Vijf campagneaanbevelingen beoordeeld; niets toegepast.
-7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
+7. [x] Veilinginzichten en publieke concurrentiepositie vergeleken. Toeschrijving aan Algemeen volgt uit de aangeleverde context en de vergelijking met de eigen cijfers; de groepsnaam staat niet in de CSV.
 8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 ### Algemeen — zichtbaarheid en aanbevelingen
 
@@ -57,6 +57,20 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 Het budgetverlies van **19,5%** in 30 dagen geldt voor de héle campagne Bouwtekeningen, niet specifiek voor Algemeen. Advertentierang is de grotere gemeten beperking; het rapport schrijft die niet aan één afzonderlijke factor toe. De groep had één gemeten offerteformulier op 90 dagen. Advies: eerst advertentie en pagina beter laten aansluiten en echte offerteaanvragen meten; geen hoger bod, hoger budget of streefpositie invoeren.
 
 Google geeft op campagneniveau vijf aanbevelingen: sitelinks, zoekpartners, Display-uitbreiding, Google-leadformulier en doel-CPA. Geen afzonderlijke aanbeveling voor Algemeen of actieve automatische aanbevelingen gevonden in de gekoppelde gegevens. Alleen **sitelinks** inhoudelijk meenemen na de gezamenlijke website-uitrol en apart akkoord: de huidige campagnebrede ‘Dakkapel’ en ‘Aanbouw & Uitbouw’ gaan naar vergunningpagina’s. Geef die een duidelijke vergunningnaam als ze blijven, en voeg losse tekenlinks alleen toe waar relevant. Zoekpartners, Display, Google-formulier en doel-CPA nu niet overnemen. Het eigen offerteformulier blijft de primaire route.
+
+### Algemeen — Veilinginzichten, export van 8 december 2026
+
+Bron: door Karam aangeleverde export `Rapport 'Veilinginzichten' (2).csv`, periode **Onbeperkt** (niet de 90-daagse nulmeting). De groepsnaam staat niet in de CSV. De export kwam als antwoord op het verzoek voor Algemeen. De eigen rij (**22,71%** vertoningsaandeel, **73,65%** top van de pagina, **10,01%** absolute top) past het best bij Algemeen in de gekoppelde cijfers (22,82% vertoningsaandeel zonder datumfilter; de twee andere groepen zitten boven 31%). Dit is een sterke aanwijzing voor de groep, geen expliciete aanduiding in de export.
+
+| Domein | Vertoningsaandeel | Overlap met TBA | Hoger dan TBA als beide zichtbaar zijn |
+| --- | ---: | ---: | ---: |
+| sktekenwerk.nl | 61,58% | 48,34% | 62,59% |
+| crew-a.nl | 30,55% | 43,77% | 93,20% |
+| tekenburovreeker.nl | 27,90% | 27,02% | 50,28% |
+| deonlineconstructeur.nl | <10% | 18,12% | 73,10% |
+| kuiperstekenbureau.nl | <10% | 14,77% | 68,26% |
+
+SK heeft de grootste overlap en het hoogste vertoningsaandeel in de export; Crew-A staat het vaakst hoger wanneer beide advertenties verschijnen. [SK](https://sktekenwerk.nl/bouwtekening-laten-maken/) legt de nadruk op tekeningen voor de vergunning en noemt een openbare vanafprijs van €399 incl. btw. [Crew-A](https://www.crew-a.nl/pakketten) benadrukt duidelijke maatwerkpakketten. De dienstinhoud is niet één-op-één vergelijkbaar. Voor TBA: houd ‘vanaf €250 incl. btw’ gekoppeld aan duidelijk afgebakend tekenwerk en een offerte vooraf. Geen claims over de kosten of conversies van concurrenten; geen bodverhoging en niet bieden op hun namen.
 
 
 ### 1B. Dakkapel
