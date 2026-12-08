@@ -420,7 +420,14 @@
             .dormer-process-layout { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: clamp(15px, 2vw, 29px); }
             .process-rail { display: block; z-index: 4; }
             .process-rail ol { display: grid; justify-items: center; gap: 12px; position: sticky; top: clamp(118px, 16vh, 154px); margin: 0; padding: 0; list-style: none; }
-            .process-rail ol::before { content: ""; position: absolute; z-index: -1; top: 20px; bottom: 20px; width: 1px; background: var(--line); }
+            .process-rail ol::before, .process-rail ol::after {
+                content: ""; position: absolute; z-index: -1; top: 20px; bottom: 20px; width: 1px;
+            }
+            .process-rail ol::before { background: var(--line); }
+            .process-rail ol::after { background: var(--gold); transform-origin: top; transform: scaleY(var(--process-progress, 0)); }
+            @media (prefers-reduced-motion: no-preference) {
+                .process-rail ol::after { transition: transform 500ms cubic-bezier(.22, 1, .36, 1); }
+            }
             .process-rail a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--gold-dark); font-size: .76rem; font-weight: 750; text-decoration: none; }
             .process-rail a[aria-current="step"] { border-color: var(--gold); background: var(--gold-light); color: var(--ink); }
         }
@@ -428,21 +435,21 @@
             .dormer-process.has-motion .process-step > * {
                 transition: opacity 700ms ease, transform 900ms cubic-bezier(.22, 1, .36, 1), clip-path 1000ms cubic-bezier(.22, 1, .36, 1);
             }
-            .dormer-process.has-motion .process-visual { clip-path: inset(0); transition-delay: 80ms; }
+            .dormer-process.has-motion .process-visual { clip-path: inset(0); transition-delay: 85ms; }
             .dormer-process.has-motion .process-step.enters-without-transition > * { transition: none; }
             .dormer-process.has-motion .process-step:not(.has-entered):not(:focus-within) > * { opacity: 0; }
-            .dormer-process.has-motion .process-step:not(.has-entered):not(:focus-within) > .process-copy { transform: translateX(-36px); }
+            .dormer-process.has-motion .process-step:not(.has-entered):not(:focus-within) > .process-copy { transform: translateX(-2.75rem); }
             .dormer-process.has-motion .process-step:not(.has-entered):not(:focus-within) > .process-visual {
-                transform: translateX(36px);
+                transform: translateX(2.75rem);
                 clip-path: inset(0 100% 0 0);
             }
-            .dormer-process.has-motion .process-step:nth-child(even):not(.has-entered):not(:focus-within) > .process-copy { transform: translateX(36px); }
+            .dormer-process.has-motion .process-step:nth-child(even):not(.has-entered):not(:focus-within) > .process-copy { transform: translateX(2.75rem); }
             .dormer-process.has-motion .process-step:nth-child(even):not(.has-entered):not(:focus-within) > .process-visual {
-                transform: translateX(-36px);
+                transform: translateX(-2.75rem);
                 clip-path: inset(0 0 0 100%);
             }
             @media (max-width: 1023px) {
-                .dormer-process.has-motion .process-step:nth-child(n):not(.has-entered):not(:focus-within) > * { transform: translateY(24px); }
+                .dormer-process.has-motion .process-step:nth-child(n):not(.has-entered):not(:focus-within) > * { transform: translateY(1.5rem); }
                 .dormer-process.has-motion .process-step:nth-child(n):not(.has-entered):not(:focus-within) > .process-visual { clip-path: inset(12% 0 0 0); }
             }
         }
@@ -874,6 +881,7 @@
             let tops = [];
             let frame = 0;
             let active = -1;
+            let navigationFrame = 0;
             let stacks = false;
             let observer;
             let lastScroll = scrollY;
@@ -899,6 +907,7 @@
                 }
                 if (active === index) return;
                 active = index;
+                section.style.setProperty('--process-progress', index / Math.max(steps.length - 1, 1));
                 links.forEach((link, i) => {
                     if (i === index) link.setAttribute('aria-current', 'step');
                     else link.removeAttribute('aria-current');
@@ -915,12 +924,58 @@
                 sync();
             }
 
+            // Adapted from the ALKA Visuals ServicesProcess component.
+            function stopNavigation() {
+              if (!navigationFrame) return;
+              window.cancelAnimationFrame(navigationFrame);
+              navigationFrame = 0;
+              delete section.dataset.processNavigating;
+            }
+
+            function animateToStep(targetTop) {
+              stopNavigation();
+              if (reduced.matches) {
+                window.scrollTo({ top: targetTop, behavior: "instant" });
+                return;
+              }
+
+              const startTop = window.scrollY;
+              const distance = targetTop - startTop;
+              if (Math.abs(distance) < 2) return;
+              const duration = Math.min(1800, Math.max(700, Math.abs(distance) * 0.55));
+              const startedAt = performance.now();
+              section.dataset.processNavigating = "true";
+
+              const tick = (now) => {
+                const progress = Math.min(1, (now - startedAt) / duration);
+                const eased = progress < 0.5
+                  ? 4 * progress * progress * progress
+                  : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+                window.scrollTo({ top: startTop + distance * eased, behavior: "instant" });
+
+                if (progress < 1) {
+                  navigationFrame = window.requestAnimationFrame(tick);
+                } else {
+                  navigationFrame = 0;
+                  delete section.dataset.processNavigating;
+                }
+              };
+
+              navigationFrame = window.requestAnimationFrame(tick);
+            }
+
+            window.addEventListener("wheel", stopNavigation, { passive: true });
+            window.addEventListener("touchstart", stopNavigation, { passive: true });
+            window.addEventListener("keydown", event => {
+                if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) stopNavigation();
+            });
+
             links.forEach((link, index) => link.addEventListener('click', (event) => {
                 if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
                 if (destinations[index] === undefined) measure();
                 if (destinations[index] === undefined) return;
                 event.preventDefault();
-                window.scrollTo({ top: destinations[index], behavior: reduced.matches ? 'instant' : 'smooth' });
+                animateToStep(destinations[index]);
             }));
             window.addEventListener('scroll', () => {
                 if (!frame) frame = requestAnimationFrame(sync);
@@ -929,6 +984,7 @@
             function goToLinkedStep() {
                 const index = steps.findIndex(step => '#' + step.id === location.hash);
                 if (index < 0) return;
+                stopNavigation();
                 measure();
                 if (observer) reveal(steps[index], true);
                 window.scrollTo({ top: destinations[index], behavior: 'instant' });
@@ -962,6 +1018,7 @@
                 requestAnimationFrame(goToLinkedStep);
             }, { once: true });
             reduced.addEventListener?.('change', () => {
+                stopNavigation();
                 configureMotion();
                 measure();
             });

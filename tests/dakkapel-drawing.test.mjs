@@ -66,9 +66,9 @@ test('the desktop stack uses equal rows and changes progress at the sticky ancho
     const html = await page();
     assert.match(html, /\.process-steps\s*\{\s*grid-auto-rows: 1fr/);
     assert.match(html, /stacks \? scrollY \+ 1 >= destinations\[i\]/);
-    assert.match(html, /translateX\(-36px\)/);
+    assert.match(html, /translateX\(-2\.75rem\)/);
     assert.match(html, /clip-path: inset\(0 0 0 100%\)/);
-    assert.match(html, /translateY\(24px\)/);
+    assert.match(html, /translateY\(1\.5rem\)/);
 });
 
 test('deep links, focus and live motion preferences share the same step positions', async () => {
@@ -78,4 +78,12 @@ test('deep links, focus and live motion preferences share the same step position
     assert.match(html, /addEventListener\('focusin',[\s\S]*?destinations\[index\]/);
     assert.match(html, /reduced\.addEventListener\?\.\('change',[\s\S]*?configureMotion\(\)/);
     assert.match(html, /enters-without-transition[\s\S]*?transition: none/);
+});
+
+test('the source ALKA step easing and interruptible navigation drive the TBA rail', async () => {
+    const html = await page();
+    assert.match(html, /Math\.min\(1800, Math\.max\(700, Math\.abs\(distance\) \* 0\.55\)\)/);
+    assert.match(html, /animateToStep\(destinations\[index\]\)/);
+    assert.match(html, /addEventListener\("wheel", stopNavigation/);
+    assert.match(html, /scaleY\(var\(--process-progress, 0\)\)/);
 });
