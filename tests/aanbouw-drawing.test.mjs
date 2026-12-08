@@ -9,7 +9,9 @@ test('aanbouw en uitbouw has one staged drawing page, distinct from permit assis
     assert.match(page, /Bouwtekening voor uw aanbouw of uitbouw laten maken/);
     assert.ok(page.includes('href="aanbouw-uitbouw.html"'));
     assert.ok(!page.includes('5 werkdagen'));
-    assert.ok(!page.includes('€250'));
+    assert.ok(page.includes('Vanaf €250 incl. btw'));
+    assert.ok(page.includes('plattegrond, gevelaanzichten en een dwarsdoorsnede'));
+    assert.ok(page.includes('Constructieberekening en constructieve uitwerking.'));
     assert.ok(page.includes('name="offerteaanvraag"'));
     assert.ok(page.includes('name="diensten" value="bouwtekening"'));
     assert.ok(page.includes('value="aanbouw-uitbouw" selected'));
