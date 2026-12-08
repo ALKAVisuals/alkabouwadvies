@@ -390,4 +390,4 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 ### Beeldcorrectie 1C (8 december 2026)
 
-Het praktijkvoorbeeld op Aanbouw & Uitbouw gebruikt dezelfde openbare, geanonimiseerde uitsneden als Algemeen: de archiefplattegrond en het uitbouwvoorstel met open woonkeuken. De vergelijking en stappen 1 en 3 horen bij dezelfde woning. Het voorstel is als ontwerpfase gelabeld, niet als definitief tekenpakket. Er zijn geen klantbestanden toegevoegd.
+Het praktijkvoorbeeld op Aanbouw & Uitbouw gebruikt dezelfde openbare, geanonimiseerde uitsneden als Algemeen: de archiefplattegrond en het uitbouwvoorstel met open woonkeuken. De vergelijking en stap 1 horen bij dezelfde woning. Stap 3 toont het eerder openbare technische tekenblad, expliciet als afzonderlijk voorbeeld uit een ander project. Er zijn geen klantbestanden toegevoegd.

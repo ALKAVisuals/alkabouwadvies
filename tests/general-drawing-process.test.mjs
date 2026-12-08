@@ -135,8 +135,9 @@ test('the three landing pages use their approved project excerpts without mixing
     const delivery = extension.match(/<li id="werkwijze-uitwerking"([\s\S]*?)<\/ol>/)?.[1];
     assert.match(comparison, /keuken-bestaande-plattegrond\.webp[\s\S]*keuken-voorkeursontwerp\.webp/);
     assert.match(intake, /keuken-bestaande-plattegrond\.webp/);
-    assert.match(delivery, /keuken-voorkeursontwerp\.webp[\s\S]*geen definitief tekenpakket/);
-    assert.doesNotMatch(extension, /complete-tekening-presentatie|Schematisch tekenvoorbeeld/);
+    assert.match(delivery, /complete-tekening-presentatie-768\.webp[\s\S]*Afzonderlijk voorbeeld, niet van de uitbouw hierboven/);
+    assert.doesNotMatch(comparison + intake, /complete-tekening-presentatie/);
+    assert.doesNotMatch(extension, /Schematisch tekenvoorbeeld/);
     assert.doesNotMatch(extension, /uitbouw-blad-titel/);
 });
 
