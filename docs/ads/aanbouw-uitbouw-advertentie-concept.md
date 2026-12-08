@@ -8,7 +8,7 @@ Karam bevestigde op 8 december 2026: vanaf €250 inclusief btw voor alleen bouw
 
 De actieve advertentie benoemt de dienst en vanafprijs al goed. Veel koppen herhalen “aanbouw/uitbouw laten tekenen”. In de openbare concurrentievergelijking zijn vanafprijs, vast aanbod en vergunning gangbare boodschappen. De testvariant zet daarom de praktische klantvraag centraal: **kan ik verder met de schets of tekening die ik al heb?** Mensen zonder stukken kunnen starten met een korte omschrijving. Geen claim dat dit aanbod uniek is.
 
-Voorkeurscombinatie: **Bouwtekening voor uitbouw | Wij tekenen wat nog ontbreekt | Vanaf €250 incl. btw**. Voor aanbouw gebruikt Google dezelfde groep met een passende kop voor aanbouw. De vaktermen blijven op de landingspagina bij het prijsblok; in de advertentie spreekt de uitleg over wat de klant wil laten bouwen of aan de gemeente moet aanleveren.
+Voorkeurscombinatie: **Bouwtekening voor uitbouw | Vanaf €250 incl. btw**. Voor aanbouw staat de overeenkomstige kop in dezelfde groep. **Wij tekenen wat nog ontbreekt** blijft een extra kop om te testen, niet de hoofdboodschap. Google beslist welke combinatie wordt getoond. De vaktermen blijven op de landingspagina bij het prijsblok; in de advertentie spreekt de uitleg over wat de klant wil laten bouwen of aan de gemeente moet aanleveren.
 
 ### Koppen
 - Bouwtekening voor aanbouw
@@ -23,7 +23,7 @@ Voorkeurscombinatie: **Bouwtekening voor uitbouw | Wij tekenen wat nog ontbreekt
 - Vraag vrijblijvend offerte
 
 ### Beschrijvingen
-1. Al een schets? Wij tekenen uit wat nog ontbreekt. Vraag vrijblijvend een offerte aan.
+1. Laat uw uitbouw tekenen. Heeft u al een schets? Stuur die mee voor een offerte op maat.
 2. Maak uw uitbouwplan duidelijk voor uw aannemer. Bouwtekeningen vanaf €250 incl. btw.
 3. Nog geen tekening? Vertel wat u wilt bouwen. U krijgt vooraf een offerte op maat.
 4. Tekening voor de gemeente nodig? U ziet vooraf welke stukken wij voor u maken.
