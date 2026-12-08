@@ -49,7 +49,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 1. [x] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
 2. [x] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
 3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
-4. [ ] Irrelevante zoekopdrachten en eventuele uitsluitingen beoordelen; alleen gericht aanpassen.
+4. [x] Irrelevante zoekopdrachten beoordeeld; twee exacte uitsluitingen toegevoegd en gecontroleerd.
 5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
 6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
@@ -92,8 +92,8 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 
 - Google Ads, **9 september t/m 7 december 2026**: 44 zichtbare zoekopdrachten, samen 51 klikken. [Advertentieconcept voor vergunning en deadline](dakkapel-advertentie-vergunning-deadline.md) staat los van deze stap.
 - Advies voor uitsluitend **Bouwtekeningen → bouwtekening / dakkapel**: twee exacte uitsluitingszoekwoorden. `[dakkapel zelf maken tekening]`: 10 klikken, €20,89. `[bouwtekening dakkapel zelf maken]`: 2 klikken, €3,55. Samen 12 klikken en €24,44 historische kosten, zonder geregistreerde conversies. Dat is geen gegarandeerde besparing.
-- De twee exacte termen zijn niet gevonden bij de actieve uitsluitingen op advertentiegroep- en campagneniveau. Er was geen actieve gedeelde negatieve zoekwoordlijst gekoppeld aan de campagne. Losse termen als `pdf`, `detail`, `vergunning` en `kosten` niet toevoegen als brede uitsluiting: de bedoeling is dubbelzinnig.
-- **Status: analyse afgerond, nog niet toegepast.** De Google Ads-koppeling kan op het huidige plan wel lezen maar niet schrijven. Handmatige route: Campagnes → Doelgroepen, zoekwoorden en content → Zoekwoorden voor het zoeknetwerk → Uitgesloten zoekwoorden → + → **Advertentiegroep**. Zet de twee termen met rechte haken op afzonderlijke regels, sla alleen op voor Dakkapel en controleer daarna beide regels. [Google Ads-instructies](https://support.google.com/google-ads/answer/6238816?hl=nl). Geen andere groepen, budgetten, biedingen of advertenties wijzigen.
+- Vóór deze wijziging stonden de twee exacte termen niet bij de actieve uitsluitingen op advertentiegroep- en campagneniveau. Er was geen actieve gedeelde negatieve zoekwoordlijst gekoppeld aan de campagne. Losse termen als `pdf`, `detail`, `vergunning` en `kosten` niet toevoegen als brede uitsluiting: de bedoeling is dubbelzinnig.
+- **Status: afgerond op 8 december 2026.** De gebruiker heeft beide termen handmatig opgeslagen. In Google Ads zijn beide geverifieerd als actieve exacte uitsluiting op advertentiegroepniveau, alleen bij **Bouwtekeningen → bouwtekening / dakkapel**. Geen wijzigingen aan andere groepen, budgetten, biedingen of advertenties. Volgende stap: positie en vertoningsaandeel bekijken, zonder automatisch hoger te bieden.
 
 ### 1C. Aanbouw / Uitbouw
 
