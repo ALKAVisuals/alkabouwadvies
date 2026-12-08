@@ -137,3 +137,21 @@ test('the full ad landing page offers the drawing preview and answers cost and s
     assert.match(html, /Kan ik aanvragen zonder bestaande tekeningen\?/);
     assert.match(html, /Is vergunningbegeleiding inbegrepen\?/);
 });
+
+test('the review section displays genuine excerpts with project context and a public source', async () => {
+    const html = await page();
+    const source = JSON.parse(await readFile(new URL('../aanbouw-uitbouw-reviews.json', import.meta.url), 'utf8'));
+    const reviews = html.match(/<section class="dormer-reviews"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(reviews);
+    assert.ok(html.indexOf('id="dormer-reviews-title"') < html.indexOf('id="aanvraag"'));
+    const cards = [...reviews.matchAll(/<figure class="dormer-review">([\s\S]*?)<\/figure>/g)];
+    assert.equal(cards.length, 3);
+    for (const [_, card] of cards) {
+        const name = card.match(/<figcaption>([^<]+)/)?.[1].trim();
+        const excerpt = card.match(/<blockquote><p>“([^”]+)”/)?.[1];
+        const entry = source.find(r => r.name === name);
+        assert.ok(entry?.rating === 5 && excerpt && entry.text.includes(excerpt));
+        assert.match(card, /Google-review, fragment/);
+    }
+    assert.match(reviews, /https:\/\/www\.google\.com\/maps\//);
+});

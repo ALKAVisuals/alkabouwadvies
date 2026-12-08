@@ -65,6 +65,21 @@
         .landing-hero .subtitle { margin: 0 0 20px; color: rgba(255,255,255,.78); font-size: clamp(1.05rem, 2vw, 1.35rem); }
         .hero-price { margin: 0 0 24px; color: var(--gold-light); font-size: 1.04rem; font-weight: 700; }
         .hero-example-link { display: block; width: fit-content; margin-top: 14px; color: var(--gold-light); font-size: .92rem; font-weight: 680; text-underline-offset: 4px; }
+        .dormer-reviews { padding: clamp(42px, 6vw, 76px) 0; background: var(--white); }
+        .dormer-reviews h2 { margin: 0 0 10px; }
+        .dormer-reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 24px 0 19px; }
+        .dormer-review {
+            display: flex; flex-direction: column; min-width: 0; gap: 7px; margin: 0; padding: clamp(17px, 2.4vw, 29px);
+            border: 1px solid var(--line); border-top: 2px solid var(--gold); background: var(--paper);
+        }
+        .dormer-review-kind { margin: 0; color: var(--gold-dark); font-size: .73rem; font-weight: 750; }
+        .dormer-review-stars { color: var(--gold-dark); letter-spacing: .12em; font-size: .88rem; }
+        .dormer-review blockquote { margin: 0 0 5px; color: var(--ink); font-size: .94rem; line-height: 1.53; }
+        .dormer-review blockquote p { margin: 0; }
+        .dormer-review figcaption { margin-top: auto; color: var(--ink); font-size: .77rem; font-weight: 700; }
+        .dormer-review figcaption span { color: var(--muted); font-weight: 500; }
+        .dormer-reviews-source { color: var(--gold-dark); font-size: .86rem; font-weight: 700; text-underline-offset: 3px; }
+        @media (max-width: 700px) { .dormer-reviews-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
         .dormer-faq { padding: clamp(42px, 6vw, 78px) 0; background: var(--paper); }
         .dormer-faq h2 { margin: 0 0 19px; }
         .dormer-faq-list { max-width: 760px; border-top: 1px solid var(--line); }
@@ -739,6 +754,35 @@
                     </li>
                     </ol>
                 </div>
+            </div>
+        </section>
+
+        <section class="dormer-reviews" aria-labelledby="dormer-reviews-title">
+            <div class="page-shell">
+                <p class="eyebrow">Klantervaringen</p>
+                <h2 id="dormer-reviews-title">Wat klanten zeggen over ons tekenwerk</h2>
+                <p class="section-copy">Een selectie van Google-reviews over dakkapellen en het uitwerken van schetsen.</p>
+                <div class="dormer-reviews-grid">
+                    <figure class="dormer-review">
+                        <p class="dormer-review-kind">Dakkapel · tekenwerk en vergunning</p>
+                        <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                        <blockquote><p>“Zij maakten de bouwtekening en wezen ons vooraf op een aantal eisen waar wij zelf overheen hadden gekeken.”</p></blockquote>
+                        <figcaption>Nils W. <span>· Google-review, fragment</span></figcaption>
+                    </figure>
+                    <figure class="dormer-review">
+                        <p class="dormer-review-kind">Dakkapel · voorbereiding</p>
+                        <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                        <blockquote><p>“Erg fijn geholpen met de voorbereiding voor onze dakkapel.”</p></blockquote>
+                        <figcaption>Willem T. <span>· Google-review, fragment</span></figcaption>
+                    </figure>
+                    <figure class="dormer-review">
+                        <p class="dormer-review-kind">Aanbouw · schets naar bouwtekening</p>
+                        <span class="dormer-review-stars" role="img" aria-label="5 van 5 sterren">★★★★★</span>
+                        <blockquote><p>“Onze schetsen zijn netjes uitgewerkt tot professionele tekeningen die er overzichtelijk en verzorgd uitzien.”</p></blockquote>
+                        <figcaption>Merno R. <span>· Google-review, fragment</span></figcaption>
+                    </figure>
+                </div>
+                <a class="dormer-reviews-source" href="https://www.google.com/maps/place/Technisch+Bouwadvies/@51.7696007,5.8580223,16.32z/data=!4m8!3m7!1s0x47c70f775769c3a5:0x1956c077fa87201f!8m2!3d51.7690666!4d5.8597112!9m1!1b1!16s%2Fg%2F11ntdwt9gy?entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Bekijk alle reviews op Google <span aria-hidden="true">↗</span></a>
             </div>
         </section>
 
