@@ -50,7 +50,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 2. [x] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
 3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
 4. [x] Irrelevante zoekopdrachten beoordeeld; twee exacte uitsluitingen toegevoegd en gecontroleerd.
-5. [ ] Positie en vertoningsaandeel bekijken; niet automatisch hoger bieden.
+5. [x] Positie en vertoningsaandeel gecontroleerd. Biedingen en budget behouden.
 6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
 8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
@@ -94,6 +94,18 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 - Advies voor uitsluitend **Bouwtekeningen → bouwtekening / dakkapel**: twee exacte uitsluitingszoekwoorden. `[dakkapel zelf maken tekening]`: 10 klikken, €20,89. `[bouwtekening dakkapel zelf maken]`: 2 klikken, €3,55. Samen 12 klikken en €24,44 historische kosten, zonder geregistreerde conversies. Dat is geen gegarandeerde besparing.
 - Vóór deze wijziging stonden de twee exacte termen niet bij de actieve uitsluitingen op advertentiegroep- en campagneniveau. Er was geen actieve gedeelde negatieve zoekwoordlijst gekoppeld aan de campagne. Losse termen als `pdf`, `detail`, `vergunning` en `kosten` niet toevoegen als brede uitsluiting: de bedoeling is dubbelzinnig.
 - **Status: afgerond op 8 december 2026.** De gebruiker heeft beide termen handmatig opgeslagen. In Google Ads zijn beide geverifieerd als actieve exacte uitsluiting op advertentiegroepniveau, alleen bij **Bouwtekeningen → bouwtekening / dakkapel**. Geen wijzigingen aan andere groepen, budgetten, biedingen of advertenties. Volgende stap: positie en vertoningsaandeel bekijken, zonder automatisch hoger te bieden.
+
+#### Stap 5: zichtbaarheid en positie (nulmeting 8 december 2026)
+
+| Periode | Vertoningen | Klikken | Kosten | Vertoningsaandeel | Gemist door rang | Bij topadvertenties als getoond | Eerste topadvertentie als getoond |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 9 sep t/m 7 dec 2026 | 1.132 | 101 | €223,31 | 33,9% | 47,6% | 75,6% | 30,9% |
+| 8 nov t/m 7 dec 2026 | 483 | 46 | €107,90 | 34,2% | 49,7% | 77,8% | 31,9% |
+
+- Advertentiegroep: **Bouwtekeningen → bouwtekening / dakkapel**. Vertoningsaandeel is het aandeel van mogelijke vertoningen. De twee laatste kolommen gaan alleen over gerealiseerde vertoningen en zijn dus niet direct vergelijkbaar met het vertoningsaandeel.
+- Budgetverlies is alleen gerapporteerd voor de gehele campagne **Bouwtekeningen | Search | NL**: in de laatste 30 dagen 19,5% door budget en 54,5% door rang. Geen apart gemeten budgetverlies voor Dakkapel.
+- Conclusie: Dakkapel staat vaak tussen de topadvertenties wanneer die verschijnt; het belangrijkere knelpunt is dat de advertentie vaak niet verschijnt door advertentierang. Dat bewijst niet dat het bod of de pagina op zichzelf de oorzaak is. Eerder was de landingspagina-ervaring voor de belangrijkste termen onder gemiddeld.
+- Besluit: geen hoger budget of hogere biedingen, geen accountwijzigingen. Vergelijk opnieuw als de specifieke pagina live is en de offerteaanvragen gemeten worden, zodra er voldoende gegevens zijn. Volgende stap: Google-aanbevelingen kritisch beoordelen. [Google over vertoningsaandeel](https://support.google.com/google-ads/answer/2497703?hl=nl) en [advertentierang](https://support.google.com/google-ads/answer/1722087?hl=nl).
 
 ### 1C. Aanbouw / Uitbouw
 
