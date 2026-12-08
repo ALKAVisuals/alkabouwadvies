@@ -42,18 +42,18 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 
 ### 1B. Dakkapel
 
-**Status:** zoekwoorden en nulmeting afgerond; conceptpagina en dienstenmenu gebouwd op deze branch. De lokale build en 69 geautomatiseerde controles zijn geslaagd. Er is niets gepubliceerd.
-**Nu:** dezelfde algemene bouwtekeningenpagina.  
-**Volgende actie:** beoordeel de conceptpagina en het dienstenmenu in preview, bevestig wanneer de geadverteerde vanafprijs van €250 incl. btw van toepassing is, en rond daarna 1C en 1A af op deze branch. De conceptpagina toont de geadverteerde vanafprijs als reviewconcept; bevestig de toepasselijke scope vóór uitrol. Niet los publiceren. Pas na de gezamenlijke website-uitrol van Bouwtekeningen en afzonderlijk akkoord wordt de actieve advertentie voor **dakkapeltekenwerk** naar de nieuwe pagina omgezet.
+**Status:** stappen 1–8 afgerond voor Dakkapel als testconcept. Uitgevoerd op de testbranch; de nieuwe pagina is niet gepubliceerd. De twee exacte doe-het-zelfuitsluitingen zijn de enige afgesproken advertentiewijzigingen die al actief zijn.
+**Nu:** de actieve advertentie verwijst naar de algemene bouwtekeningenpagina.  
+**Volgende actie:** wachten op de gezamenlijke website-uitrol voor Bouwtekeningen en akkoord; Dakkapel niet los publiceren. Werk aan 1A en 1C ligt voorlopig stil op verzoek van Karam.
 
 1. [x] Zoekwoorden en zoekopdrachten beoordelen; kansrijke woorden, aantallen en aanvragen gescheiden houden.
 2. [x] Kwaliteitsscore en drie onderdelen vastleggen; vaststellen welk onderdeel prioriteit heeft.
-3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
+3. [x] Advertentieconcept, aanbod, landingspagina en offerteknop op elkaar afgestemd op de testbranch.
 4. [x] Irrelevante zoekopdrachten beoordeeld; twee exacte uitsluitingen toegevoegd en gecontroleerd.
 5. [x] Positie en vertoningsaandeel gecontroleerd. Biedingen en budget behouden.
 6. [x] Google-aanbevelingen voor Bouwtekeningen beoordeeld voor Dakkapel; niets toegepast.
 7. [x] Openbare concurrenten en werkelijke veilingoverlap voor Dakkapel gecontroleerd.
-8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
+8. [x] Eindcontrole en uitrolbesluit vastgelegd. Publicatie en echte conversietest blijven uitgesteld tot de gezamenlijke uitrol.
 
 #### Bouwbrief: dakkapeltekeningen
 
@@ -155,6 +155,13 @@ Bron: screenshot uit Google Ads, gefilterd op **Bouwtekeningen | Search | NL →
 | bouwplanvergunning.nl | <10% | 2,45% | 33,33% |
 
 SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoonde vertoningsaandeel in deze tabel. Bouwtekenburo NH en Bouwtekeningexpert zijn overige directe aanbieders van [dakkapeltekenwerk](https://bouwtekenburonh.nl/bouwtekening-dakkapel/) en [dakkapeltekeningen](https://www.bouwtekeningexpert.nl/bouwtekening-dakkapel). Benelux is in de veiling vaak zichtbaar, maar niet hetzelfde type aanbieder als een tekenbureau. Bewust staat vaak hoger wanneer beide verschijnen, maar verschijnt minder vaak tegelijk. [Definities van Google](https://support.google.com/google-ads/answer/2579754?hl=nl). Conclusie ongewijzigd: geen biedingen verhogen of op concurrentnamen gaan adverteren.
+
+#### Stap 8: definitieve controle en besluit (8 december 2026)
+
+- Concept: [Google Ads-tekst voor vergunning en deadline](dakkapel-advertentie-vergunning-deadline.md). De advertentie en pagina bieden tekenwerk vanaf €250 inclusief btw, gebruikelijk 5 werkdagen. De klant kan een deadline noemen; geen garantie op spoed, geen vaste volledige tekenset voor €250 en geen vergunningverlening beloven. Indienen is een extra dienst. Het tekenvoorbeeld ondersteunt vertrouwen op de pagina, niet als advertentielokmiddel.
+- Website: `/bouwtekening-dakkapel.html` voor tekenwerk, `/dakkapel.html` voor vergunningbegeleiding. Op de testbranch zijn offerteknop, voorgeselecteerde Dakkapel, Netlify-dienstveld, 13 FAQ-vragen en link gecontroleerd in Chromium op 1280, 390 en 320 px. De build en alle 84 geautomatiseerde tests slagen. Geen formulier verstuurd. De live branch bevat de nieuwe pagina nog niet.
+- Ads: de actieve Dakkapel-advertentie gaat nog naar `/bouwtekening-laten-maken.html`; zo laten tot na uitrol en akkoord. Hoofdbestemming daarna `/bouwtekening-dakkapel.html`. Indien gebruikt als aanvullende link vanaf een andere advertentie: **Dakkapel tekenen** → `/bouwtekening-dakkapel.html`. De huidige sitelink naar `/dakkapel.html` is vergunningbegeleiding: gebruik het duidelijke label **Dakkapelvergunning** als die aanvullend wordt behouden; controleer campagnescope voordat een gedeelde link wordt aangepast. Binnen de Dakkapel-advertentie hoeft een sitelink niet de hoofdlink te herhalen.
+- Na gezamenlijke livegang: controleer de werkelijke bestemmingen; voer één gemarkeerde offerteaanvraag uit volgens het afgesproken testplan. Controleer ontvangst in Netlify én registratie als echte offerteconversie bij geschikte toestemming. Pas met afzonderlijk akkoord de advertentiebestemming, sitelink en tekst aan. Vergelijk tekstvarianten op dezelfde pagina, met kwaliteitsscore en kosten per echte offerteaanvraag; laat biedingen, budget en gepauzeerde onderdelen ongemoeid.
 
 ### 1C. Aanbouw / Uitbouw
 
