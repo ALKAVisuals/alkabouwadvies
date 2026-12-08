@@ -153,3 +153,5 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 ## Bron
 
 [Google Ads: kwaliteitsscore en landingspagina-ervaring](https://support.google.com/google-ads/answer/13738235?hl=nl).
+
+**Dakkapel · van input naar tekening.** De aanvraagkaart toont schetsontwerpen, archieftekeningen, foto’s en maten of een voorstel van de aannemer als optionele bronnen. De opleverkaart koppelt deze bronnen aan de afgesproken technische bouwtekening van de bestaande en nieuwe situatie (PDF); ontbrekende gegevens worden eerst afgestemd. De offertekaart en het formulier blijven ongewijzigd.

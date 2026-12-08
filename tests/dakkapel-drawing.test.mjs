@@ -87,3 +87,11 @@ test('the source ALKA step easing and interruptible navigation drive the TBA rai
     assert.match(html, /addEventListener\("wheel", stopNavigation/);
     assert.match(html, /scaleY\(var\(--process-progress, 0\)\)/);
 });
+
+test('the workflow connects contractor input to the technical drawing without a new requirement', async () => {
+    const html = await page();
+    assert.match(html, /Stuur gerust een schetsontwerp, archieftekening of foto mee/);
+    assert.match(html, /Informatie van uw aannemer[\s\S]*?Bijvoorbeeld maten of een voorstel/);
+    assert.match(html, /technische bouwtekening van de bestaande en de nieuwe situatie[\s\S]*?stemmen we die eerst met u af/);
+    assert.match(html, /Technische bouwtekening<\/p>[\s\S]*?Bestaande en nieuwe situatie · PDF/);
+});

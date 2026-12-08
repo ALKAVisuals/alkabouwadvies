@@ -384,6 +384,12 @@
         .intake-montage__sheet--photo { z-index: 2; width: 52%; right: 6%; bottom: 10%; transform: rotate(7deg); }
         .intake-montage__sheet--photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; object-position: center 44%; }
         .intake-montage__sheet--photo span { border-bottom: 0; border-top: 1px solid #663e252f; text-align: right; }
+        .intake-montage__contractor {
+            display: flex; align-items: center; gap: 9px; margin-top: 10px; padding: 8px 10px;
+            border: 1px solid rgba(212, 183, 106, .28); color: #eee5d4; font-size: .79rem; line-height: 1.3;
+        }
+        .intake-montage__contractor svg { width: 20px; flex: 0 0 20px; color: #e4c988; }
+        .intake-montage__contractor small { display: block; font-size: .75rem; }
         .intake-montage__note { margin: 10px 0 0; color: #eee5d4; font-size: .84rem; line-height: 1.45; }
         @media (max-width: 420px) {
             .intake-montage__stage { aspect-ratio: 1.45; }
@@ -392,6 +398,7 @@
         .process-quote-sheet strong { margin-bottom: 5px; color: var(--ink); font-size: clamp(1rem, 2vw, 1.35rem); }
         .process-quote-sheet span:not(.eyebrow) { display: flex; align-items: center; gap: 9px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
         .process-quote-sheet i { width: 7px; height: 7px; background: var(--gold); }
+        .process-board .process-output-label { color: var(--muted); font-size: .875rem; }
         .process-visual--drawing svg { width: 100%; height: auto; color: var(--ink); }
         .process-example-link { justify-self: start; color: var(--gold-dark); font-size: .875rem; font-weight: 700; text-underline-offset: 3px; }
         .dormer-process { overflow: clip; }
@@ -612,7 +619,7 @@
                             <h3 id="process-title-1">Aanvraag</h3>
                             <div class="intake-parts">
                                 <div><h4>Vertel wat u wilt aanpassen</h4><p>Een korte omschrijving van uw dakkapelplannen is genoeg om te starten.</p></div>
-                                <div><h4>Voeg toe wat u al heeft <span class="intake-optional">Optioneel</span></h4><p>Een archieftekening, schets of foto helpt ons uw plan beter te begrijpen.</p></div>
+                                <div><h4>Voeg toe wat u al heeft <span class="intake-optional">Optioneel</span></h4><p>Stuur gerust een schetsontwerp, archieftekening of foto mee. Heeft uw aannemer al maten of een voorstel? Dan kunnen we die informatie ook gebruiken.</p></div>
                             </div>
                         </article>
                         <div class="process-visual process-visual--intake">
@@ -642,6 +649,10 @@
                                         <span>Foto</span>
                                     </div>
                                 </div>
+                                <div class="intake-montage__contractor">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M7 5H4v16h16V5h-3M8 3h8v4H8zM8 12h8m-8 4h6"/></svg>
+                                    <span><strong>Informatie van uw aannemer</strong><small>Bijvoorbeeld maten of een voorstel</small></span>
+                                </div>
                                 <p class="intake-montage__note">Heeft u nog niets? Ook dan kunt u een aanvraag doen.</p>
                             </figure>
                         </div>
@@ -666,11 +677,12 @@
                         <article class="step-card process-copy">
                             <span class="step-number">Stap 03</span>
                             <h3 id="process-title-3">Uitwerking en oplevering</h3>
-                            <p>Na akkoord tekenen we de bestaande en nieuwe situatie. U ontvangt de afgesproken tekeningen als PDF.</p>
+                            <p>Na akkoord werken we uw plan en de aangeleverde informatie uit tot een technische bouwtekening van de bestaande en de nieuwe situatie. Ontbreken er nog maten of gegevens? Dan stemmen we die eerst met u af. U ontvangt de afgesproken tekeningen als PDF.</p>
                         </article>
                         <div class="process-visual process-visual--drawing">
                             <div class="process-board">
-                                <p class="eyebrow">Bestaand en nieuw</p>
+                                <p class="eyebrow">Technische bouwtekening</p>
+                                <p class="process-output-label">Bestaande en nieuwe situatie · PDF</p>
                                 <svg viewBox="0 0 310 117" width="310" height="117" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false">
                                     <path d="M12 101h120m46 0h120M25 67l24-39h47l24 39zm166 0l24-39h47l24 39zM32 67v34m80-34v34m86-34v34m80-34v34M53 101V79h21v22m28-9H83V80h19zm36-30h34m-9-8 9 8-9 8m58 31V79h21v22m28-9h-19V80h19z" />
                                     <path d="M54 46h37v13H54zm18 0v13m137-13h57v13h-57zm19 0v13m19-13v13" stroke="#997637" stroke-width="2.1"/>
