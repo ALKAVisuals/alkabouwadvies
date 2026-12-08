@@ -18,7 +18,8 @@ test('general drawing landing page offers four accessible process cards before t
     assert.match(flow, /Voorkeursontwerp/);
     assert.match(html, /<dialog class="tba-plan-dialog" aria-labelledby="tba-plan-dialog-title"/);
     assert.match(flow, /Schematische weergave van beide indelingen/);
-    assert.match(flow, /Voorbeeldtekenblad uit een ander project/);
+    assert.match(flow, /<strong>Plattegronden<\/strong>[\s\S]*<strong>Gevelaanzichten<\/strong>[\s\S]*<strong>Doorsnede<\/strong>/);
+    assert.doesNotMatch(flow, /complete-tekening-presentatie/);
     assert.match(flow, /Vergunningbegeleiding is een aparte dienst/);
     assert.match(flow, /Afstemming met uw aannemer spreken we apart af/);
     assert.match(flow, /href="#aanvraag">Vraag een offerte aan voor uw bouwtekening/);
@@ -98,5 +99,19 @@ test('general drawing quote sends the same Netlify service field as the speciali
         assert.ok(form);
         assert.match(form, /name="diensten" value="bouwtekening"/);
         assert.doesNotMatch(form, /name="diensten\[\]"/);
+    }
+});
+
+test('all drawing landing pages use the same local review controls and genuine initial excerpts', async () => {
+    const source = JSON.parse(await readFile(new URL('../aanbouw-uitbouw-reviews.json', import.meta.url), 'utf8'));
+    for (const file of ['bouwtekening-laten-maken.html', 'bouwtekening-dakkapel.html', 'bouwtekening-aanbouw-uitbouw.html']) {
+        const html = await readFile(new URL('../_site/' + file, import.meta.url), 'utf8');
+        assert.match(html, /src="drawing-reviews\.js" defer/);
+        const block = html.match(/<div class="dormer-reviews-grid"[\s\S]*?<\/div>/)?.[0];
+        assert.ok(block);
+        const cards = [...block.matchAll(/<blockquote><p>“([^”]+)”<\/p><\/blockquote>\s*<figcaption>([^<]+)</g)];
+        assert.equal(cards.length, 3);
+        assert.equal(new Set(cards.map(card => card[2].trim())).size, 3);
+        for (const [, quote, name] of cards) assert.ok(source.find(item => item.name === name.trim())?.text.includes(quote));
     }
 });

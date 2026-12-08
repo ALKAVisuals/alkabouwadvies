@@ -2,6 +2,13 @@
 
 **Status op 7 december 2026: plan, geen publicatie.** Werk op een aparte branch. Voor deze roadmap zijn twee merges naar `main` gepland, elk na aparte beoordeling en expliciet akkoord. Deze roadmap legt de volgorde vast; er is nog geen nieuwe pagina gebouwd.
 
+## Hercontrole na livegang · 8 december 2026
+
+- De drie gepubliceerde pagina’s zijn visueel en functioneel herbekeken. Alle 25 opgevraagde afbeeldingsvarianten laadden. Het verschil met de privépreviews is inhoudelijk: Algemeen en Aanbouw/Uitbouw combineren schematische vergelijkingen met een generiek tekenblad; Dakkapel toont een vereenvoudigd gevelvoorbeeld. De echte klanttekeningen zijn niet geplaatst. Voor een volgende publicatie eerst per pagina de juiste bron, uitsnede en publiceerbare versie kiezen. Geen privébestanden in de repo of online.
+- Reproduceerbaar: Algemeen had geen automatische reviewwissel; Dakkapel en Aanbouw/Uitbouw konden op mobiel een kaart boven het zicht van de gebruiker wijzigen. Op alle drie stuurde de offerteknop in de header via de link **zonder .html** naar de contactpagina, in plaats van naar het eigen formulier.
+- Conceptcorrecties: één reviewmechanisme met drie startkaarten op desktop en één zichtbare review tegelijk op mobiel, pauze/handmatige wissel en respect voor minder beweging; navigatie ondersteunt de URL met en zonder .html; dubbele tekenbladweergave bij stap 2 op Algemeen verwijderd; Netlify-dienstveld gecorrigeerd.
+- Geen nieuwe live uitrol, Ads-wijziging of nieuwe inzending in Netlify. De eerdere toestemming voor de losse correctie is niet gebruikt. Eerst beeldkeuze in een afgeschermde preview afstemmen en daarna één gezamenlijke correctie ter goedkeuring voorleggen. GA4/Google Ads-attributie is afzonderlijk nog niet aangetoond.
+
 ## Keuze
 
 Maak één pagina per duidelijke klantvraag, niet per advertentie of zoekwoordvariant. Houd bouwkundig tekenwerk en hulp bij vergunningen herkenbaar gescheiden. Voor de eerste dakkapeltest is een eigen tekenpagina de voorkeursroute: de algemene pagina bedient meerdere actieve groepen en de bestaande dakkapelpagina heeft al verkeer voor vergunningbegeleiding.

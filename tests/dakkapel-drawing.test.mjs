@@ -176,8 +176,10 @@ test('additional rotating cards are distinct excerpts from the same existing rev
         assert.ok(excerpt && source.find(r => r.name === name)?.text.includes(excerpt));
     }
     assert.match(html, /data-dormer-review-toggle/);
-    assert.match(html, /current\.replaceChildren\(\.\.\.card\.children\)/);
-    assert.match(html, /let paused = motion\.matches/);
+    assert.match(html, /src="drawing-reviews\.js" defer/);
+    const reviewScript = await readFile(new URL('../drawing-reviews.js', import.meta.url), 'utf8');
+    assert.match(reviewScript, /current\.replaceChildren\(\.\.\.card\.children\)/);
+    assert.match(reviewScript, /let paused = motion\.matches/);
 });
 
 test('review transitions fade only the content and respect reduced motion', async () => {
@@ -185,7 +187,8 @@ test('review transitions fade only the content and respect reduced motion', asyn
     assert.match(html, /is-review-leaving > \* \{ animation: dormer-review-out/);
     assert.match(html, /is-review-new > \* \{ animation: dormer-review-in/);
     assert.match(html, /transform: translateY\(9px\)/);
-    assert.match(html, /if \(motion.matches\) \{\s*replaceContent\(\);/);
+    const reviewScript = await readFile(new URL('../drawing-reviews.js', import.meta.url), 'utf8');
+    assert.match(reviewScript, /if \(motion.matches\) \{\s*replaceContent\(\);/);
 });
 
 test('the preview aligns the starting price and separates permit drawings from filing', async () => {
