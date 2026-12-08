@@ -6,26 +6,26 @@ Karam bevestigde op 8 december 2026: vanaf €250 inclusief btw voor alleen bouw
 
 ## Advies voor advertentietekst
 
-Voorkeurscombinatie: **Bouwtekening voor uitbouw | Vanaf €250 incl. btw | Duidelijke offerte vooraf**. Voor aanbouw gebruikt Google dezelfde groep met een passende kop voor aanbouw.
+De actieve advertentie benoemt de dienst en vanafprijs al goed. Veel koppen herhalen “aanbouw/uitbouw laten tekenen”. In de openbare concurrentievergelijking zijn vanafprijs, vast aanbod en vergunning gangbare boodschappen. De testvariant zet daarom de praktische klantvraag centraal: **kan ik verder met de schets of tekening die ik al heb?** Mensen zonder stukken kunnen starten met een korte omschrijving. Geen claim dat dit aanbod uniek is.
+
+Voorkeurscombinatie: **Bouwtekening voor uitbouw | Wij tekenen wat nog ontbreekt | Vanaf €250 incl. btw**. Voor aanbouw gebruikt Google dezelfde groep met een passende kop voor aanbouw. De vaktermen blijven op de landingspagina bij het prijsblok; in de advertentie spreekt de uitleg over wat de klant wil laten bouwen of aan de gemeente moet aanleveren.
 
 ### Koppen
 - Bouwtekening voor aanbouw
 - Bouwtekening voor uitbouw
-- Aanbouw laten tekenen
-- Uitbouwtekening nodig?
-- Tekening voor uw vergunning
-- Van schets naar bouwtekening
-- Duidelijke offerte vooraf
-- Tekenwerk voor uw aannemer
-- Ook zonder oude tekeningen
 - Vanaf €250 incl. btw
-- Bestaande en nieuwe situatie
+- Al een schets van uw uitbouw?
+- Wij tekenen wat nog ontbreekt
+- Alleen tekenwerk nodig?
+- Tekenwerk voor uw aannemer
+- Tekening voor uw vergunning
+- Ook zonder oude tekeningen
 - Vraag vrijblijvend offerte
 
 ### Beschrijvingen
-1. Plattegrond, gevelaanzichten en dwarsdoorsnede. Vanaf €250 incl. btw.
-2. Al een schets of tekening van uw aannemer? Stuur die mee bij uw offerteaanvraag.
-3. Tekeningen voor uw aannemer of gemeente. Vergunningbegeleiding is een aparte dienst.
-4. Vraag vrijblijvend een offerte voor uw tekenwerk. Geef een eventuele deadline door.
+1. Al een schets? Wij tekenen uit wat nog ontbreekt. Vraag vrijblijvend een offerte aan.
+2. Maak uw uitbouwplan duidelijk voor uw aannemer. Bouwtekeningen vanaf €250 incl. btw.
+3. Nog geen tekening? Vertel wat u wilt bouwen. U krijgt vooraf een offerte op maat.
+4. Tekening voor de gemeente nodig? U ziet vooraf welke stukken wij voor u maken.
 
 Toekomstige bestemming: `https://technischbouwadvies.nl/bouwtekening-aanbouw-uitbouw.html`. Voorlopig geen wijzigingen aan de bestaande advertentie, bestemming, biedingen of budget. Pas na gezamenlijke publicatie en goedkeuring veranderen; vergelijk echte aanvragen en kosten per aanvraag.
