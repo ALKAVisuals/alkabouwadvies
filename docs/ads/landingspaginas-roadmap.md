@@ -167,7 +167,7 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 
 **Status:** stappen 1 t/m 6 afgerond. De tekenpagina en [advertentietekst](aanbouw-uitbouw-advertentie-concept.md) gebruiken dezelfde bevestigde vanafprijs voor bouwkundig tekenwerk. Geen algemene levertijd vastgesteld.  
 **Nu:** de actieve tekenadvertentie verwijst naar de algemene bouwtekeningenpagina. De aparte vergunningadvertentie gebruikt `/aanbouw-uitbouw.html`.  
-**Volgende actie:** concurrenten en werkelijke veilingoverlap voor Aanbouw / Uitbouw beoordelen (stap 7). Publiceer niet los. Laat de bestaande vergunningpagina en actieve advertenties ongewijzigd.
+**Volgende actie:** Veilinginzichten voor de advertentiegroep Aanbouw / Uitbouw bekijken om de werkelijke overlap te bevestigen (stap 7). Publiceer niet los. Laat de bestaande vergunningpagina en actieve advertenties ongewijzigd.
 
 1. [x] Actieve zoekwoorden en zichtbare zoekopdrachten beoordeeld; kandidaten nog niet aangemerkt als bewezen conversiewinnaars.
 2. [x] Kwaliteitsscore en onderdelen uitgelezen; aparte tekenpagina eerst, daarna advertentietekst testen.
@@ -175,7 +175,7 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 4. [x] Zoekopdrachten beoordeeld; één exacte doe-het-zelfuitsluiting toegevoegd en gecontroleerd.
 5. [x] Positie en vertoningsaandeel beoordeeld; biedingen en budget behouden.
 6. [x] Google-aanbevelingen en sitelinks beoordeeld; niets toegepast.
-7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
+7. [ ] Openbare concurrentenvergelijking klaar; werkelijke veilingoverlap nog controleren.
 8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
 #### Nulmeting 1C: 9 september t/m 7 december 2026
@@ -218,6 +218,18 @@ SK Tekenwerk is de belangrijkste benchmark: meeste overlap en het hoogste getoon
 - **Sitelinks:** vier actieve links op campagneniveau, geen eigen sitelinks bij Aanbouw / Uitbouw. De campagne-link **Aanbouw & Uitbouw** gaat naar `/aanbouw-uitbouw.html`, de bestaande vergunningpagina, niet naar de nieuwe tekenpagina. Bewaar dit voor de linkcontrole na gezamenlijke livegang: tekenwerk naar `/bouwtekening-aanbouw-uitbouw.html`; een eventuele aanvullende vergunningslink duidelijk labelen, bijvoorbeeld **Aanbouwvergunning**. Controleer het effect van gedeelde sitelinks op andere groepen voordat iets wordt aangepast.
 - **Zoekpartners en Display-uitbreiding:** niet inschakelen voor deze beoordeling. **Google-leadformulier:** niet toevoegen; eerst de meting van het bestaande Netlify-offerteformulier na livegang controleren. **Doel-CPA (gewenste kosten per conversie):** niet instellen zolang echte aanvragen nog onvoldoende betrouwbaar worden gemeten.
 - Geen wijzigingen; biedingen, budget en gepauzeerde onderdelen blijven ongemoeid.
+
+#### Stap 7: openbare concurrentenvergelijking (8 december 2026)
+
+| Aanbieder | Openbare positionering |
+| --- | --- |
+| [SK Tekenwerk](https://sktekenwerk.nl/verbouwen/uitbouw/) | Uitbouwtekening vanaf €400 incl. btw, 5–7 werkdagen; ook een [aparte aanbouwpagina](https://sktekenwerk.nl/verbouwen/aanbouw/) vanaf €400. |
+| [BouwtekeningOnline.nl](https://www.bouwtekeningonline.nl/bouwtekening-aanbouw) | Aanbouwtekening €645–€1.195 incl. btw, afhankelijk van grootte en complexiteit. |
+| [Bewust Bouwadvies](https://bewustbouwadvies.nl/uitbouw-vergunning-en-bouwtekening/) | Profileert zich voor uitbouw ook met vanaf €250; koppelt tekenwerk aan vergunningsuitleg. |
+| [Bouwtekenburo NH](https://bouwtekenburonh.nl/diensten/bouwkundig-tekenwerk/bouwtekening-aanbouw/) | Aanbouwspecifieke pagina die plattegrond, aanzichten en constructie toelicht; nadruk op aanvraag en werkwijze. |
+
+- Verschillende prijs- en pakketinhoud; geen conclusie over wie goedkoper, sneller of winstgevender is. De TBA-belofte is **vanaf €250 incl. btw voor een plattegrond, gevelaanzichten en een dwarsdoorsnede bij eenvoudig tekenwerk**. Constructie en vergunningbegeleiding apart. Geen levertijdbelofte kopiëren en niet op concurrentnamen bieden.
+- Dit zijn aanbieders van vergelijkbaar werk. Geen conclusie over werkelijke Ads-overlap voor 1C op basis van het Dakkapel-rapport. Voor definitieve bevestiging: [Veilinginzichten](https://support.google.com/google-ads/answer/2579754?hl=nl) van **Bouwtekeningen | Search | NL → Aanbouw / Uitbouw**, 9 september t/m 7 december 2026. Als het verkeer onder de minimumdrempel ligt, probeer een langere periode en label de periode. Niets gewijzigd in Google Ads.
 
 ## 2. Vergunningbegeleiding
 
