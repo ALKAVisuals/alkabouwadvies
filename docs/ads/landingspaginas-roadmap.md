@@ -51,7 +51,7 @@ Controleer na iedere merge eerst dat de juiste pagina’s en menulinks live staa
 3. [ ] Advertentie, aanbod, landingspagina en offerteknop op elkaar laten aansluiten; bestaande onderdelen hergebruiken waar dat kan.
 4. [x] Irrelevante zoekopdrachten beoordeeld; twee exacte uitsluitingen toegevoegd en gecontroleerd.
 5. [x] Positie en vertoningsaandeel gecontroleerd. Biedingen en budget behouden.
-6. [ ] Google-aanbevelingen beoordelen op relevantie; niet automatisch toepassen.
+6. [x] Google-aanbevelingen voor Bouwtekeningen beoordeeld voor Dakkapel; niets toegepast.
 7. [ ] Concurrenten vergelijken; bieden op hun naam is geen standaardactie.
 8. [ ] Besluit per groep vastleggen en zo nodig het concept in preview testen. Bij behouden: kort vastleggen waarom. Pas met de volledige hoofdgroep publiceren; bij wijziging na livegang score en echte aanvragen vergelijken.
 
@@ -106,6 +106,15 @@ Na goedgekeurde livegang: datum en oude/nieuwe URL noteren, na 1–2 weken een e
 - Budgetverlies is alleen gerapporteerd voor de gehele campagne **Bouwtekeningen | Search | NL**: in de laatste 30 dagen 19,5% door budget en 54,5% door rang. Geen apart gemeten budgetverlies voor Dakkapel.
 - Conclusie: Dakkapel staat vaak tussen de topadvertenties wanneer die verschijnt; het belangrijkere knelpunt is dat de advertentie vaak niet verschijnt door advertentierang. Dat bewijst niet dat het bod of de pagina op zichzelf de oorzaak is. Eerder was de landingspagina-ervaring voor de belangrijkste termen onder gemiddeld.
 - Besluit: geen hoger budget of hogere biedingen, geen accountwijzigingen. Vergelijk opnieuw als de specifieke pagina live is en de offerteaanvragen gemeten worden, zodra er voldoende gegevens zijn. Volgende stap: Google-aanbevelingen kritisch beoordelen. [Google over vertoningsaandeel](https://support.google.com/google-ads/answer/2497703?hl=nl) en [advertentierang](https://support.google.com/google-ads/answer/1722087?hl=nl).
+
+#### Stap 6: Google-aanbevelingen (controle 8 december 2026)
+
+- Vijf open aanbevelingen gelden voor **Bouwtekeningen | Search | NL** op campagneniveau, niet specifiek voor Dakkapel. Geen nieuwe aanbeveling direct op de advertentiegroep Dakkapel aangetroffen. De uitlezing van automatische toepassing leverde geen actieve inschrijvingen op, zonder een aparte UI-controle. [Google Ads-instellingen](https://support.google.com/google-ads/answer/10276359?hl=nl).
+- **Sitelinks:** enige aanbeveling om later op te pakken. Vier links zijn al actief op campagneniveau. De sitelink **Dakkapel** verwijst momenteel naar `/dakkapel.html` (vergunningbegeleiding), niet naar tekenwerk. Geen eigen Dakkapel-sitelinks op groepsniveau gerapporteerd. Na livegang van de nieuwe tekenpagina de sitelinks handmatig beoordelen: geef een vergunningslink een duidelijk label of voeg een gerichte tekenwerklink toe, na akkoord. Google-voorstel niet blind toepassen.
+- **Zoekpartners en uitbreiding naar Display:** niet in de huidige test; zou de campagne buiten de huidige zoekopzet uitbreiden.
+- **Leadformulier in de advertentie:** niet nu. Eerst de afgesproken meting van het bestaande offerteformulier na livegang controleren; geen tweede formulierroute toevoegen.
+- **Doel-CPA (gewenste kosten per conversie):** niet instellen zolang onvoldoende echte offerteaanvragen betrouwbaar gemeten worden.
+- Geen wijziging aan aanbevelingen, accountinstellingen, advertenties, budget of biedingen. Volgende stap: concurrenten vergelijken en vastleggen wat voor Dakkapel bruikbaar is.
 
 ### 1C. Aanbouw / Uitbouw
 
