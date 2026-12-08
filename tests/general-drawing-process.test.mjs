@@ -57,3 +57,22 @@ test('all three drawing pages have identical headers and footers with distinct d
         ['aanbouw-uitbouw.html', 'Aanbouwvergunning'],
     ]) assert.ok(records[0].footer.includes(`href="${file}">${label}</a>`));
 });
+
+test('drawing page intros keep the price, delivery conditions and quote action specific to the service', async () => {
+    const read = async file => readFile(new URL('../_site/' + file, import.meta.url), 'utf8');
+    const capture = html => html.match(/<section class="landing-hero"[\s\S]*?<\/section>/)?.[0];
+    const [general, dormer, extension] = (await Promise.all([
+        read('bouwtekening-laten-maken.html'), read('bouwtekening-dakkapel.html'), read('bouwtekening-aanbouw-uitbouw.html'),
+    ])).map(capture);
+    for (const hero of [general, dormer, extension]) {
+        assert.match(hero, /Vanaf €250 incl\. btw/);
+        assert.match(hero, /class="gold-button" href="#aanvraag"/);
+    }
+    assert.match(general, /Bouwtekening laten maken voor uw verbouwing/);
+    const reviews = JSON.parse(await read('aanbouw-uitbouw-reviews.json'));
+    const featuredReview = reviews.find(review => review.name === 'Eren G.');
+    assert.ok(general.includes('‘' + featuredReview.text.split('. ')[0] + '.’'));
+    assert.match(dormer, /Gebruikelijke levertijd: 5 werkdagen voor het tekenwerk/);
+    assert.doesNotMatch(extension, /5 werkdagen/);
+    assert.match(extension, /Constructieberekening en vergunningaanvraag zijn aparte diensten/);
+});

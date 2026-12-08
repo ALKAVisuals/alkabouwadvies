@@ -449,6 +449,12 @@
         @media (min-width: 1024px) { #werkwijze-ontwerp { grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr); } #werkwijze-ontwerp .process-visual { padding: clamp(14px,2vw,28px); } }
         @media (max-width: 620px) { .tba-plan-pair { grid-template-columns: 1fr; } .tba-plan-alts { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
+        .landing-hero h1 { font-size: clamp(2.2rem, 4.65vw, 4.3rem); }
+        .landing-hero .subtitle { max-width: 39ch; font-size: clamp(1rem, 1.65vw, 1.14rem); }
+        .hero-review { margin: 20px 0 0; padding: 1px 0 1px 12px; border-left: 2px solid var(--gold); }
+        .hero-review blockquote,.hero-review p { margin: 0; color: #f0ece3; font-size: .85rem; line-height: 1.45; }
+        .hero-review figcaption { margin-top: 5px; color: #c6bdab; font-size: .74rem; }
+        .landing-hero .hero-drawing { margin-right: 0; }
     </style>
     <script type="application/ld+json">
     {
@@ -493,10 +499,14 @@
             <div class="page-shell">
                 <div class="hero-copy">
                     <p class="eyebrow">Bouwtekeningen op maat</p>
-                    <h1 id="hero-title">Uw bouwtekening professioneel uitgewerkt.</h1>
-                    <p class="subtitle">Van bouwidee naar een helder plan.</p>
-                    <p class="hero-price">Bouwtekeningen vanaf €250 incl. btw.</p>
+                    <h1 id="hero-title">Bouwtekening laten maken voor uw verbouwing</h1>
+                    <p class="subtitle">Wij maken plattegronden, gevelaanzichten en een doorsnede volgens uw offerte. Voor uw aannemer of als onderdeel van een vergunningaanvraag.</p>
+                    <p class="hero-price">Vanaf €250 incl. btw</p>
                     <a class="gold-button" href="#aanvraag">Vraag vrijblijvend een offerte aan</a>
+                    <figure class="hero-review">
+                        <blockquote><p>‘Fijn geholpen met de bouwtekeningen voor onze uitbouw.’</p></blockquote>
+                        <figcaption>Eren G. · Google-review, fragment</figcaption>
+                    </figure>
                 </div>
                 <figure class="hero-drawing" aria-label="Voorbeeld van een complete technische presentatie">
                     <img src="images/website-2026/technische-tekeningen/complete-tekening-presentatie-400.webp" srcset="images/website-2026/technische-tekeningen/complete-tekening-presentatie-400.webp 400w, images/website-2026/technische-tekeningen/complete-tekening-presentatie-768.webp 768w, images/website-2026/technische-tekeningen/complete-tekening-presentatie-1200.webp 1200w, images/website-2026/technische-tekeningen/complete-tekening-presentatie.webp 1672w" sizes="(max-width: 700px) calc(100vw - 50px), (max-width: 900px) 48vw, 650px" width="1672" height="941" alt="" decoding="async" fetchpriority="high">
