@@ -74,6 +74,17 @@ Gebruik bij eventuele browsertests netwerkblokkering of synthetische netwerkantw
 
 ## Beoordeling voor livegang
 
+### Stap E en F · Productie-uitrol
+
+**Live sinds 9 december 2026 om 14.16 CET.** De goedgekeurde bestandsboom van `2c81511` is als squashcommit `5550ac0282d2d7f661ede477d0f8e4893afc17e1` gepubliceerd naar `main`, met `ddfbaac` als enige ouder. Netlify toont als actieve productie-deploy `6b19549abbdc479f000876bd` met status `ready` voor exact die commit. [Productiecommit](https://github.com/ALKAVisuals/alkabouwadvies/commit/5550ac0282d2d7f661ede477d0f8e4893afc17e1) · [Netlify-project](https://app.netlify.com/projects/bouwadvies) · [Live website](https://technischbouwadvies.nl/)
+
+De live controle bevestigde de 33 reguliere routes, het uitsluitingsgedrag van de 33 overige paden, beide beleidspagina’s en de nieuwe tekenroutes. De uitgeleverde bestanden zijn gebruikt voor de browserproeven met afgevangen requests. Banner, voorkeuren, reviews, navigatie, offerteknoppen, bestaande formulierflows en de dienstenkiezer zijn daarmee gecontroleerd. De Google-configuratie en conversieacties vielen buiten de release. [Productiecontroles](TEST_RESULTS.md#stap-e-en-f--productiecontroles)
+
+Daadwerkelijke ontvangst en toerekening van GA4- en Contentsquare-metingen, Ads-klik- en conversieacties, de 60-secondenconversie en GA4-conversie-imports worden op regulier bezoekersverkeer bevestigd. Controleer bij natuurlijke contact- en offerteaanvragen ook de aflevering door Netlify Forms en waar van toepassing de ChatGPT-campagnelabels. De productiecontroles gebruikten geen echte testconversie of testaanvraag.
+
+**Terugdraaipunt.** Wanneer deze productie-uitrol een kritieke fout veroorzaakt, draai de squashcommit `5550ac0282d2d7f661ede477d0f8e4893afc17e1` terug via een nieuwe commit op `main` en de normale Netlify-productiebuild. De directe voorganger `ddfbaac` en de eerder gepubliceerde deploy `6b182a87109b28deb1d15e85` bevatten de recentere websiteverbeteringen. [Terugdraaiprocedure](#terugdraaien)
+
+
 ### Stap C · Publicatiepakket
 
 **Gecombineerd pakket gereed voor publicatie na definitieve toestemming.** De 79 nieuwe commits op `main` zijn samengevoegd met de trackingrelease van stap C (`4282cf5`). De build behoudt `drawing-reviews.js` naast de sitemapgestuurde consentinjectie. De gedeelde header behoudt de nieuwere menu’s, offerteknoppen, routeherkenning en mobiele navigatie naast het event `tba:consent-visibility`. [Hercontrole](TEST_RESULTS.md#9-december-2026--samenvoeging-met-main)

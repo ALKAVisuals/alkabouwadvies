@@ -141,3 +141,7 @@ Voeg de officiële Nederlandstalige verwijzing over gegevensgebruik op partnerwe
 ## 9 december 2026 · Samenvoeging met actuele main
 
 Neem de 79 nieuwe commits tot en met `ddfbaac` op in de projectbranch. Behoud reviewassets, navigatie, offerteknoppen en beide nieuwe tekenpagina’s naast de consentgestuurde tracking uit stap C. Actualiseer de sitemapinventaris, testresultaten en rollback naar de huidige productieversie.
+
+## 9 december 2026 · Stap E en F, productie-uitrol
+
+Publiceer de goedgekeurde trackingrelease als squashcommit `5550ac0` via de normale productiebuild van Netlify. Leg deploy `6b19549abbdc479f000876bd`, de live controles en de nog te bevestigen metingen vast. De verslaglegging is bijgewerkt op de projectbranch.

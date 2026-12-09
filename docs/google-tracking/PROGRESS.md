@@ -127,3 +127,12 @@ De Netlify-connector geeft de huidige publicatie en deploycontext terug. De voll
 | Scope en tests | `COMPLETED` | 33 reguliere sitemaproutes en 33 overige HTML-paden. De build, 96 tests en de gerichte browserproeven zijn geslaagd. |
 | Rollback | `COMPLETED` | De inverse pakketwijziging herstelt exact de boom van de actuele productiecommit `ddfbaac`. Die versie is lokaal gebouwd. |
 | Livegang | `AWAITING_APPROVAL` | Gecombineerd pakket gereed. Wacht op expliciete toestemming voor merge en uitrol. [Publicatiepakket](README.md#stap-c--publicatiepakket) |
+
+## Stap E en F · Productie-uitrol
+
+| Onderdeel | Status | Resultaat |
+| --- | --- | --- |
+| Definitief akkoord en GitHub | `COMPLETED` | `2c81511` goedgekeurd. Beide branchkoppen en de productiebaseline kwamen vóór publicatie overeen. De goedgekeurde boom is als squashcommit `5550ac0` naar `main` gepusht. |
+| Netlify | `COMPLETED` | De normale productiebuild heeft deploy `6b19549abbdc479f000876bd` voor `5550ac0` gepubliceerd. |
+| Technische productiecontroles | `COMPLETED` | 33 reguliere routes, 33 uitsluitingen, beleidspagina’s, consent en gerichte interface- en formulierproeven geslaagd. [Testresultaten](TEST_RESULTS.md#stap-e-en-f--productiecontroles) |
+| Bevestiging op regulier verkeer | Open | Werkelijke meetontvangst, conversietoerekening, imports, Netlify-aflevering en campagnevelden in echte aanvragen. |

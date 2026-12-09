@@ -294,3 +294,18 @@ Gecontroleerd op de projectbranch na samenvoeging van stap C (`4282cf5`) en prod
 | Productiebaseline en rollback | Netlify-deploy `6b182a87109b28deb1d15e85` publiceert `ddfbaac`. De inverse van het gecombineerde pakket herstelde exact die Git-boom. De baseline-build bevatte ook beide nieuwe tekenpagina’s, het reviewbestand en de Netlify-formulierdefinitie. |
 
 De ontvangst, toerekening en verwerking van echte productiemetingen blijven controles na livegang op regulier verkeer. Het project wacht op definitieve toestemming. [Controleplan](README.md#uitrol-en-controles-na-publicatie)
+
+## Stap E en F · Productiecontroles
+
+De productiebuild heeft de goedgekeurde bestandsboom van `2c81511` als `5550ac0282d2d7f661ede477d0f8e4893afc17e1` gepubliceerd. Netlify-deploy `6b19549abbdc479f000876bd` is `ready` en live sinds 9 december 2026 om 14.16 CET. De browserproeven speelden de live opgehaalde HTML, scripts en stijlen af op het productiehostadres in geïsoleerd Chromium. DNS-resolutie was daar geblokkeerd en netwerkrequests zijn lokaal beantwoord of afgebroken. Er zijn geen echte testconversies of aanvragen verzonden.
+
+| Controle | Resultaat |
+| --- | --- |
+| Uitgeleverde routes | Alle 33 reguliere sitemaproutes gaven HTTP 200 en precies één consentmarkering voor `GTM-P467L5JC`. De 33 uitgesloten paden gaven 18 verwachte redirects, 13 keer HTTP 404 en twee platformbestanden zonder GTM-markering. |
+| Build tegenover uitgeleverde versie | 56 publieke HTML- en assetbestanden opgehaald. De 21 opgehaalde assetbestanden waren identiek aan de lokale build. Netlify herschreef onder meer URL’s naar varianten zonder `.html` en verwerkte de formulierdefinities. De scripttags en inline scriptinhoud van alle 35 HTML-bestanden kwamen overeen met de build. |
+| Banner en voorkeuren | Chromium op 1440 × 900, 820 × 1180, 390 × 844 en 320 × 568. Inter, donkere banner, visueel gelijkwaardige keuzes, toetsenbordfocus, weigeren zonder herladen en de knop Cookie-instellingen zijn gecontroleerd. De overgang naar Alleen analyse, conversietoestemming en volledige intrekking volgde de verwachte loadergates. |
+| Google en Contentsquare | Bij Weigeren waren er geen optionele meetrequests. Alleen analyse bood GA4 en Contentsquare aan en hield de afzonderlijke GTM-loader tegen. Een beperkt geredigeerd Ads-signaal bleef zichtbaar. Bij conversietoestemming kwam GTM erbij. De afgevangen Google-verzoeken toonden `G-3LX2KFD76S` en `AW-18344101020`. `ad_user_data` en `ad_personalization` bleven `denied`. |
+| Beleid en tekenpagina’s | Beide beleidspagina’s en de drie tekenpagina’s gaven ook zonder `.html` HTTP 200. De route van banner naar Cookiebeleid en beide Google-links werkte. Reviews, navigatie, cookievoorkeuren en lokale offerteknoppen zijn op desktop en mobiel gecontroleerd. |
+| Formulieren, dienstenkiezer en ChatGPT-attributie | Netlify toont `contactaanvraag` en `offerteaanvraag` als bestaande formulieren. Lokaal afgevangen POST’s bevestigden de geteste contact- en offerteflow, invulling vanuit de dienstenkiezer en de website-leadevents. De ChatGPT-formuliervelden werkten in de synthetische campagneproef. Een Google-klik hield die velden tegen. |
+
+Op regulier verkeer blijven daadwerkelijke GA4- en Contentsquare-ontvangst, Ads-toerekening van timer-, klik- en aanvraagconversies, GA4-imports, ChatGPT-campagnelabels in echte aanvragen en Netlify Forms-aflevering te bevestigen. De extra GA4-bibliotheekaanvraag blijft het eerder vastgelegde optimalisatiepunt. [Productie-uitrol en terugdraaipunt](README.md#stap-e-en-f--productie-uitrol)

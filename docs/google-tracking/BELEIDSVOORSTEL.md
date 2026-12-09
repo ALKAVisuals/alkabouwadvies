@@ -1,6 +1,6 @@
 # Definitieve teksten ter goedkeuring
 
-**Status `AWAITING_APPROVAL`.** Dit zijn de definitieve teksten op de projectbranch. De cookiebanner verwijst via **Cookiebeleid** naar de Google-verwijzingen bovenaan de beleidspagina. De productieversie is buiten deze wijziging gebleven.
+**Status `PUBLISHED`.** De eigenaar heeft de hieronder beschreven teksten goedgekeurd. De versies met de Google-verwijzing zijn gepubliceerd op 9 december 2026 in productiecommit `5550ac0`. De cookiebanner biedt via **Cookiebeleid** toegang tot de verwijzing. [Live cookiebeleid](https://technischbouwadvies.nl/cookiebeleid) · [Live privacyverklaring](https://technischbouwadvies.nl/privacybeleid)
 
 ## Cookiebanner
 

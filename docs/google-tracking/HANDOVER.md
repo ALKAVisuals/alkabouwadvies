@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **9 december 2026, 14.09 CET** (Europe/Amsterdam).
+- Laatste update **9 december 2026, 14.19 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
-- Actuele productiebaseline en terugdraaipunt — `ddfbaac713426e33c419f1aa2329565f523ea38d`, Netlify-deploy `6b182a87109b28deb1d15e85`.
-- Laatste afgeronde stap — samenvoeging van stap C met de actuele `main`.
-- Huidige status — gecombineerd pakket getest en gereed voor livegang na definitieve goedkeuring.
+- Actieve productie — `5550ac0282d2d7f661ede477d0f8e4893afc17e1`, Netlify-deploy `6b19549abbdc479f000876bd`. Terugdraaipunt — `ddfbaac713426e33c419f1aa2329565f523ea38d`, voormalige deploy `6b182a87109b28deb1d15e85`.
+- Laatste afgeronde stap — stap E en F, productie-uitrol en technische live controle.
+- Huidige status — goedgekeurde trackingrelease live. Ontvangst en toerekening van metingen en formulieraflevering volgen op regulier verkeer.
 
 ## Laatst uitgevoerd
 
@@ -83,3 +83,10 @@ De bevindingen en eerdere publicatieafweging zijn vastgelegd in documentatiecomm
 - De sitemap telt nu 33 reguliere routes, inclusief de nieuwe tekenpagina’s voor dakkapel en aanbouw/uitbouw. De 33 overige HTML-bronpaden blijven uitgesloten. De banner, Consent Mode V2, trackingcode en beleidsteksten van stap C zijn inhoudelijk behouden.
 - Productiebuild en 96 tests zijn geslaagd. In Chromium zijn de 33 routes en de nieuwe tekenpagina’s gericht gecontroleerd. De brontree na de terugdraaiproef kwam exact overeen met `ddfbaac`; ook die website bouwde. [Eindtests](TEST_RESULTS.md#9-december-2026--samenvoeging-met-main)
 - Wacht op definitieve toestemming. Controleer vóór de latere merge opnieuw de actuele productiecommit en Netlify-deploy. Netlify publiceerde tijdens de controle nog `6b182a87109b28deb1d15e85` van `ddfbaac`. [Uitrol](README.md#uitrol-en-controles-na-publicatie) · [Rollback](README.md#terugdraaien)
+
+## Stap E en F · Live
+
+- De eigenaar heeft de banner, beleidsteksten en productie-uitrol expliciet goedgekeurd. De productiecommit `5550ac0` bevat exact dezelfde bestandsboom als goedgekeurde projectcommit `2c81511`. Netlify publiceerde deploy `6b19549abbdc479f000876bd` op 9 december 2026 om 14.16 CET.
+- De 33 uitgeleverde sitemaproutes, de 33 uitsluitingen en de gerichte browserproeven zijn geslaagd. Netlify toont de bestaande definities voor contact- en offerteaanvragen. Aanvragen en meetverzoeken in de browserproeven waren afgevangen. [Productiecontroles](TEST_RESULTS.md#stap-e-en-f--productiecontroles)
+- Volg op organisch verkeer de ontvangst en toerekening van Analytics, Contentsquare, Ads-conversies en GA4-imports. Controleer bij natuurlijke aanvragen Netlify-aflevering en ChatGPT-campagnelabels waar van toepassing. [Controleplan](README.md#stap-e-en-f--productie-uitrol)
+- Bij een kritieke fout in deze release wordt de squashcommit gerevert. Het terugdraaipunt `ddfbaac` bevat de nieuwere websiteverbeteringen. [Terugdraaien](README.md#terugdraaien)
