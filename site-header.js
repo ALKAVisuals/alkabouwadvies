@@ -794,9 +794,7 @@
 
         window.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
-        document.addEventListener('click', (event) => {
-            if (event.target.closest('[data-consent-choice]')) window.setTimeout(update, 0);
-        });
+        document.addEventListener('tba:consent-visibility', update);
         update();
 
         if (currentFilename() === 'index.html' && new URLSearchParams(window.location.search).get('request') === '1') {

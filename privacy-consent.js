@@ -6,12 +6,14 @@
     const CONSENT_MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
     const MEASUREMENT_ID = 'G-3LX2KFD76S';
     const CONTENTSQUARE_TAG_ID = '75e1b0df2acc7';
+    const tagManagerContainer = document.currentScript?.dataset.gtmContainer;
     const PRODUCTION_HOSTS = new Set(['technischbouwadvies.nl', 'www.technischbouwadvies.nl']);
     const ALLOWED_FORMS = new Set(['contact', 'contactaanvraag', 'offerteaanvraag']);
     const ALLOWED_CLICK_IDS = new Set(['gclid', 'gbraid', 'wbraid']);
     const CLICK_ID_PATTERN = /^[A-Za-z0-9_-]{10,200}$/;
     let measurementLoaded = false;
     let contentsquareLoaded = false;
+    let tagManagerLoaded = false;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -29,7 +31,8 @@
             if (!parsed || parsed.version !== CONSENT_VERSION) return null;
             if (parsed.analytics !== 'granted' && parsed.analytics !== 'denied') return null;
             if (parsed.ads !== 'granted' && parsed.ads !== 'denied') return null;
-            if (!parsed.updatedAt || Date.now() - Date.parse(parsed.updatedAt) > CONSENT_MAX_AGE_MS) return null;
+            const age = Date.now() - Date.parse(parsed.updatedAt);
+            if (!Number.isFinite(age) || age < 0 || age > CONSENT_MAX_AGE_MS) return null;
             return parsed;
         } catch (error) {
             return null;
@@ -56,8 +59,9 @@
         return window.location.pathname || '/';
     }
 
-    function measurementPageLocation() {
+    function measurementPageLocation(includeClickIds) {
         const measuredUrl = new URL(`${window.location.origin}${cleanPath()}`);
+        if (!includeClickIds) return measuredUrl.toString();
         const currentUrl = new URL(window.location.href);
         ALLOWED_CLICK_IDS.forEach((parameter) => {
             const value = currentUrl.searchParams.get(parameter);
@@ -87,46 +91,62 @@
         return mayLoadAnalytics(consent) && consent?.ads === 'granted';
     }
 
+    function loadTagManager() {
+        if (!tagManagerContainer || tagManagerLoaded) return;
+        tagManagerLoaded = true;
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tagManagerContainer)}`;
+        document.head.appendChild(script);
+    }
+
     function loadMeasurement(consent) {
         if (!mayLoadAnalytics(consent)) return;
         loadContentsquare(consent);
+        if (!measurementLoaded && document.referrer) {
+            const referrer = new URL(document.referrer);
+            if (referrer.protocol === 'https:' || referrer.protocol === 'http:') {
+                window.gtag('set', { page_referrer: referrer.origin + referrer.pathname });
+            }
+        }
         const adsConsent = consent.ads === 'granted' ? 'granted' : 'denied';
-        if (measurementLoaded) {
-            window.gtag('consent', 'update', {
-                analytics_storage: 'granted',
-                ad_storage: adsConsent,
-                ad_user_data: adsConsent,
-                ad_personalization: 'denied'
-            });
-            return;
+        // Redact before a withdrawal and restore click IDs only after the grant is queued.
+        if (adsConsent === 'denied') {
+            window.gtag('set', { ads_data_redaction: true, page_location: measurementPageLocation(false) });
         }
         window.gtag('consent', 'update', {
             analytics_storage: 'granted',
             ad_storage: adsConsent,
-            ad_user_data: adsConsent,
+            // Conversion consent does not include enhanced conversions or customer data.
+            ad_user_data: 'denied',
             ad_personalization: 'denied'
         });
-        window.gtag('js', new Date());
-        measurementLoaded = true;
-        window.gtag('config', MEASUREMENT_ID, {
-            page_location: measurementPageLocation(),
-            page_path: cleanPath(),
-            allow_google_signals: false,
-            allow_ad_personalization_signals: false,
-            send_page_view: true
-        });
+        if (adsConsent === 'granted') {
+            window.gtag('set', { ads_data_redaction: false, page_location: measurementPageLocation(true) });
+        }
+        if (!measurementLoaded) {
+            window.gtag('js', new Date());
+            measurementLoaded = true;
+            window.gtag('config', MEASUREMENT_ID, {
+                page_path: cleanPath(),
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false,
+                send_page_view: true
+            });
 
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
-        script.dataset.tbaAnalytics = 'true';
-        document.head.appendChild(script);
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
+            script.dataset.tbaAnalytics = 'true';
+            document.head.appendChild(script);
+        }
+        if (adsConsent === 'granted') loadTagManager();
     }
 
     function removeGoogleCookies(includeAnalytics) {
         const cookiePattern = includeAnalytics
-            ? /^(?:_ga(?:_|$)|_gcl_(?:au|aw|dc)$)/
-            : /^_gcl_(?:au|aw|dc)$/;
+            ? /^(?:_ga(?:_|$)|_gcl_)/
+            : /^_gcl_/;
         document.cookie.split(';').forEach((cookie) => {
             const name = cookie.split('=')[0].trim();
             if (!cookiePattern.test(name)) return;
@@ -146,6 +166,7 @@
 
     function revokeMeasurement() {
         if (typeof window.gtag === 'function') {
+            window.gtag('set', { ads_data_redaction: true, page_location: measurementPageLocation(false) });
             window.gtag('consent', 'update', {
                 analytics_storage: 'denied',
                 ad_storage: 'denied',
@@ -157,7 +178,9 @@
         window._uxa.push(['optout']);
         removeGoogleCookies(true);
         removeContentsquareCookies();
-        window.setTimeout(() => window.location.reload(), 0);
+        if (measurementLoaded || contentsquareLoaded) {
+            window.setTimeout(() => window.location.reload(), 0);
+        }
     }
 
     function policyHref() {
@@ -176,16 +199,17 @@
         banner.setAttribute('role', 'dialog');
         banner.setAttribute('aria-modal', 'false');
         banner.setAttribute('aria-labelledby', 'tba-consent-title');
+        banner.setAttribute('aria-describedby', 'tba-consent-description');
         banner.innerHTML = `
             <div class="tba-consent__inner">
                 <div class="tba-consent__copy">
-                    <strong id="tba-consent-title">Uw keuze voor analyse en conversiemeting</strong>
-                    <p>Functionele opslag is nodig om uw keuze te onthouden. Kies websiteanalyse met Google Analytics en Contentsquare, of ook Google Ads-conversiemeting. Formulierinhoud wordt niet met deze analysediensten gedeeld en advertentiepersonalisatie blijft uit. <a href="${policyHref()}">Lees het cookiebeleid</a>.</p>
+                    <strong id="tba-consent-title" tabindex="-1">Uw keuze voor analyse en conversiemeting</strong>
+                    <p id="tba-consent-description">Kies voor websiteanalyse met Google Analytics en Contentsquare, of ook voor Google Ads-conversiemeting. Bij Alleen analyse kan Google een beperkt meetsignaal naar de gekoppelde Ads-bestemming sturen. U kunt uw keuze later wijzigen via Cookie-instellingen. <a href="${policyHref()}">Cookiebeleid</a></p>
                 </div>
                 <div class="tba-consent__actions">
-                    <button class="tba-consent__button tba-consent__button--reject" type="button" data-consent-choice="denied">Weigeren</button>
-                    <button class="tba-consent__button tba-consent__button--reject" type="button" data-consent-choice="analytics">Alleen analyse</button>
-                    <button class="tba-consent__button tba-consent__button--accept" type="button" data-consent-choice="ads">Analyse + conversiemeting</button>
+                    <button class="tba-consent__button" type="button" data-consent-choice="denied">Weigeren</button>
+                    <button class="tba-consent__button" type="button" data-consent-choice="analytics">Alleen analyse</button>
+                    <button class="tba-consent__button" type="button" data-consent-choice="ads">Analyse + conversiemeting</button>
                 </div>
             </div>`;
         document.body.appendChild(banner);
@@ -225,29 +249,93 @@
         ensureSettingsLinks();
 
         const banner = createBanner();
-        const existing = readConsent();
-        if (existing) {
-            banner.hidden = true;
-            loadMeasurement(existing);
+        const title = banner.querySelector('#tba-consent-title');
+        const initialTitle = title.textContent;
+        const settings = document.createElement('div');
+        settings.className = 'tba-consent__settings';
+        settings.hidden = true;
+        const currentChoice = document.createElement('span');
+        const closeButton = document.createElement('button');
+        closeButton.type = 'button';
+        closeButton.className = 'tba-cookie-settings';
+        closeButton.textContent = 'Sluiten';
+        settings.append(currentChoice, closeButton);
+        banner.querySelector('.tba-consent__copy').appendChild(settings);
+        let settingsTrigger = null;
+        let consent = readConsent();
+
+        function setBannerVisible(visible) {
+            if (banner.hidden === !visible) return;
+            banner.hidden = !visible;
+            document.dispatchEvent(new Event('tba:consent-visibility'));
         }
-        else banner.hidden = false;
+
+        function closeSettings() {
+            setBannerVisible(!consent);
+            title.textContent = initialTitle;
+            settings.hidden = true;
+            settingsTrigger?.focus({ preventScroll: true });
+            settingsTrigger = null;
+        }
+
+        function applyChoice() {
+            closeSettings();
+            if (consent?.analytics !== 'granted') {
+                revokeMeasurement();
+                return;
+            }
+            loadMeasurement(consent);
+            if (consent.ads !== 'granted') {
+                removeGoogleCookies(false);
+                // Reload without the Ads container after withdrawing Ads consent.
+                if (tagManagerLoaded) window.setTimeout(() => window.location.reload(), 0);
+            }
+        }
+
+        new ResizeObserver(() => {
+            document.documentElement.style.setProperty('--tba-consent-space', `${banner.offsetHeight}px`);
+        }).observe(banner);
+
+        setBannerVisible(!consent);
+        if (consent) loadMeasurement(consent);
 
         banner.addEventListener('click', (event) => {
             const choice = event.target.closest('[data-consent-choice]')?.dataset.consentChoice;
             if (!['denied', 'analytics', 'ads'].includes(choice)) return;
-            const consent = writeConsent(choice);
-            banner.hidden = true;
-            if (choice === 'denied') revokeMeasurement();
-            else {
-                loadMeasurement(consent);
-                if (choice === 'analytics') removeGoogleCookies(false);
-            }
+            consent = writeConsent(choice);
+            applyChoice();
+        });
+
+        window.addEventListener('storage', (event) => {
+            if (event.key !== CONSENT_KEY && event.key !== null) return;
+            const updated = readConsent();
+            const analyticsWithdrawn = consent?.analytics === 'granted' && updated?.analytics !== 'granted';
+            const adsWithdrawn = consent?.ads === 'granted' && updated?.ads !== 'granted';
+            if (!analyticsWithdrawn && !adsWithdrawn) return;
+            consent = updated;
+            applyChoice();
+        });
+
+        closeButton.addEventListener('click', closeSettings);
+        banner.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || !settingsTrigger) return;
+            event.preventDefault();
+            closeSettings();
         });
 
         document.addEventListener('click', (event) => {
-            if (!event.target.closest('[data-cookie-settings]')) return;
-            banner.hidden = false;
-            banner.querySelector('[data-consent-choice="denied"]')?.focus();
+            const trigger = event.target.closest('[data-cookie-settings]');
+            if (!trigger) return;
+            settingsTrigger = trigger;
+            title.textContent = 'Cookievoorkeuren';
+            const choice = consent?.analytics === 'granted'
+                ? (consent.ads === 'granted' ? 'ads' : 'analytics')
+                : 'denied';
+            const label = consent ? banner.querySelector(`[data-consent-choice="${choice}"]`).textContent : 'Nog geen keuze';
+            currentChoice.textContent = consent ? `Huidige keuze · ${label}` : label;
+            settings.hidden = false;
+            setBannerVisible(true);
+            title.focus({ preventScroll: true });
         });
     }
 

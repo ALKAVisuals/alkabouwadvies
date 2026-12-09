@@ -158,24 +158,46 @@ test('consent defaults are denied and measurement grants do not enable personali
     assert.match(consent, /ad_personalization: 'denied'/);
     assert.match(consent, /const adsConsent = consent\.ads === 'granted'/);
     assert.match(consent, /ad_storage: adsConsent/);
-    assert.match(consent, /ad_user_data: adsConsent/);
+    for (const setting of ['ad_user_data', 'ad_personalization']) {
+        assert.deepEqual([...consent.matchAll(new RegExp(`\\b${setting}: ([^,\\n]+)`, 'g'))].map((match) => match[1]),
+            ["'denied'", "'denied'", "'denied'"]);
+    }
     assert.match(consent, /allow_google_signals: false/);
     assert.match(consent, /allow_ad_personalization_signals: false/);
 });
 
 test('consent expires and can change between denied and granted on the same page', () => {
     assert.match(consent, /CONSENT_MAX_AGE_MS = 180 \* 24 \* 60 \* 60 \* 1000/);
-    assert.match(consent, /Date\.now\(\) - Date\.parse\(parsed\.updatedAt\) > CONSENT_MAX_AGE_MS/);
-    assert.match(consent, /if \(measurementLoaded\) \{/);
+    assert.match(consent, /Date\.now\(\) - Date\.parse\(parsed\.updatedAt\)/);
+    assert.match(consent, /!Number\.isFinite\(age\) \|\| age < 0 \|\| age > CONSENT_MAX_AGE_MS/);
+    assert.match(consent, /if \(!measurementLoaded\) \{/);
     assert.match(consent, /window\.gtag\('consent', 'update', \{/);
     assert.match(consent, /window\.location\.reload\(\)/);
 });
 
-test('page measurement permits only Google click identifiers from query strings', () => {
+test('Google page location permits only Google click identifiers with Ads consent', () => {
     assert.match(consent, /return window\.location\.pathname \|\| '\/'/);
     assert.match(consent, /new Set\(\['gclid', 'gbraid', 'wbraid'\]\)/);
     assert.match(consent, /\^\[A-Za-z0-9_-\]\{10,200\}\$/);
-    assert.match(consent, /page_location: measurementPageLocation\(\)/);
+    assert.match(consent, /if \(!includeClickIds\) return measuredUrl\.toString\(\)/);
+    const updateCommand = "window.gtag('consent', 'update',";
+    const redactedLocation = 'ads_data_redaction: true, page_location: measurementPageLocation(false)';
+    const adLocation = 'ads_data_redaction: false, page_location: measurementPageLocation(true)';
+    const loadMeasurement = consent.slice(
+        consent.indexOf('function loadMeasurement('),
+        consent.indexOf('function removeGoogleCookies(')
+    );
+    const [beforeUpdate, afterUpdate] = loadMeasurement.split(updateCommand);
+    assert.match(beforeUpdate, /if \(adsConsent === 'denied'\)/);
+    assert.ok(beforeUpdate.includes(redactedLocation));
+    assert.match(afterUpdate, /if \(adsConsent === 'granted'\)/);
+    assert.ok(afterUpdate.includes(adLocation));
+    const revokeMeasurement = consent.slice(
+        consent.indexOf('function revokeMeasurement('),
+        consent.indexOf('function policyHref(')
+    );
+    assert.ok(revokeMeasurement.split(updateCommand)[0].includes(redactedLocation));
+    assert.match(loadMeasurement, /page_referrer: referrer\.origin \+ referrer\.pathname/);
     assert.match(consent, /currentUrl\.searchParams\.get\(parameter\)/);
     assert.match(consent, /CLICK_ID_PATTERN\.test\(value\)/);
     assert.doesNotMatch(consent, /page_location:[^\n]+window\.location\.href/);
@@ -240,8 +262,10 @@ test('banner gives accept and reject on one layer and supports reopening setting
     assert.match(consent, />Weigeren<\/button>/);
     assert.match(consent, />Alleen analyse<\/button>/);
     assert.match(consent, />Analyse \+ conversiemeting<\/button>/);
+    assert.match(consent, /aria-describedby', 'tba-consent-description'/);
+    assert.match(consent, /Bij Alleen analyse kan Google een beperkt meetsignaal naar de gekoppelde Ads-bestemming sturen/);
     assert.match(consent, /data-cookie-settings/);
-    assert.match(consent, /banner\.hidden = false/);
+    assert.match(consent, /setBannerVisible\(true\)/);
 });
 
 test('city pages are explicitly excluded from this rollout', () => {
@@ -253,12 +277,14 @@ test('city pages are explicitly excluded from this rollout', () => {
 });
 
 test('privacy and cookie policies describe the consent-gated implementation', () => {
-    assert.match(privacy, /tags van Google Analytics en Contentsquare niet geladen/);
-    assert.match(privacy, /bestandsinhoud worden niet naar Google Analytics of Google Ads gestuurd/);
-    assert.match(privacy, /Verbeterde conversies en user-provided data zijn uitgeschakeld/);
+    assert.match(privacy, /Bij Weigeren start de website deze meettags niet/);
+    assert.match(privacy, /De gekoppelde Google-tag kan een beperkt technisch meetsignaal aan Google Ads doorgeven/);
+    assert.match(privacy, /Aanvullende Google Ads-verzoeken kunnen het oorspronkelijke pagina-adres met URL-parameters bevatten/);
+    assert.match(privacy, /De website geeft Google geen toestemming voor gebruik van door gebruikers verstrekte gegevens voor advertentiedoeleinden/);
     assert.match(privacy, /Wanneer wij een contact- of offerteaanvraag intern beoordelen en opvolgen/);
     assert.match(privacy, /Dashboardkopie van een contact- of offerteaanvraag/);
-    assert.match(cookies, /Google Ads-cookies en klik-ID's worden alleen gebruikt als u afzonderlijk ook conversiemeting toestaat/);
+    assert.match(cookies, /Bij Alleen analyse weigert de website advertentieopslag en past zij redactie toe op advertentieklik-ID’s/);
+    assert.match(cookies, /Aanvullende Google Ads-verzoeken kunnen het oorspronkelijke pagina-adres inclusief URL-parameters bevatten/);
     assert.match(cookies, /<strong>_ga<\/strong>/);
     assert.match(cookies, /<strong>_ga_\*<\/strong>/);
     assert.match(cookies, /<strong>_gcl_\*<\/strong>/);
