@@ -42,3 +42,5 @@ Gewijzigde tekst voor §2 en §4. De tabel vermeldt nu dat Ads-cookies na toeste
 > Wij sturen geen eigen gebruikersidentiteit, klantnummer, formulierinhoud of aangepaste persoonsgegevens naar Contentsquare. Waarden die in invoervelden en tekstvakken worden getypt, worden door de Contentsquare-tag gemaskeerd. U kunt uw keuze later wijzigen of intrekken via Cookie-instellingen. Zie het Cookiebeleid voor de gebruikte cookies, de bewaartermijnen en de ontvangers.
 
 De onderbouwing van het beperkte cookieloze signaal en de risicobeoordeling van onbewerkte URL’s staan in het [publicatiebesluit](README.md#actueel-besluit--stap-b).
+
+De samenvoeging van 9 december 2026 breidt de sitemap uit met twee tekenpagina’s. Deze gebruiken dezelfde toestemmingsopties en beleidsteksten. De bannertekst en verklaringen uit stap C blijven inhoudelijk gelijk.

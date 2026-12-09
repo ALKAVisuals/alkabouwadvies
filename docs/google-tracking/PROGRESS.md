@@ -118,3 +118,12 @@ De Netlify-connector geeft de huidige publicatie en deploycontext terug. De voll
 | Build en eindtests | `COMPLETED` | 67 bestaande tests, productiebuild, gerichte Chromium-proeven en bereik van 31 actieve en 33 overige HTML-paden gecontroleerd. Safari/WebKit was in de Cloud-testomgeving niet beschikbaar. |
 | Merge en rollback | `COMPLETED` | `main` is de oorspronkelijke voorouder. De volledige inverse wijziging reproduceerde de oorspronkelijke Git-boom en de build ervan slaagde. |
 | Productie-uitrol | `AWAITING_APPROVAL` | Wacht op definitieve toestemming. Daarna Netlify en live site verifiëren en echte metingen uitsluitend op regulier verkeer beoordelen. [Publicatiepakket](README.md#stap-c--publicatiepakket) |
+
+## 9 december 2026 · Synchronisatie na stap C
+
+| Onderdeel | Status | Resultaat |
+| --- | --- | --- |
+| Samenvoegen | `COMPLETED` | `main` op `ddfbaac` opgenomen in de projectbranch. Alle 79 nieuwere commits blijven in de geschiedenis. De build en gedeelde header bevatten beide sets wijzigingen. |
+| Scope en tests | `COMPLETED` | 33 reguliere sitemaproutes en 33 overige HTML-paden. De build, 96 tests en de gerichte browserproeven zijn geslaagd. |
+| Rollback | `COMPLETED` | De inverse pakketwijziging herstelt exact de boom van de actuele productiecommit `ddfbaac`. Die versie is lokaal gebouwd. |
+| Livegang | `AWAITING_APPROVAL` | Gecombineerd pakket gereed. Wacht op expliciete toestemming voor merge en uitrol. [Publicatiepakket](README.md#stap-c--publicatiepakket) |

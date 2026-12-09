@@ -1,10 +1,10 @@
 # Overdracht
 
-- Laatste update **4 december 2026, 23.14 CET** (Europe/Amsterdam).
+- Laatste update **9 december 2026, 14.09 CET** (Europe/Amsterdam).
 - Actieve branch `feature/google-tracking-update`.
-- Baseline voor `main` en de gepubliceerde Netlify-versie `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`.
-- Laatste afgeronde stap — stap 5, laatste correctie en eindbeoordeling.
-- Huidige status — stap C afgerond. Het geteste publicatiepakket staat op de projectbranch. Wacht uitsluitend op definitieve toestemming voor merge en uitrol.
+- Actuele productiebaseline en terugdraaipunt — `ddfbaac713426e33c419f1aa2329565f523ea38d`, Netlify-deploy `6b182a87109b28deb1d15e85`.
+- Laatste afgeronde stap — samenvoeging van stap C met de actuele `main`.
+- Huidige status — gecombineerd pakket getest en gereed voor livegang na definitieve goedkeuring.
 
 ## Laatst uitgevoerd
 
@@ -70,9 +70,16 @@ De bevindingen en eerdere publicatieafweging zijn vastgelegd in documentatiecomm
 - De aanvullende Ads-route kan bij conversietoestemming onbewerkte URL’s meesturen. Dit is met synthetische waarden aangetoond. De beoordeelde flows gaven geen aanwijzing dat echte persoonsgegevens of vertrouwelijke waarden via URL’s naar Ads gaan. Corrigeer een gebruikte link bij de bron als die dergelijke gegevens bevat.
 - De [definitieve beleidsteksten](BELEIDSVOORSTEL.md) staan op de projectbranch voor akkoord. De eerder genoemde blokkade wegens een cookieloos signaal is opgeheven. Wacht op goedkeuring voor publicatie. [Eindbeoordeling](README.md#actueel-besluit--stap-b)
 
-## Stap C · Gereed voor akkoord
+## Stap C · Oorspronkelijke eindcontrole
 
 - Beide beleidspagina’s bevatten de [officiële Google-verwijzing](https://policies.google.com/technologies/partner-sites?hl=nl). De route via **Cookiebeleid** in de bestaande banner werkt. De bestaande algemene Google-privacyverwijzing is beschikbaar op beide pagina’s. [Definitieve teksten](BELEIDSVOORSTEL.md)
 - Build, 67 tests en afgevangen Chromium-proeven op desktop, tablet en mobiel zijn geslaagd. Safari/WebKit was niet beschikbaar. De productievalidatie van daadwerkelijk ontvangen en toegerekende metingen en formulieraflevering staat na livegang in het [controleplan](README.md#uitrol-en-controles-na-publicatie). [Eindtests](TEST_RESULTS.md#stap-c--definitieve-controle)
 - GitHub `main` staat op `5d7ef56`. Netlify publiceert nog deploy `6aec9c6ca3f06a0ab4f681a2` van dezelfde commit. De afzonderlijke lokale terugdraaiproef herstelde die Git-boom en websitebuild. [Publicatiepakket](README.md#stap-c--publicatiepakket) · [Terugdraaien](README.md#terugdraaien)
 - Wacht op definitieve toestemming vóór merge en productie-uitrol. Bevestig daarna opnieuw beide SHAs en de actieve Netlify-versie. De bestaande Google-instellingen en conversieacties vallen buiten de productiehandeling.
+
+## 9 december 2026 · Gereed na samenvoeging met main
+
+- Stap C op `4282cf5` is samengevoegd met de 79 nieuwere commits tot en met `ddfbaac`. De twee overlappende bestanden voegden zonder conflict samen. De build publiceert `drawing-reviews.js` en injecteert de cookievoorkeuren volgens de sitemap. De header behoudt teken- en vergunningmenu’s, lokale offerteknoppen en mobiele navigatie naast het consent-event.
+- De sitemap telt nu 33 reguliere routes, inclusief de nieuwe tekenpagina’s voor dakkapel en aanbouw/uitbouw. De 33 overige HTML-bronpaden blijven uitgesloten. De banner, Consent Mode V2, trackingcode en beleidsteksten van stap C zijn inhoudelijk behouden.
+- Productiebuild en 96 tests zijn geslaagd. In Chromium zijn de 33 routes en de nieuwe tekenpagina’s gericht gecontroleerd. De brontree na de terugdraaiproef kwam exact overeen met `ddfbaac`; ook die website bouwde. [Eindtests](TEST_RESULTS.md#9-december-2026--samenvoeging-met-main)
+- Wacht op definitieve toestemming. Controleer vóór de latere merge opnieuw de actuele productiecommit en Netlify-deploy. Netlify publiceerde tijdens de controle nog `6b182a87109b28deb1d15e85` van `ddfbaac`. [Uitrol](README.md#uitrol-en-controles-na-publicatie) · [Rollback](README.md#terugdraaien)

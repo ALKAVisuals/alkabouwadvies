@@ -279,3 +279,18 @@ De browserproeven gebruikten Chromium 156 op de lokale build. DNS-resolutie was 
 | Productie en rollback | GitHub `main` en de gepubliceerde Netlify-deploy verwezen naar `5d7ef56`. Er waren geen open PR’s naar `main`. De inverse wijziging in een geïsoleerde worktree gaf exact de oorspronkelijke Git-boom. De oorspronkelijke build is daar geslaagd. |
 
 Echte sessies, conversieontvangst, attributie, GA4-imports, ChatGPT-campagnevelden in ontvangen aanvragen en Netlify Forms-aflevering worden pas na publicatie bevestigd op regulier verkeer. [Controleplan](README.md#uitrol-en-controles-na-publicatie)
+
+## 9 december 2026 · Samenvoeging met main
+
+Gecontroleerd op de projectbranch na samenvoeging van stap C (`4282cf5`) en productiecommit `ddfbaac`. De Chromium-proeven gebruikten lokale bestanden, afgevangen verzoeken en geblokkeerde DNS-resolutie. Meetverzoeken zijn afgebroken of lokaal afgehandeld. Beide onderzochte formulierinzendingen kregen een lokaal antwoord.
+
+| Controle | Resultaat |
+| --- | --- |
+| Git en behoud van websitewijzigingen | Git nam alle 79 commits op zonder conflict. Van de 22 op `main` gewijzigde bestanden zijn 20 inhoudelijk identiek aan `main`. De wijzigingen in `scripts/build-site.mjs` en `site-header.js` zijn gecombineerd. Het verschil met `main` in beide bestanden bestaat uit de trackingwijzigingen van stap C. |
+| Productiebuild en volledige suite | `npm run build` geslaagd met Node.js v24.22.3. 34 pagina’s in de buildmelding, 35 HTML-bestanden inclusief de afzonderlijk gekopieerde Netlify-formulierdefinitie. `npm test`: 96 geslaagd, 0 mislukt, 0 overgeslagen. |
+| Routes en consent | 33 aanwezige sitemaproutes. De website bood op alle 33 routes bij opgeslagen conversietoestemming GTM, GA4, Contentsquare en ChatGPT-attributie aan. De 33 overige HTML-bronpaden hadden geen GTM-markering of statische GTM-loader. De previewhost hield de meetloaders tegen. Banner en gelijkwaardige keuzes zijn op desktop, tablet en mobiel gecontroleerd. |
+| Nieuwe websiteonderdelen | Op de drie tekenpagina’s werkten op desktop en mobiel de lokaal geleverde reviewbediening, offerteknoppen naar `#aanvraag`, bestaande formulieren en cookievoorkeuren. Bij Alleen analyse waren de GA4- en Contentsquare-loaders aanwezig en de afzonderlijke GTM-loader afwezig. |
+| Formulieren en dienstenkiezer | De contact- en offerteflow gaven elk één afgevangen POST met het bijbehorende website-leadevent. De dienstenkiezer gaf project en dienst door aan het offerteformulier. De ChatGPT-campagnelabels en Google-voorrang zijn gecontroleerd. |
+| Productiebaseline en rollback | Netlify-deploy `6b182a87109b28deb1d15e85` publiceert `ddfbaac`. De inverse van het gecombineerde pakket herstelde exact die Git-boom. De baseline-build bevatte ook beide nieuwe tekenpagina’s, het reviewbestand en de Netlify-formulierdefinitie. |
+
+De ontvangst, toerekening en verwerking van echte productiemetingen blijven controles na livegang op regulier verkeer. Het project wacht op definitieve toestemming. [Controleplan](README.md#uitrol-en-controles-na-publicatie)

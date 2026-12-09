@@ -137,3 +137,7 @@ Leg vast dat GA4 beschikbaar blijft bij Alleen analyse. Maak onderscheid tussen 
 ## 4 december 2026 · Stap C, Google-verwijzing en publicatievoorbereiding
 
 Voeg de officiële Nederlandstalige verwijzing over gegevensgebruik op partnerwebsites toe aan het cookiebeleid en de privacyverklaring. Gebruik de bestaande bannerlink naar het cookiebeleid. Leg de volledige regressietest, gerichte browsercontroles en de productie- en rollbackbaseline vast.
+
+## 9 december 2026 · Samenvoeging met actuele main
+
+Neem de 79 nieuwe commits tot en met `ddfbaac` op in de projectbranch. Behoud reviewassets, navigatie, offerteknoppen en beide nieuwe tekenpagina’s naast de consentgestuurde tracking uit stap C. Actualiseer de sitemapinventaris, testresultaten en rollback naar de huidige productieversie.

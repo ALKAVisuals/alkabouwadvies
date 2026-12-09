@@ -46,6 +46,7 @@ const publicRootFiles = [
   'privacy-consent.js',
   'review-section.css',
   'review-section.js',
+  'drawing-reviews.js',
   'robots.txt',
   'site-footer.css',
   'site-header.css',

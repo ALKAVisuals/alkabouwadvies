@@ -28,27 +28,27 @@ De bestaande Google Tag Manager-container `GTM-P467L5JC` toepassen op de regulie
 - Hergebruik de stijl en componenten van de site. Houd de banner compact en toegankelijk, met gelijkwaardige keuzes en een duidelijke route terug naar instellingen. Gebruik geen betaalde banner of onnodige scripts en afhankelijkheden.
 - Houd wijzigingen klein en terugdraaibaar. Werk na iedere deelwerkzaamheid [PROGRESS.md](PROGRESS.md), [HANDOVER.md](HANDOVER.md) en de relevante andere bestanden bij. Noteer feitelijke testresultaten en blokkades.
 
-## Paginabereik op de referentiecommit
+## Actueel paginabereik
 
 De inventarisatie combineert `git ls-files '*.html'`, `sitemap.xml`, `_redirects`, de paginaverzamelingen in `site-header.js` en uitvoer van `npm run build`.
 
 | Categorie | Bronbestanden | Scope |
 | --- | ---: | --- |
-| Actieve reguliere pagina’s | 31 | Opnemen, inclusief homepage en acht blogartikelen |
+| Actieve reguliere pagina’s | 33 | Opnemen, inclusief homepage en acht blogartikelen |
 | Stedenpagina’s | 11 | Uitsluiten |
 | Vervallen pagina’s | 18 | Uitsluiten, inclusief één doorverwijzende pagina buiten `Vervallen/` |
 | Demopagina’s | 2 | Uitsluiten |
 | Technische pagina’s | 2 | Uitsluiten |
-| **Totaal** | **64** | |
+| **Totaal** | **66** | |
 
-Alle 31 reguliere pagina’s staan in de sitemap. De Netlify-build bevat deze pagina’s, `404.html` en `netlify-forms.html`. Het buildbericht telt 32 pagina’s omdat de formulierdefinitie als extra platformbestand wordt gekopieerd.
+Alle 33 reguliere pagina’s staan in de sitemap. De twee nieuwe routes op `main` zijn `bouwtekening-dakkapel.html` en `bouwtekening-aanbouw-uitbouw.html`. De 31 eerder opgenomen routes blijven in scope. De build meldt 34 pagina’s, inclusief `404.html`. Met de afzonderlijk gekopieerde Netlify-formulierdefinitie bevat `_site` 35 HTML-bestanden.
 
 ### Actieve reguliere pagina’s
 
 | Groep | Bestanden |
 | --- | --- |
 | Homepage en overige pagina’s (7) | `index.html`, `contact.html`, `over-ons.html`, `algemene-voorwaarden.html`, `cookiebeleid.html`, `privacybeleid.html`, `blog.html` |
-| Diensten (16) | `3d-visualisaties-vloerplannen.html`, `aanbouw-uitbouw.html`, `bed-breakfast.html`, `bijgebouw.html`, `bouwkundig-advies.html`, `bouwtekening-digitaliseren.html`, `bouwtekening-laten-maken.html`, `carport-vergunning.html`, `constructieberekening.html`, `dakkapel.html`, `dakopbouw-vergunningen.html`, `erker.html`, `kozijnen-vervangen-vergunning.html`, `mantelzorg.html`, `nokverhoging.html`, `omgevingsvergunning-aanvragen.html` |
+| Diensten (18) | `3d-visualisaties-vloerplannen.html`, `aanbouw-uitbouw.html`, `bed-breakfast.html`, `bijgebouw.html`, `bouwkundig-advies.html`, `bouwtekening-aanbouw-uitbouw.html`, `bouwtekening-dakkapel.html`, `bouwtekening-digitaliseren.html`, `bouwtekening-laten-maken.html`, `carport-vergunning.html`, `constructieberekening.html`, `dakkapel.html`, `dakopbouw-vergunningen.html`, `erker.html`, `kozijnen-vervangen-vergunning.html`, `mantelzorg.html`, `nokverhoging.html`, `omgevingsvergunning-aanvragen.html` |
 | Blogartikelen (8) | `blog/aanbouw-zonder-vergunning-2026.html`, `blog/bestemmingsplan-uitgelegd-2026.html`, `blog/bouwtekening-checklist-2026.html`, `blog/dakkapel-plaatsen-2026.html`, `blog/mantelzorgwoning-bouwen-2026.html`, `blog/nokverhoging-dakopbouw-2026.html`, `blog/omgevingsvergunning-aanvragen-2026.html`, `blog/omgevingswet-2024-complete-gids.html` |
 
 ### Uitgesloten pagina’s
@@ -62,8 +62,8 @@ Alle 31 reguliere pagina’s staan in de sitemap. De Netlify-build bevat deze pa
 
 | Onderdeel | Huidige implementatie |
 | --- | --- |
-| GTM | De Netlify-build geeft `GTM-P467L5JC` door aan het uitgestelde consentscript in de `head` van de 31 sitemaproutes. `privacy-consent.js` laadt de officiële asynchrone container-URL eenmaal per document op de productiehosts, zodra Analyse + conversiemeting is gekozen. De bestaande `dataLayer` bevat dan de consent-default, de update en de Google-initialisatie. De oude losse homesnippet is verwijderd. [Google GTM-installatie](https://support.google.com/tagmanager/answer/14847097?hl=en), [Consent Mode basisimplementatie](https://developers.google.com/tag-platform/security/concepts/consent-mode#basic-consent-mode) |
-| Cookietoestemming | `scripts/build-site.mjs` voegt bestaande bannermarkup en consentassets toe aan de 31 actieve pagina’s. `privacy-consent.js` beheert de keuzes, openingsknop, opslag en intrekking. `privacy-consent.css` bevat de vormgeving. `site-header.js` heeft een terugvalpad voor het consentscript en sluit bekende steden, demo’s en `404.html` uit. |
+| GTM | De Netlify-build geeft `GTM-P467L5JC` door aan het uitgestelde consentscript in de `head` van de 33 sitemaproutes. `privacy-consent.js` laadt de officiële asynchrone container-URL eenmaal per document op de productiehosts, zodra Analyse + conversiemeting is gekozen. De bestaande `dataLayer` bevat dan de consent-default, de update en de Google-initialisatie. De oude losse homesnippet is verwijderd. [Google GTM-installatie](https://support.google.com/tagmanager/answer/14847097?hl=en), [Consent Mode basisimplementatie](https://developers.google.com/tag-platform/security/concepts/consent-mode#basic-consent-mode) |
+| Cookietoestemming | `scripts/build-site.mjs` voegt bestaande bannermarkup en consentassets toe aan de 33 actieve pagina’s. `privacy-consent.js` beheert de keuzes, openingsknop, opslag en intrekking. `privacy-consent.css` bevat de vormgeving. `site-header.js` heeft een terugvalpad voor het consentscript en sluit bekende steden, demo’s en `404.html` uit. |
 | Consent Mode | In `privacy-consent.js` starten `analytics_storage`, `ad_storage`, `ad_user_data` en `ad_personalization` op `denied`. De keuze bepaalt `analytics_storage` en `ad_storage`. `ad_user_data` en `ad_personalization` blijven bij elke keuze `denied`. Google beschrijft afzonderlijke interfaces voor websitecode met `gtag.js` en consenttemplates binnen GTM. [Consent voor websites](https://developers.google.com/tag-platform/security/guides/consent), [Consent-initialisatie in GTM](https://support.google.com/tagmanager/answer/10718549) |
 | GA4 en Contentsquare | `privacy-consent.js` laadt ze na analysetoestemming op de twee productiehostnamen. Het bestaande `generate_lead`-pad vereist ook advertentietoestemming en een succesvol toegestaan formulier. |
 | ChatGPT Ads | `site-header.js` laadt `chatgpt-attribution.js` binnen de bestaande scope. De repo beschrijft de bestaande campagneherkomst in [CHATGPT_ADS_TRACKING_REVIEW.md](../CHATGPT_ADS_TRACKING_REVIEW.md). |
@@ -76,11 +76,13 @@ Gebruik bij eventuele browsertests netwerkblokkering of synthetische netwerkantw
 
 ### Stap C · Publicatiepakket
 
-**Gereed voor publicatie na definitieve toestemming.** De laatste websitewijziging voegt de [officiële Google-verwijzing](https://policies.google.com/technologies/partner-sites?hl=nl) bovenaan het cookiebeleid en bij de Google-paragraaf in de privacyverklaring toe. De banner verwijst via de bestaande link **Cookiebeleid** naar die informatie. De drie keuzes, voorkeuren, toestemmingswaarden en vormgeving zijn behouden. De beleidsteksten beschrijven het beperkte cookieloze signaal en de aanvullende URL-verwerking. [Definitieve teksten](BELEIDSVOORSTEL.md) · [Eindtests](TEST_RESULTS.md#stap-c--definitieve-controle)
+**Gecombineerd pakket gereed voor publicatie na definitieve toestemming.** De 79 nieuwe commits op `main` zijn samengevoegd met de trackingrelease van stap C (`4282cf5`). De build behoudt `drawing-reviews.js` naast de sitemapgestuurde consentinjectie. De gedeelde header behoudt de nieuwere menu’s, offerteknoppen, routeherkenning en mobiele navigatie naast het event `tba:consent-visibility`. [Hercontrole](TEST_RESULTS.md#9-december-2026--samenvoeging-met-main)
+
+De laatste afzonderlijke trackingwijziging voegt de [officiële Google-verwijzing](https://policies.google.com/technologies/partner-sites?hl=nl) bovenaan het cookiebeleid en bij de Google-paragraaf in de privacyverklaring toe. De banner verwijst via de bestaande link **Cookiebeleid** naar die informatie. De drie keuzes, voorkeuren, toestemmingswaarden en vormgeving zijn behouden. De beleidsteksten beschrijven het beperkte cookieloze signaal en de aanvullende URL-verwerking. [Definitieve teksten](BELEIDSVOORSTEL.md) · [Eindtests](TEST_RESULTS.md#stap-c--definitieve-controle)
 
 #### Bestanden en productiebaseline
 
-Bij de gecontroleerde stand is `main` gelijk aan de oorspronkelijke productiecommit `5d7ef561ade1ecd491758fcb8791cd12bfe334b8`. Die commit is de voorouder van de projectbranch. De GitHub-controle vond geen open pull requests met `main` als doel. Bij deze stand is er geen mergeconflict. [GitHub-vergelijking](https://github.com/ALKAVisuals/alkabouwadvies/compare/main...feature/google-tracking-update)
+De actuele `main` en de gepubliceerde Netlify-versie staan op `ddfbaac713426e33c419f1aa2329565f523ea38d`. Deze commit is na de samenvoeging een voorouder van de projectbranch. De tabel hieronder toont het verschil met actuele productie. Van de 22 bestanden die de recentere websitecommits wijzigden, zijn er 20 inhoudelijk identiek aan `main`. Alleen de build en de gedeelde header combineren wijzigingen van beide kanten. [GitHub-vergelijking](https://github.com/ALKAVisuals/alkabouwadvies/compare/main...feature/google-tracking-update)
 
 | Onderdeel | Te mergen bestanden |
 | --- | --- |
@@ -89,7 +91,7 @@ Bij de gecontroleerde stand is `main` gelijk aan de oorspronkelijke productiecom
 | Geautomatiseerde tests | `tests/privacy-consent.test.mjs`, `tests/public-build.test.mjs` |
 | Projectdossier | De zes Markdown-bestanden en vier bestaande screenshots in `docs/google-tracking/`. De sitebuild publiceert deze documentatie niet. |
 
-Netlify-project `bouwadvies` publiceert productie-deploy `6aec9c6ca3f06a0ab4f681a2` met status `ready` vanaf `main` op de oorspronkelijke commit. `netlify.toml` gebruikt `npm run build` en publiceert `_site`; die configuratie is behouden. De lokale productiebuild slaagde. De daadwerkelijke nieuwe Netlify-build en publicatie volgen pas na akkoord. [Netlify-project](https://app.netlify.com/projects/bouwadvies)
+Netlify-project `bouwadvies` publiceert deploy `6b182a87109b28deb1d15e85` met status `ready` vanaf `main` op `ddfbaac`. `netlify.toml` gebruikt `npm run build` en publiceert `_site`; die configuratie is behouden. De lokale gecombineerde build en de 96 tests slaagden. De nieuwe productie-deploy volgt pas na akkoord. [Netlify-project](https://app.netlify.com/projects/bouwadvies)
 
 #### Uitrol en controles na publicatie
 
@@ -103,7 +105,7 @@ Registratie, ontvangst, attributie, juiste verwerking van native labels en geïm
 
 Als de nieuwe build faalt vóór publicatie, blijft de eerder gepubliceerde productie-deploy actief. Controleer de buildlog en bevestig het gepubliceerde deploy-ID. Een fout die pas na publicatie blijkt, vraagt om een nieuwe productiecommit die het vrijgegeven pakket terugdraait. Gebruik bij een squashmerge `git revert <productiecommit-van-de-uitrol>` op een checkout van de dan actuele `main`. Controleer het resultaat en laat Netlify de revert via de normale productiebuild publiceren. Gebruik bij die revert een commitbericht zonder deployskip. Bij een mergecommit is het terugdraaicommando `git revert -m 1 <mergecommit>`, mits de eerste ouder de geverifieerde productievoorganger is. Beoordeel eventuele latere wijzigingen in dezelfde bestanden op behoud.
 
-De lokale terugdraaiproef maakte de volledige releaseversie ongedaan, inclusief de twee beleidslinks. Het resultaat kwam bestand voor bestand overeen met de Git-boom van `5d7ef56`. Die versie bouwde opnieuw met de oorspronkelijke homepage en Netlify-formulierdefinitie. Controleer na een echte rollback opnieuw de gepubliceerde SHA, de homepage, het contactformulier en de dienstenkiezer. De Google-configuratie valt buiten het uitrolpakket.
+Het actuele terugdraaipunt is productiecommit `ddfbaac` met Netlify-deploy `6b182a87109b28deb1d15e85`. Keer alleen de later gepubliceerde trackingrelease op `main` om. In de lokale terugdraaiproef gaf de inverse van het pakket exact de Git-boom van `ddfbaac`. De build van die productieversie bevatte 35 HTML-bestanden, beide nieuwe tekenpagina’s, `drawing-reviews.js` en de Netlify-formulierdefinitie. Controleer na een echte rollback de gepubliceerde SHA, de drie tekenpagina’s, de homepage, het contactformulier en de dienstenkiezer. Als `main` of de actieve deploy vóór uitrol verandert, leg de nieuwe voorganger vast en verifieer het terugdraaipunt opnieuw.
 
 ### Actueel besluit · Stap B
 

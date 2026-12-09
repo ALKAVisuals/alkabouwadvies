@@ -38,10 +38,12 @@
     const mobileBreakpoint = window.matchMedia('(max-width: 1120px)');
     const servicePages = new Set([
         'aanbouw-uitbouw.html',
+        'bouwtekening-aanbouw-uitbouw.html',
         'bed-breakfast.html',
         'bijgebouw.html',
         'bouwkundig-advies.html',
         'bouwtekening-laten-maken.html',
+        'bouwtekening-dakkapel.html',
         'bouwtekening-digitaliseren.html',
         '3d-visualisaties-vloerplannen.html',
         'carport-vergunning.html',
@@ -75,8 +77,8 @@
             description: 'Ontwerp en tekenwerk voor verbouwing en uitbreiding.',
             services: [
                 ['bouwtekening-laten-maken.html', 'Bouwtekeningen laten maken', 'Professionele tekeningen voor uw bouwplan'],
-                ['dakkapel.html', 'Dakkapel', 'Meer licht en ruimte op zolder'],
-                ['aanbouw-uitbouw.html', 'Aanbouw & uitbouw', 'Vergroot uw woonoppervlak zorgvuldig'],
+                ['bouwtekening-dakkapel.html', 'Dakkapel tekenen', 'Bouwtekening voor uw dakkapel'],
+                ['bouwtekening-aanbouw-uitbouw.html', 'Aanbouw & uitbouw tekenen', 'Bouwtekening voor uw uitbreiding'],
                 ['dakopbouw-vergunningen.html', 'Dakopbouw', 'Een complete extra verdieping'],
                 ['bijgebouw.html', 'Bijgebouw', 'Schuur, garage of tuinkamer'],
                 ['nokverhoging.html', 'Nokverhoging', 'Maximale hoogte en bruikbare ruimte'],
@@ -97,6 +99,8 @@
             description: 'Van vergunningcheck tot complete aanvraag bij de gemeente.',
             services: [
                 ['omgevingsvergunning-aanvragen.html', 'Omgevingsvergunning', 'Aanvraag en gemeentecontact binnen afgesproken scope'],
+                ['dakkapel.html', 'Dakkapelvergunning', 'Hulp bij uw vergunningsaanvraag'],
+                ['aanbouw-uitbouw.html', 'Aanbouwvergunning', 'Vergunningbegeleiding voor aanbouw of uitbouw'],
                 ['kozijnen-vervangen-vergunning.html', 'Kozijnen vervangen', 'Duidelijkheid over regels en aanvraag'],
                 ['carport-vergunning.html', 'Carport', 'Snel weten wat er op uw perceel kan']
             ]
@@ -120,9 +124,14 @@
     const hideThreshold = 140;
     const directionThreshold = 8;
 
+    function navigationFilename(pathname) {
+        const name = pathname.replace(/\/+$/, '').split('/').pop() || 'index.html';
+        if (['bouwtekening-laten-maken', 'bouwtekening-dakkapel', 'bouwtekening-aanbouw-uitbouw'].includes(name)) return name + '.html';
+        return name;
+    }
+
     function currentFilename() {
-        const pathname = window.location.pathname.replace(/\/+$/, '');
-        return pathname.split('/').pop() || 'index.html';
+        return navigationFilename(window.location.pathname);
     }
 
     function localHref(href) {
@@ -365,11 +374,13 @@
             });
             return;
         }
-        if (filename === 'contact.html' || filename === 'constructieberekening.html' || cityPages.has(filename)) return;
+        if (filename === 'contact.html' || filename === 'constructieberekening.html' || filename === 'bouwtekening-dakkapel.html' || cityPages.has(filename)) return;
 
         const contactHref = window.location.pathname.includes('/blog/') ? '../contact.html' : 'contact.html';
+        const hasDrawingRequest = (filename === 'bouwtekening-laten-maken.html' || filename === 'bouwtekening-aanbouw-uitbouw.html')
+            && document.getElementById('aanvraag');
         header.querySelectorAll('.tba-nav-cta, .tba-mobile-cta').forEach((link) => {
-            link.href = contactHref;
+            link.href = hasDrawingRequest ? '#aanvraag' : contactHref;
         });
         header.querySelectorAll('.tba-mobile-secondary a').forEach((link) => {
             if (link.textContent.trim().toLowerCase() === 'contact') link.href = contactHref;
@@ -470,7 +481,7 @@
 
         header.querySelectorAll('a[href]').forEach((link) => {
             const linkUrl = new URL(link.href, window.location.href);
-            const linkFilename = linkUrl.pathname.replace(/\/+$/, '').split('/').pop() || 'index.html';
+            const linkFilename = navigationFilename(linkUrl.pathname);
             if (linkFilename === filename && !linkUrl.hash) {
                 link.setAttribute('aria-current', 'page');
             }
@@ -704,6 +715,7 @@
 
         const actions = document.createElement('div');
         actions.className = 'tba-floating-actions';
+        actions.setAttribute('role', 'navigation');
         actions.setAttribute('aria-label', 'Snelle paginanavigatie');
         actions.innerHTML = `
             <button class="tba-floating-top" type="button" aria-label="Terug naar boven">
